@@ -41,25 +41,9 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "android-seraphim-framework"
-include(":apps:mapdemo")
-include(":apps:delicacies")
-include(":apps:pokemon")
-include(":apps:literacy-eval")
-include(":apps:nfc")
 include(":utils")
 include(":core:permissions", ":core:network", ":core:storage")
-include(
-    ":core:map:commons",
-    ":core:map:map-google",
-    ":core:map:map-here",
-    ":core:map:map-yandex",
-    ":core:map:map-tmap",
-    ":core:map:map-amap"
-)
-include(":shareds:delicacies")
-include(":shareds:pokemon")
-include(":shareds:literacy")
-include(":shareds:nfc")
+
 
 check(JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_17)) {
     """
