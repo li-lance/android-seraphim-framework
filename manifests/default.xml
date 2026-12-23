@@ -8,7 +8,7 @@
 <!--    <project name="android-seraphim-music.git" path="." revision="master" />-->
     <project name="build-logic.git" path="build-logic" revision="master"/>
     <project name="gradle.git" path="gradle" revision="master"/>
-    <project name="utils.git" path="utils" revision="master"/>
-    <project name="permissions.git" path="core/permissions" revision="master" />
+    <project name="utils.git" path="shared/utils" revision="master" />
+    <project name="permissions.git" path="android/core/permissions" revision="master" />
     <project name="android-seraphim-map.git" path="core/map" revision="master" />
 </manifest>

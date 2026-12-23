@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pokemon_empty_title">图鉴还是空的</string>
+    <string name="pokemon_empty_description">你收录的宝可梦会显示在这里。</string>
+    <string name="theme_switch_to_dark">切换到深色主题</string>
+    <string name="theme_switch_to_light">切换到浅色主题</string>
+</resources>

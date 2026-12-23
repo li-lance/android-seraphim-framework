@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pokemon_empty_title">Your Pokédex is empty</string>
+    <string name="pokemon_empty_description">Pokémon you collect will appear here.</string>
+    <string name="theme_switch_to_dark">Switch to dark theme</string>
+    <string name="theme_switch_to_light">Switch to light theme</string>
+</resources>

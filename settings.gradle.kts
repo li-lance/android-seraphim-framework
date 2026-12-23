@@ -22,6 +22,16 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // Kotlin/Wasm tooling uses Ivy archives. Keep their repositories centralized.
+        exclusiveContent {
+            forRepository {
+                ivy("https://github.com/WebAssembly/binaryen/releases/download") {
+                    patternLayout { artifact("version_[revision]/binaryen-version_[revision]-[classifier].[ext]") }
+                    metadataSources { artifact() }
+                }
+            }
+            filter { includeModule("com.github.webassembly", "binaryen") }
+        }
         maven("https://repo.platform.here.com/artifactory/open-location-platform") {
             credentials {
                 username = providers.gradleProperty("HERE_ACCESS_KEY_ID").orNull ?: ""
@@ -41,13 +51,24 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "android-seraphim-framework"
-include(":utils")
-include(":core:permissions", ":core:network", ":core:storage")
-
+include(
+    ":android:core:logging",
+    ":android:core:permissions",
+    ":android:core:storage-compose",
+    ":apps:pokemon-android",
+    ":apps:pokemon-bootstrap",
+    ":shared:database",
+    ":shared:i18n",
+    ":shared:logging",
+    ":shared:network",
+    ":shared:network-cache",
+    ":shared:storage",
+    ":shared:utils",
+)
 
 check(JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_17)) {
     """
-    Now in Android requires JDK 17+ but it is currently using JDK ${JavaVersion.current()}.
+    Seraphim requires JDK 17+ but it is currently using JDK ${JavaVersion.current()}.
     Java Home: [${System.getProperty("java.home")}]
     https://developer.android.com/build/jdks#jdk-config-in-studio
     """.trimIndent()
