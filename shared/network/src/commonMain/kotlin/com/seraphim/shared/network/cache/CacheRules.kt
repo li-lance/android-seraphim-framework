@@ -32,9 +32,9 @@ internal fun HttpRequestBuilder.requiresValidation() =
 internal fun HttpRequestBuilder.canCache(scope: String): Boolean {
     val credentials = HttpHeaders.Authorization in headers || HttpHeaders.Cookie in headers
     return (!credentials || scope.isNotBlank()) &&
-            HttpHeaders.Range !in headers &&
-            HttpHeaders.IfNoneMatch !in headers &&
-            "no-store" !in headers[HttpHeaders.CacheControl].directives()
+        HttpHeaders.Range !in headers &&
+        HttpHeaders.IfNoneMatch !in headers &&
+        "no-store" !in headers[HttpHeaders.CacheControl].directives()
 }
 
 internal fun Response.toEntry(

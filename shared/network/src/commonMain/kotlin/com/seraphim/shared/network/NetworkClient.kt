@@ -142,7 +142,7 @@ class NetworkClient(
                 is HttpRequestTimeoutException,
                 is ConnectTimeoutException,
                 is SocketTimeoutException,
-                    -> NetworkError.Timeout(e)
+                -> NetworkError.Timeout(e)
 
                 is IOException -> NetworkError.Connection(e)
                 else -> NetworkError.Unexpected(e)

@@ -1,7 +1,23 @@
-# 共享国际化资源
+# 共享文案、颜色与尺寸
 
 `:shared:i18n` 集中配置 [MOKO Resources](https://github.com/icerockdev/moko-resources)。 Android、iOS
-和 Wasm 浏览器目标使用同一套 XML 文案和生成的 `com.seraphim.shared.i18n.MR`。
+和 Wasm 浏览器目标使用同一套 XML 文案、颜色和生成的 `com.seraphim.shared.i18n.MR`。
+
+## 维护配色和尺寸
+
+[Pokédex 设计变量](https://www.figma.com/design/5Rkl75XCBKIYXAhBLuNGup/Pokemon?node-id=0-1&view=variables)
+的三个集合分别对应以下资源。
+
+| Figma 集合 | 共享定义 | 使用方式 |
+|---|---|---|
+| 色彩 | [colors.xml](src/commonMain/moko-resources/colors/colors.xml) 中的 62 个双模式色 | 优先按用途读取，如 `MR.colors.pokemon_background_canvas` |
+| 品牌与图鉴 | 同一文件中的 116 个基础色与 7 个界面别名 | `pokemon_palette_` 前缀，包含品牌、中性色、5 组图鉴配色和 18 种属性色 |
+| 尺寸 | [PokemonSizes.kt](src/commonMain/kotlin/com/seraphim/shared/i18n/PokemonSizes.kt) | 3 个间距、2 个圆角，平台将数值转换为逻辑单位 |
+
+修改颜色时先改基础色。Moko 在同一 XML 中解析 `@color/` 引用。双模式色的 `<light>` 和 `<dark>`
+分别引用基础色。指向双模式色的界面别名也要分别引用对应的基础色。带透明度的色值按 `#RRGGBBAA` 填写。
+Android 生成日间和夜间资源，iOS 生成颜色资源目录，Wasm 可分别读取 `lightColor` 和 `darkColor`。
+Android Compose 的接入方式见[主题模块](../../android/core/theme/README.md)。
 
 ## 维护文案
 

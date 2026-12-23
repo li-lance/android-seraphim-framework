@@ -18,6 +18,7 @@ dependencies {
     implementation(project(":android:core:logging"))
     implementation(project(":apps:pokemon-bootstrap"))
     implementation(project(":android:core:storage-compose"))
+    implementation(project(":android:core:ui-components"))
     implementation(project(":shared:i18n"))
     implementation(libs.koin.android)
     implementation(libs.androidx.activity.compose)

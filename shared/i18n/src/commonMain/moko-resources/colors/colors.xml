@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Pokédex · 品牌与图鉴 -->
+    <!-- 品牌 -->
+    <color name="pokemon_palette_brand_pokeball_red">#DC2638</color>
+    <color name="pokemon_palette_brand_pokeball_white">#FFFFFF</color>
+    <color name="pokemon_palette_brand_ink_black">#202129</color>
+    <color name="pokemon_palette_brand_pressed_red">#B31B2D</color>
+    <color name="pokemon_palette_brand_pale_red">#FFF0F2</color>
+    <color name="pokemon_palette_brand_coral_red">#FF8491</color>
+    <color name="pokemon_palette_brand_pressed_coral">#FF6276</color>
+    <color name="pokemon_palette_brand_deep_crimson">#512D38</color>
+
+    <!-- 中性色 -->
+    <color name="pokemon_palette_neutral_graphite">#606572</color>
+    <color name="pokemon_palette_neutral_mist_white">#F3F4F6</color>
+    <color name="pokemon_palette_neutral_lead_gray">#686D78</color>
+    <color name="pokemon_palette_neutral_light_gray">#EAEBEE</color>
+    <color name="pokemon_palette_neutral_slate">#31333F</color>
+    <color name="pokemon_palette_neutral_silver">#C4C7D4</color>
+    <color name="pokemon_palette_neutral_cloud_gray">#B5B9C9</color>
+    <color name="pokemon_palette_neutral_dark_gray">#474A58</color>
+    <color name="pokemon_palette_neutral_black">#000000</color>
+    <color name="pokemon_palette_neutral_paper_white_10">#FFFFFF1A</color>
+    <color name="pokemon_palette_neutral_black_43">#0000006E</color>
+    <color name="pokemon_palette_neutral_black_60">#00000099</color>
+    <color name="pokemon_palette_neutral_night_gray">#292B36</color>
+    <color name="pokemon_palette_neutral_ice_white">#DEE8FA</color>
+    <color name="pokemon_palette_neutral_transparent_white">#FFFFFF00</color>
+    <color name="pokemon_palette_neutral_system_ink">#1D1B20</color>
+
+    <!-- 宝可梦 -->
+    <color name="pokemon_palette_bulbasaur_accent">#377754</color>
+    <color name="pokemon_palette_bulbasaur_dark_background">#233F38</color>
+    <color name="pokemon_palette_bulbasaur_light_background">#DFF4ED</color>
+    <color name="pokemon_palette_bulbasaur_primary">#43A885</color>
+    <color name="pokemon_palette_charmander_accent">#D64529</color>
+    <color name="pokemon_palette_charmander_dark_background">#48302E</color>
+    <color name="pokemon_palette_charmander_light_background">#FFE9DC</color>
+    <color name="pokemon_palette_charmander_primary">#F68B4B</color>
+    <color name="pokemon_palette_eevee_accent">#765038</color>
+    <color name="pokemon_palette_eevee_dark_background">#423733</color>
+    <color name="pokemon_palette_eevee_light_background">#F6EADA</color>
+    <color name="pokemon_palette_eevee_primary">#BA814C</color>
+    <color name="pokemon_palette_pikachu_accent">#E84B33</color>
+    <color name="pokemon_palette_pikachu_dark_background">#463D25</color>
+    <color name="pokemon_palette_pikachu_light_background">#FFF2BA</color>
+    <color name="pokemon_palette_pikachu_primary">#FFD83E</color>
+    <color name="pokemon_palette_squirtle_accent">#A97640</color>
+    <color name="pokemon_palette_squirtle_dark_background">#233B50</color>
+    <color name="pokemon_palette_squirtle_light_background">#E0F2FF</color>
+    <color name="pokemon_palette_squirtle_primary">#55A9DE</color>
+
+    <!-- 属性 -->
+    <color name="pokemon_palette_type_bug_dark_background">#414E21</color>
+    <color name="pokemon_palette_type_bug_dark_text">#D8F391</color>
+    <color name="pokemon_palette_type_bug_light_background">#E2EEB7</color>
+    <color name="pokemon_palette_type_bug_light_text">#455F14</color>
+    <color name="pokemon_palette_type_dark_dark_background">#483E3C</color>
+    <color name="pokemon_palette_type_dark_dark_text">#EADDD8</color>
+    <color name="pokemon_palette_type_dark_light_background">#D9D4D2</color>
+    <color name="pokemon_palette_type_dark_light_text">#4D4140</color>
+    <color name="pokemon_palette_type_dragon_dark_background">#393370</color>
+    <color name="pokemon_palette_type_dragon_dark_text">#CBC5FF</color>
+    <color name="pokemon_palette_type_dragon_light_background">#D6D9FF</color>
+    <color name="pokemon_palette_type_dragon_light_text">#4436A4</color>
+    <color name="pokemon_palette_type_electric_dark_background">#564410</color>
+    <color name="pokemon_palette_type_electric_dark_text">#FFE285</color>
+    <color name="pokemon_palette_type_electric_light_background">#FFE99B</color>
+    <color name="pokemon_palette_type_electric_light_text">#775300</color>
+    <color name="pokemon_palette_type_fairy_dark_background">#613052</color>
+    <color name="pokemon_palette_type_fairy_dark_text">#FFC3EC</color>
+    <color name="pokemon_palette_type_fairy_light_background">#FAD7F0</color>
+    <color name="pokemon_palette_type_fairy_light_text">#903572</color>
+    <color name="pokemon_palette_type_fighting_dark_background">#64332D</color>
+    <color name="pokemon_palette_type_fighting_dark_text">#FFB9AE</color>
+    <color name="pokemon_palette_type_fighting_light_background">#F6D2CA</color>
+    <color name="pokemon_palette_type_fighting_light_text">#8C342D</color>
+    <color name="pokemon_palette_type_fire_dark_background">#672F22</color>
+    <color name="pokemon_palette_type_fire_dark_text">#FFBDA3</color>
+    <color name="pokemon_palette_type_fire_light_background">#FFD1BB</color>
+    <color name="pokemon_palette_type_fire_light_text">#A63916</color>
+    <color name="pokemon_palette_type_flying_dark_background">#304775</color>
+    <color name="pokemon_palette_type_flying_dark_text">#C1D5FF</color>
+    <color name="pokemon_palette_type_flying_light_background">#DAE5FF</color>
+    <color name="pokemon_palette_type_flying_light_text">#425E93</color>
+    <color name="pokemon_palette_type_ghost_dark_background">#433461</color>
+    <color name="pokemon_palette_type_ghost_dark_text">#D9C4FF</color>
+    <color name="pokemon_palette_type_ghost_light_background">#E0D8F3</color>
+    <color name="pokemon_palette_type_ghost_light_text">#543D83</color>
+    <color name="pokemon_palette_type_grass_dark_background">#20523F</color>
+    <color name="pokemon_palette_type_grass_dark_text">#A0F0C5</color>
+    <color name="pokemon_palette_type_grass_light_background">#C9EED4</color>
+    <color name="pokemon_palette_type_grass_light_text">#1B6D44</color>
+    <color name="pokemon_palette_type_ground_dark_background">#5B4122</color>
+    <color name="pokemon_palette_type_ground_dark_text">#FFD391</color>
+    <color name="pokemon_palette_type_ground_light_background">#F1DBB7</color>
+    <color name="pokemon_palette_type_ground_light_text">#794A1D</color>
+    <color name="pokemon_palette_type_ice_dark_background">#1A5052</color>
+    <color name="pokemon_palette_type_ice_dark_text">#94ECEE</color>
+    <color name="pokemon_palette_type_ice_light_background">#CCF4F6</color>
+    <color name="pokemon_palette_type_ice_light_text">#126569</color>
+    <color name="pokemon_palette_type_normal_dark_background">#554335</color>
+    <color name="pokemon_palette_type_normal_dark_text">#FFD9AF</color>
+    <color name="pokemon_palette_type_normal_light_background">#EBDAC2</color>
+    <color name="pokemon_palette_type_normal_light_text">#704A2A</color>
+    <color name="pokemon_palette_type_poison_dark_background">#553866</color>
+    <color name="pokemon_palette_type_poison_dark_text">#EDC2FF</color>
+    <color name="pokemon_palette_type_poison_light_background">#EEDAF7</color>
+    <color name="pokemon_palette_type_poison_light_text">#75418C</color>
+    <color name="pokemon_palette_type_psychic_dark_background">#682744</color>
+    <color name="pokemon_palette_type_psychic_dark_text">#FFB5D6</color>
+    <color name="pokemon_palette_type_psychic_light_background">#FFD5EA</color>
+    <color name="pokemon_palette_type_psychic_light_text">#A22760</color>
+    <color name="pokemon_palette_type_rock_dark_background">#524923</color>
+    <color name="pokemon_palette_type_rock_dark_text">#EEDC96</color>
+    <color name="pokemon_palette_type_rock_light_background">#EAE1BB</color>
+    <color name="pokemon_palette_type_rock_light_text">#675420</color>
+    <color name="pokemon_palette_type_steel_dark_background">#304A55</color>
+    <color name="pokemon_palette_type_steel_dark_text">#BEE0F0</color>
+    <color name="pokemon_palette_type_steel_light_background">#D7E4EA</color>
+    <color name="pokemon_palette_type_steel_light_text">#405967</color>
+    <color name="pokemon_palette_type_water_dark_background">#224A6A</color>
+    <color name="pokemon_palette_type_water_dark_text">#A9D9FF</color>
+    <color name="pokemon_palette_type_water_light_background">#BFDEFB</color>
+    <color name="pokemon_palette_type_water_light_text">#17578E</color>
+
+    <!-- Pokédex · 色彩 (Light / Dark) -->
+    <!-- 品牌 -->
+    <color name="pokemon_brand_electric_yellow">
+        <light>@color/pokemon_palette_pikachu_primary</light>
+        <dark>@color/pokemon_palette_pikachu_primary</dark>
+    </color>
+    <color name="pokemon_brand_ink_black">
+        <light>@color/pokemon_palette_brand_ink_black</light>
+        <dark>@color/pokemon_palette_brand_ink_black</dark>
+    </color>
+    <color name="pokemon_brand_paper_white">
+        <light>@color/pokemon_palette_brand_pokeball_white</light>
+        <dark>@color/pokemon_palette_brand_pokeball_white</dark>
+    </color>
+    <color name="pokemon_brand_logo">
+        <light>@color/pokemon_palette_brand_pokeball_red</light>
+        <dark>@color/pokemon_palette_brand_pokeball_red</dark>
+    </color>
+
+    <!-- 背景 -->
+    <color name="pokemon_background_canvas">
+        <light>@color/pokemon_palette_brand_pokeball_white</light>
+        <dark>@color/pokemon_palette_brand_ink_black</dark>
+    </color>
+    <color name="pokemon_background_control">
+        <light>@color/pokemon_palette_neutral_mist_white</light>
+        <dark>@color/pokemon_palette_neutral_slate</dark>
+    </color>
+    <color name="pokemon_background_dialog">
+        <light>@color/pokemon_palette_brand_pokeball_white</light>
+        <dark>@color/pokemon_palette_neutral_night_gray</dark>
+    </color>
+    <color name="pokemon_background_scrim">
+        <light>@color/pokemon_palette_neutral_black_43</light>
+        <dark>@color/pokemon_palette_neutral_black_60</dark>
+    </color>
+
+    <!-- 文字 -->
+    <color name="pokemon_text_primary">
+        <light>@color/pokemon_palette_brand_ink_black</light>
+        <dark>@color/pokemon_palette_brand_pokeball_white</dark>
+    </color>
+    <color name="pokemon_text_secondary">
+        <light>@color/pokemon_palette_neutral_graphite</light>
+        <dark>@color/pokemon_palette_neutral_silver</dark>
+    </color>
+    <color name="pokemon_text_hint">
+        <light>@color/pokemon_palette_neutral_lead_gray</light>
+        <dark>@color/pokemon_palette_neutral_cloud_gray</dark>
+    </color>
+
+    <!-- 线条 -->
+    <color name="pokemon_divider">
+        <light>@color/pokemon_palette_neutral_light_gray</light>
+        <dark>@color/pokemon_palette_neutral_dark_gray</dark>
+    </color>
+
+    <!-- 操作 -->
+    <color name="pokemon_action_primary">
+        <light>@color/pokemon_palette_brand_pokeball_red</light>
+        <dark>@color/pokemon_palette_brand_coral_red</dark>
+    </color>
+    <color name="pokemon_action_pressed">
+        <light>@color/pokemon_palette_brand_pressed_red</light>
+        <dark>@color/pokemon_palette_brand_pressed_coral</dark>
+    </color>
+    <color name="pokemon_action_foreground">
+        <light>@color/pokemon_palette_brand_pokeball_white</light>
+        <dark>@color/pokemon_palette_brand_ink_black</dark>
+    </color>
+
+    <!-- 状态 -->
+    <color name="pokemon_state_favorite">
+        <light>@color/pokemon_palette_brand_pokeball_red</light>
+        <dark>@color/pokemon_palette_brand_coral_red</dark>
+    </color>
+    <color name="pokemon_state_selected">
+        <light>@color/pokemon_palette_brand_pokeball_red</light>
+        <dark>@color/pokemon_palette_brand_coral_red</dark>
+    </color>
+    <color name="pokemon_state_selected_background">
+        <light>@color/pokemon_palette_brand_pale_red</light>
+        <dark>@color/pokemon_palette_brand_deep_crimson</dark>
+    </color>
+
+    <!-- 装饰 -->
+    <color name="pokemon_decoration_ball_pattern">
+        <light>@color/pokemon_palette_brand_pokeball_white</light>
+        <dark>@color/pokemon_palette_neutral_paper_white_10</dark>
+    </color>
+
+    <!-- 系统 -->
+    <color name="pokemon_status_bar_icons">
+        <light>@color/pokemon_palette_neutral_system_ink</light>
+        <dark>@color/pokemon_palette_brand_pokeball_white</dark>
+    </color>
+
+    <!-- 启动 -->
+    <color name="pokemon_splash_outline">
+        <light>@color/pokemon_palette_neutral_transparent_white</light>
+        <dark>@color/pokemon_palette_neutral_ice_white</dark>
+    </color>
+
+    <!-- 卡片底色 -->
+    <color name="pokemon_card_background_normal">
+        <light>@color/pokemon_palette_eevee_light_background</light>
+        <dark>@color/pokemon_palette_eevee_dark_background</dark>
+    </color>
+    <color name="pokemon_card_background_fire">
+        <light>@color/pokemon_palette_charmander_light_background</light>
+        <dark>@color/pokemon_palette_charmander_dark_background</dark>
+    </color>
+    <color name="pokemon_card_background_water">
+        <light>@color/pokemon_palette_squirtle_light_background</light>
+        <dark>@color/pokemon_palette_squirtle_dark_background</dark>
+    </color>
+    <color name="pokemon_card_background_electric">
+        <light>@color/pokemon_palette_pikachu_light_background</light>
+        <dark>@color/pokemon_palette_pikachu_dark_background</dark>
+    </color>
+    <color name="pokemon_card_background_grass">
+        <light>@color/pokemon_palette_bulbasaur_light_background</light>
+        <dark>@color/pokemon_palette_bulbasaur_dark_background</dark>
+    </color>
+
+    <!-- 属性标签（底色与文字） -->
+    <color name="pokemon_type_normal_background">
+        <light>@color/pokemon_palette_type_normal_light_background</light>
+        <dark>@color/pokemon_palette_type_normal_dark_background</dark>
+    </color>
+    <color name="pokemon_type_normal_text">
+        <light>@color/pokemon_palette_type_normal_light_text</light>
+        <dark>@color/pokemon_palette_type_normal_dark_text</dark>
+    </color>
+    <color name="pokemon_type_fire_background">
+        <light>@color/pokemon_palette_type_fire_light_background</light>
+        <dark>@color/pokemon_palette_type_fire_dark_background</dark>
+    </color>
+    <color name="pokemon_type_fire_text">
+        <light>@color/pokemon_palette_type_fire_light_text</light>
+        <dark>@color/pokemon_palette_type_fire_dark_text</dark>
+    </color>
+    <color name="pokemon_type_water_background">
+        <light>@color/pokemon_palette_type_water_light_background</light>
+        <dark>@color/pokemon_palette_type_water_dark_background</dark>
+    </color>
+    <color name="pokemon_type_water_text">
+        <light>@color/pokemon_palette_type_water_light_text</light>
+        <dark>@color/pokemon_palette_type_water_dark_text</dark>
+    </color>
+    <color name="pokemon_type_electric_background">
+        <light>@color/pokemon_palette_type_electric_light_background</light>
+        <dark>@color/pokemon_palette_type_electric_dark_background</dark>
+    </color>
+    <color name="pokemon_type_electric_text">
+        <light>@color/pokemon_palette_type_electric_light_text</light>
+        <dark>@color/pokemon_palette_type_electric_dark_text</dark>
+    </color>
+    <color name="pokemon_type_grass_background">
+        <light>@color/pokemon_palette_type_grass_light_background</light>
+        <dark>@color/pokemon_palette_type_grass_dark_background</dark>
+    </color>
+    <color name="pokemon_type_grass_text">
+        <light>@color/pokemon_palette_type_grass_light_text</light>
+        <dark>@color/pokemon_palette_type_grass_dark_text</dark>
+    </color>
+    <color name="pokemon_type_ice_background">
+        <light>@color/pokemon_palette_type_ice_light_background</light>
+        <dark>@color/pokemon_palette_type_ice_dark_background</dark>
+    </color>
+    <color name="pokemon_type_ice_text">
+        <light>@color/pokemon_palette_type_ice_light_text</light>
+        <dark>@color/pokemon_palette_type_ice_dark_text</dark>
+    </color>
+    <color name="pokemon_type_fighting_background">
+        <light>@color/pokemon_palette_type_fighting_light_background</light>
+        <dark>@color/pokemon_palette_type_fighting_dark_background</dark>
+    </color>
+    <color name="pokemon_type_fighting_text">
+        <light>@color/pokemon_palette_type_fighting_light_text</light>
+        <dark>@color/pokemon_palette_type_fighting_dark_text</dark>
+    </color>
+    <color name="pokemon_type_poison_background">
+        <light>@color/pokemon_palette_type_poison_light_background</light>
+        <dark>@color/pokemon_palette_type_poison_dark_background</dark>
+    </color>
+    <color name="pokemon_type_poison_text">
+        <light>@color/pokemon_palette_type_poison_light_text</light>
+        <dark>@color/pokemon_palette_type_poison_dark_text</dark>
+    </color>
+    <color name="pokemon_type_ground_background">
+        <light>@color/pokemon_palette_type_ground_light_background</light>
+        <dark>@color/pokemon_palette_type_ground_dark_background</dark>
+    </color>
+    <color name="pokemon_type_ground_text">
+        <light>@color/pokemon_palette_type_ground_light_text</light>
+        <dark>@color/pokemon_palette_type_ground_dark_text</dark>
+    </color>
+    <color name="pokemon_type_flying_background">
+        <light>@color/pokemon_palette_type_flying_light_background</light>
+        <dark>@color/pokemon_palette_type_flying_dark_background</dark>
+    </color>
+    <color name="pokemon_type_flying_text">
+        <light>@color/pokemon_palette_type_flying_light_text</light>
+        <dark>@color/pokemon_palette_type_flying_dark_text</dark>
+    </color>
+    <color name="pokemon_type_psychic_background">
+        <light>@color/pokemon_palette_type_psychic_light_background</light>
+        <dark>@color/pokemon_palette_type_psychic_dark_background</dark>
+    </color>
+    <color name="pokemon_type_psychic_text">
+        <light>@color/pokemon_palette_type_psychic_light_text</light>
+        <dark>@color/pokemon_palette_type_psychic_dark_text</dark>
+    </color>
+    <color name="pokemon_type_bug_background">
+        <light>@color/pokemon_palette_type_bug_light_background</light>
+        <dark>@color/pokemon_palette_type_bug_dark_background</dark>
+    </color>
+    <color name="pokemon_type_bug_text">
+        <light>@color/pokemon_palette_type_bug_light_text</light>
+        <dark>@color/pokemon_palette_type_bug_dark_text</dark>
+    </color>
+    <color name="pokemon_type_rock_background">
+        <light>@color/pokemon_palette_type_rock_light_background</light>
+        <dark>@color/pokemon_palette_type_rock_dark_background</dark>
+    </color>
+    <color name="pokemon_type_rock_text">
+        <light>@color/pokemon_palette_type_rock_light_text</light>
+        <dark>@color/pokemon_palette_type_rock_dark_text</dark>
+    </color>
+    <color name="pokemon_type_ghost_background">
+        <light>@color/pokemon_palette_type_ghost_light_background</light>
+        <dark>@color/pokemon_palette_type_ghost_dark_background</dark>
+    </color>
+    <color name="pokemon_type_ghost_text">
+        <light>@color/pokemon_palette_type_ghost_light_text</light>
+        <dark>@color/pokemon_palette_type_ghost_dark_text</dark>
+    </color>
+    <color name="pokemon_type_dragon_background">
+        <light>@color/pokemon_palette_type_dragon_light_background</light>
+        <dark>@color/pokemon_palette_type_dragon_dark_background</dark>
+    </color>
+    <color name="pokemon_type_dragon_text">
+        <light>@color/pokemon_palette_type_dragon_light_text</light>
+        <dark>@color/pokemon_palette_type_dragon_dark_text</dark>
+    </color>
+    <color name="pokemon_type_dark_background">
+        <light>@color/pokemon_palette_type_dark_light_background</light>
+        <dark>@color/pokemon_palette_type_dark_dark_background</dark>
+    </color>
+    <color name="pokemon_type_dark_text">
+        <light>@color/pokemon_palette_type_dark_light_text</light>
+        <dark>@color/pokemon_palette_type_dark_dark_text</dark>
+    </color>
+    <color name="pokemon_type_steel_background">
+        <light>@color/pokemon_palette_type_steel_light_background</light>
+        <dark>@color/pokemon_palette_type_steel_dark_background</dark>
+    </color>
+    <color name="pokemon_type_steel_text">
+        <light>@color/pokemon_palette_type_steel_light_text</light>
+        <dark>@color/pokemon_palette_type_steel_dark_text</dark>
+    </color>
+    <color name="pokemon_type_fairy_background">
+        <light>@color/pokemon_palette_type_fairy_light_background</light>
+        <dark>@color/pokemon_palette_type_fairy_dark_background</dark>
+    </color>
+    <color name="pokemon_type_fairy_text">
+        <light>@color/pokemon_palette_type_fairy_light_text</light>
+        <dark>@color/pokemon_palette_type_fairy_dark_text</dark>
+    </color>
+
+    <!-- 界面。Moko 的颜色引用只指向单色，双模式别名分别引用对应的基础色。 -->
+    <!-- pokemon_action_primary -->
+    <color name="pokemon_palette_ui_primary_action">
+        <light>@color/pokemon_palette_brand_pokeball_red</light>
+        <dark>@color/pokemon_palette_brand_coral_red</dark>
+    </color>
+    <!-- pokemon_state_selected -->
+    <color name="pokemon_palette_ui_selected">
+        <light>@color/pokemon_palette_brand_pokeball_red</light>
+        <dark>@color/pokemon_palette_brand_coral_red</dark>
+    </color>
+    <color name="pokemon_palette_ui_white">@color/pokemon_palette_brand_pokeball_white</color>
+    <!-- pokemon_action_pressed -->
+    <color name="pokemon_palette_ui_primary_pressed">
+        <light>@color/pokemon_palette_brand_pressed_red</light>
+        <dark>@color/pokemon_palette_brand_pressed_coral</dark>
+    </color>
+    <!-- pokemon_state_selected_background -->
+    <color name="pokemon_palette_ui_selected_background">
+        <light>@color/pokemon_palette_brand_pale_red</light>
+        <dark>@color/pokemon_palette_brand_deep_crimson</dark>
+    </color>
+    <!-- pokemon_text_primary -->
+    <color name="pokemon_palette_ui_body">
+        <light>@color/pokemon_palette_brand_ink_black</light>
+        <dark>@color/pokemon_palette_brand_pokeball_white</dark>
+    </color>
+    <!-- pokemon_background_canvas -->
+    <color name="pokemon_palette_ui_canvas">
+        <light>@color/pokemon_palette_brand_pokeball_white</light>
+        <dark>@color/pokemon_palette_brand_ink_black</dark>
+    </color>
+</resources>

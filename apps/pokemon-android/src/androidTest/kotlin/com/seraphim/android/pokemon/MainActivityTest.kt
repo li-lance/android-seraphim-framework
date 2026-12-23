@@ -2,14 +2,19 @@ package com.seraphim.android.pokemon
 
 import android.app.LocaleConfig
 import android.content.res.Configuration
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.filters.SdkSuppress
 import com.seraphim.shared.i18n.MR
+import com.seraphim.shared.i18n.pokemon_background_canvas
 import com.seraphim.shared.i18n.pokemon_empty_description
 import com.seraphim.shared.i18n.pokemon_empty_title
 import com.seraphim.shared.i18n.theme_switch_to_dark
@@ -79,6 +84,7 @@ class MainActivityTest {
 
         val nightMode = activity.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         val dark = nightMode == Configuration.UI_MODE_NIGHT_YES
+        assertHomeCanvas(dark)
         val switchToLight = activity.getString(MR.strings.theme_switch_to_light.resourceId)
         val switchToDark = activity.getString(MR.strings.theme_switch_to_dark.resourceId)
         compose.onNodeWithContentDescription(
@@ -86,14 +92,28 @@ class MainActivityTest {
         ).performClick()
         val toggle = compose.onNodeWithContentDescription(if (dark) switchToDark else switchToLight)
         toggle.assertIsDisplayed()
+        assertHomeCanvas(!dark)
         assertEquals(!dark, safeKvGet(DARK_THEME_KEY, dark))
         compose.activityRule.scenario.recreate()
         toggle.assertIsDisplayed()
+        assertHomeCanvas(!dark)
 
         kvRemove(DARK_THEME_KEY)
         compose.onNodeWithContentDescription(if (dark) switchToLight else switchToDark)
             .assertIsDisplayed()
+        assertHomeCanvas(dark)
         (!dark).safeKvSave(DARK_THEME_KEY)
         toggle.assertIsDisplayed()
+    }
+
+    private fun assertHomeCanvas(dark: Boolean) {
+        val config = Configuration().apply {
+            uiMode = if (dark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
+        }
+        val context = compose.activity.createConfigurationContext(config)
+        val expected = MR.colors.pokemon_background_canvas.getColor(context)
+        val pixels = compose.onRoot().captureToImage().toPixelMap()
+        // Sample the empty side margin, clear of content and system bars.
+        assertEquals(expected, pixels[1, pixels.height / 2].toArgb())
     }
 }

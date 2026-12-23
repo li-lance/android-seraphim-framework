@@ -58,6 +58,8 @@
 | `:android:core:logging`                       | `com.seraphim.android.core.logging`         | Android 日志初始化和文件写入               |
 | `:android:core:permissions`                   | `com.seraphim.android.core.permissions`     | Android 运行时权限管理                     |
 | `:android:core:storage-compose`               | `com.seraphim.android.core.storage.compose` | 在 Compose 中按生命周期订阅键值            |
+| `:android:core:theme`                         | `com.seraphim.android.core.theme`           | Pokédex 明暗主题与属性配色                 |
+| `:android:core:ui-components`                 | `com.seraphim.android.core.ui.components`   | Android Compose 组件库，导出主题模块       |
 
 ### 接入与迁移
 
@@ -225,7 +227,9 @@ adb shell am start -n com.seraphim.pokemon/com.seraphim.android.pokemon.MainActi
 
 ## 代码规范
 
-- 根项目、Android、JVM 和 KMP 约定插件直接配置 Spotless 与 ktlint，无需额外加载初始化脚本。
+- Android Studio 和 Spotless 调用的 ktlint 共用根目录的 [.editorconfig](.editorconfig)。在这里调整 Kotlin
+  格式和规则例外。[Spotless 约定插件](build-logic/convention/src/main/kotlin/com/seraphim/plugin/Spotless.kt)
+  负责选择检查范围和版本目录中的 ktlint 版本。
 - `./gradlew spotlessCheck` 检查所有模块，`./gradlew :shared:network:spotlessApply` 可按模块修复格式。
 - `seraphim.android.lint` 统一配置 Lint，输出 XML 和 SARIF 报告。
 

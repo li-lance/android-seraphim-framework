@@ -58,8 +58,8 @@ Pokédex 标题、空图鉴和右上角的主题按钮。首页无需联网。�
 下面以把图鉴列表接入首页为例，说明建议的开发顺序。
 
 1. **写出 Android 验收场景。** 首次加载展示进度，成功时显示名称，空结果展示空状态，请求失败时允许重试。明确刷新后是否保留已有内容。
-2. **用样例数据跑通 Compose 交互。** 让页面接收状态和事件回调。预览和设备测试可以直接构造成功、空列表和失败状态。需要跨重组管理异步请求时，可用
-   ViewModel 持有状态，避免每次重组都发起请求。
+2. **用样例数据跑通 Compose 交互。** 让组件和页面接收状态与事件回调，并分别编写
+   [Compose Preview](#组件和页面的-compose-preview)。需要跨重组管理异步请求时，可用 ViewModel 持有状态，避免每次重组都发起请求。
 3. **接入产品层。** 从已注册的 Koin
    模块取得 [PokemonCatalog](../apps/pokemon-bootstrap/src/commonMain/kotlin/com/seraphim/pokemon/bootstrap/PokemonCatalog.kt)
    ，在协程中调用 `list(offset = 0, limit = 20, refresh = false)`。用户主动刷新时传 `true`。先判断
@@ -70,8 +70,42 @@ Pokédex 标题、空图鉴和右上角的主题按钮。首页无需联网。�
 5. **先验收 Android，再验证共享变化。** 例如修改刷新策略时，给 `commonTest` 增加请求次数断言，在 Android
    Host Test、iOS 模拟器和浏览器上分别执行。再检查移动端 Room 和浏览器 IndexedDB 是否符合预期。
 
+### 组件和页面的 Compose Preview
+
+**每个新增或修改的 Compose 组件和页面都必须有对应的 `@Preview`。** 已有预览要随界面同步更新。
+组件应能独立预览，页面预览应展示完整布局。即使页面预览包含某个组件，也要为该组件单独提供预览。
+
+- 用固定的样例数据和空回调调用实际 UI，避免预览依赖 Koin、真实网络请求或本地存储。
+- 按改动选择有代表性的状态，例如按钮的可用和禁用状态、列表的加载中、空结果、加载成功和失败状态。
+  涉及主题或布局适配时，补充对应的明暗模式或屏幕尺寸预览。
+
+以 [PokemonHomeScreen.kt](../apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/ui/PokemonHomeScreen.kt)
+为例，下面的预览可放在同一文件中。单独预览 `PokemonHeader` 时用 `PokemonTheme` 提供主题，
+而 `PokemonHomeScreen` 内部已经应用主题，直接传入 `darkTheme` 即可。
+
+```kotlin
+@Preview(name = "首页标题栏 · 深色", locale = "zh")
+@Composable
+private fun PokemonHeaderDarkPreview() {
+    PokemonTheme(darkTheme = true) {
+        Surface {
+            PokemonHeader(darkTheme = true, onToggleTheme = {})
+        }
+    }
+}
+
+@Preview(name = "首页 · 空图鉴 · 深色", locale = "zh")
+@Composable
+private fun PokemonHomeDarkPreview() {
+    PokemonHomeScreen(darkTheme = true, onToggleTheme = {})
+}
+```
+
 ### 常用接入点
 
+- **主题。** `:android:core:ui-components` 导出 [theme](../android/core/theme/README.md) 提供的
+  `PokemonTheme`、`MaterialTheme.pokemonColors` 和 `PokemonDimensions`。首页把当前的 `darkTheme`
+  传给 `PokemonTheme`，由主题统一设置背景、文字和按钮配色。
 - **文案。** 在 [i18n](../shared/i18n/README.md) 的 `base/strings.xml` 和 `zh/strings.xml` 添加同名键，导入
   `MR` 和生成的扩展属性。Compose 通过 `stringResource(MR.strings.pokemon_empty_title.resourceId)`
   读取。无障碍描述也使用共享资源。
@@ -97,11 +131,14 @@ DSL，添加功能插件前先核对其引入的依赖和注入框架。
 
 ## 提交前验证
 
-按本次改动选择命令。`spotlessCheck` 检查格式，`lintDebug` 分析 Android 问题，`assembleDebug` 负责打包。可在一次
-Gradle 调用中显式执行三项任务。
+每次开发完成后都要从仓库根目录运行 `./gradlew spotlessCheck`，全仓通过后才能完成任务。
+按改动范围补充 Android Lint、打包和设备测试。
+
+改动 Compose 界面时，在 Android Studio 中逐一打开本次涉及的组件和页面预览，确认能正常渲染，
+并检查关键状态下的文字、配色和布局。预览不能替代模拟器或真机上的交互验收。
 
 ```sh
-./gradlew :apps:pokemon-android:spotlessCheck :apps:pokemon-android:lintDebug \
+./gradlew spotlessCheck :apps:pokemon-android:lintDebug \
   :apps:pokemon-android:assembleDebug
 
 # 连接设备后运行首页测试
@@ -113,7 +150,7 @@ Gradle 调用中显式执行三项任务。
 ```
 
 - 需要自动修正应用格式时执行 `./gradlew :apps:pokemon-android:spotlessApply`，检查差异后重新运行
-  `spotlessCheck`。全仓检查使用 `./gradlew spotlessCheck`。
+  `./gradlew spotlessCheck`。
 - 检查设备测试报告 `apps/pokemon-android/build/reports/androidTests/connected/debug/index.html`
   中实际执行、跳过和失败的用例。应用 Lint 报告位于
   `apps/pokemon-android/build/reports/lint-results-debug.html`。

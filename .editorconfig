@@ -1,0 +1,26 @@
+root = true
+
+[*.{kt,kts,xml}]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{kt,kts}]
+ktlint_code_style = android_studio
+max_line_length = 100
+ij_kotlin_continuation_indent_size = 4
+ij_kotlin_indent_before_arrow_on_new_line = false
+ij_kotlin_allow_trailing_comma = true
+ij_kotlin_allow_trailing_comma_on_call_site = true
+
+# Keep java, javax and kotlin imports in the same alphabetical group as other imports.
+ij_kotlin_imports_layout = *
+ij_kotlin_name_count_to_use_star_import = 2147483647
+ij_kotlin_name_count_to_use_star_import_for_members = 2147483647
+
+# Project exceptions shared by ktlint and Spotless.
+ktlint_function_naming_ignore_when_annotated_with = Composable, Test
+ktlint_standard_function-expression-body = disabled

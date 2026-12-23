@@ -71,7 +71,7 @@ internal class CacheExecutor(
             entry?.let { minOf(it.expiresAt, it.updatedAt + config.ttl.inWholeMilliseconds) } ?: 0L
 
         fun usable() = entry != null &&
-                now() < minOf(entry.staleUntil, expires + config.maxStale.inWholeMilliseconds)
+            now() < minOf(entry.staleUntil, expires + config.maxStale.inWholeMilliseconds)
 
         val validate = request.requiresValidation()
         val fresh = cached != null && now() < expires && !validate
@@ -94,8 +94,8 @@ internal class CacheExecutor(
                     }
                     val transient =
                         error is NetworkError.Timeout ||
-                                error is NetworkError.Connection ||
-                                (error is NetworkError.Http && error.status in 500..599)
+                            error is NetworkError.Connection ||
+                            (error is NetworkError.Http && error.status in 500..599)
                     if (mode == CachePolicy.NetworkFirst &&
                         transient &&
                         cached != null &&

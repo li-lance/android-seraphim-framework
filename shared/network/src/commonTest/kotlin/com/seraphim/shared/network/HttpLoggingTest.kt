@@ -7,6 +7,8 @@ import com.seraphim.shared.logging.SeraphimLogger
 import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
+import io.ktor.client.request.forms.MultiPartFormDataContent
+import io.ktor.client.request.forms.formData
 import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.prepareGet
@@ -134,6 +136,34 @@ class HttpLoggingTest {
             assertContains(output, "[binary]")
             assertContains(output, "[stream]")
             assertFalse("payload" in output + console.messages.joinToString())
+        }
+    }
+
+    @Test
+    fun multipartKeepsFormFieldsAndFileMetadataAndRespectsResponseCharset() = runTest {
+        val engine = MockEngine {
+            respond(
+                byteArrayOf(99, 97, 102, -23),
+                headers = headersOf("Content-Type", "text/plain; charset=ISO-8859-1"),
+            )
+        }
+        HttpClient(engine) { installSeraphimHttpLogging(logs) }.use { http ->
+            val form = formData {
+                append("title", "订单")
+                append("password", "sensitive")
+                append("upload", "private payload".encodeToByteArray())
+            }
+            val response = http.post("https://example.org/orders") {
+                setBody(MultiPartFormDataContent(form))
+            }
+            assertEquals("café", response.bodyAsText())
+            val request = file.messages.first()
+            assertContains(request, "title=订单")
+            assertContains(request, "upload=[file")
+            assertContains(request, "15 bytes]")
+            assertContains(file.messages.last(), "café")
+            val output = (file.messages + console.messages).joinToString()
+            assertFalse("sensitive" in output || "private payload" in output)
         }
     }
 

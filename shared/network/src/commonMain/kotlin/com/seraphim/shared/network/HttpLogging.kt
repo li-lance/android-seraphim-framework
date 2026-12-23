@@ -29,10 +29,12 @@ import io.ktor.http.decodeURLQueryComponent
 import io.ktor.http.hostWithPortIfSpecified
 import io.ktor.util.AttributeKey
 import io.ktor.util.appendIfNameAbsent
-import io.ktor.utils.io.core.String as decodeText
+import io.ktor.utils.io.charsets.Charsets
+import io.ktor.utils.io.core.readText
 import kotlin.time.TimeSource
 import kotlin.uuid.Uuid
 import kotlinx.coroutines.CancellationException
+import kotlinx.io.Buffer
 
 internal class HttpTrace(val logs: SeraphimLogger, val level: HttpLogLevel) {
     private val id = Uuid.random()
@@ -166,21 +168,26 @@ private fun Headers.isFile(): Boolean =
     get(HttpHeaders.ContentDisposition)?.contains("attachment", ignoreCase = true) == true
 
 private fun isText(type: ContentType?) = type == null ||
-        type.contentType.equals("text", true) ||
-        type.contentSubtype.lowercase().let {
-            it.endsWith("json") ||
-                    it.endsWith("xml") ||
-                    it == "x-www-form-urlencoded" ||
-                    it == "javascript"
-        }
+    type.contentType.equals("text", true) ||
+    type.contentSubtype.lowercase().let {
+        it.endsWith("json") ||
+            it.endsWith("xml") ||
+            it == "x-www-form-urlencoded" ||
+            it == "javascript"
+    }
 
 private fun textBody(bytes: ByteArray, type: ContentType?): String {
-    val text = type?.charset()?.let { decodeText(bytes, charset = it) } ?: bytes.decodeToString()
+    val charset = type?.charset() ?: Charsets.UTF_8
+    val text = if (charset == Charsets.UTF_8) {
+        bytes.decodeToString()
+    } else {
+        Buffer().apply { write(bytes) }.readText(charset)
+    }
     if (type == null && ('\u0000' in text || '\uFFFD' in text)) return "[binary]"
     return when {
         type?.match(ContentType.Application.FormUrlEncoded) == true -> redactParams(text)
         type?.contentSubtype?.endsWith("json", true) == true ||
-                text.trimStart().firstOrNull() in listOf('{', '[') -> redactJson(text)
+            text.trimStart().firstOrNull() in listOf('{', '[') -> redactJson(text)
 
         else -> redactLogText(text)
     }
@@ -194,7 +201,8 @@ private fun OutgoingContent.preview(headers: Headers): String? = when (this) {
         val value = when {
             part !is PartData.FormItem -> {
                 val length = part.headers[HttpHeaders.ContentLength] ?: "?"
-                "[file ${part.contentType} $length bytes]"
+                val type = part.contentType ?: ContentType.Application.OctetStream
+                "[file $type $length bytes]"
             }
 
             isSensitiveField(name) -> MASK

@@ -55,6 +55,8 @@ include(
     ":android:core:logging",
     ":android:core:permissions",
     ":android:core:storage-compose",
+    ":android:core:theme",
+    ":android:core:ui-components",
     ":apps:pokemon-android",
     ":apps:pokemon-bootstrap",
     ":shared:database",

@@ -21,12 +21,12 @@ private val sensitiveKeys = setOf(
 fun isSensitiveField(name: String): Boolean {
     val key = name.lowercase().replace("-", "").replace("_", "")
     return key.endsWith("token") ||
-            key.endsWith("password") ||
-            key.endsWith("secret") ||
-            key.endsWith("apikey") ||
-            key.endsWith("authorization") ||
-            key.endsWith("cookie") ||
-            key in sensitiveKeys
+        key.endsWith("password") ||
+        key.endsWith("secret") ||
+        key.endsWith("apikey") ||
+        key.endsWith("authorization") ||
+        key.endsWith("cookie") ||
+        key in sensitiveKeys
 }
 
 private val credentials = Regex(

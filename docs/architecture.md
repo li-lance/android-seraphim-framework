@@ -13,7 +13,7 @@ Multiplatform（KMP）的共享行为，都要在它支持的每一端验证。*
 | 要改的内容                                | 位置                                                                                | 例子                                                        |
 |-------------------------------------------|-------------------------------------------------------------------------------------|-------------------------------------------------------------|
 | 某个产品的 Android 界面、交互和进程初始化 | [apps/pokemon-android](../apps/pokemon-android/)                                    | Compose 首页、主题按钮、应用启动                            |
-| 可被多个 Android 应用复用的平台能力       | [android/core](../android/core/)                                                    | 权限请求、日志落盘、按生命周期订阅存储                      |
+| 可被多个 Android 应用复用的平台能力       | [android/core](../android/core/)                                                    | Compose 主题、权限请求、日志落盘、按生命周期订阅存储        |
 | 同一产品在不同平台共用的业务和依赖组装    | [apps/pokemon-bootstrap](../apps/pokemon-bootstrap/)                                | `PokemonCatalog`、`PokemonPage`、Koin 模块和各端调用入口    |
 | 可供多个产品复用的跨端能力                | [shared](../shared/)                                                                | HTTP 请求、可选缓存、数据库、键值存储、日志、文案和工具函数 |
 | 模块构建约定和版本                        | [build-logic](../build-logic/README.md) 与 [版本目录](../gradle/libs.versions.toml) | SDK、KMP 目标、Compose、Lint、Spotless                      |
@@ -37,13 +37,17 @@ Multiplatform（KMP）的共享行为，都要在它支持的每一端验证。*
 
 箭头从使用方指向直接依赖。图中只展开 Pokédex Android 入口可达的项目模块。`:android:core:permissions` 和
 `:shared:utils` 可独立接入，当前应用没有直接使用它们。
+首页通过 `:android:core:ui-components` 使用[Android 主题模块](../android/core/theme/README.md)。
 
 ```mermaid
 flowchart TD
     app[":apps:pokemon-android"] --> boot[":apps:pokemon-bootstrap"]
     app --> logAndroid[":android:core:logging"]
     app --> kvAndroid[":android:core:storage-compose"]
+    app --> ui[":android:core:ui-components"]
     app --> strings[":shared:i18n"]
+    ui -->|api| theme[":android:core:theme"]
+    theme --> strings
     logAndroid --> log[":shared:logging"]
     kvAndroid --> kv[":shared:storage"]
     boot --> log
@@ -91,7 +95,7 @@ flowchart TD
 | `:shared:network`                          |   ✓    | ✓  |     ✓      | 请求、错误映射、取消和缓存策略       |
 | `:shared:network-cache`                    |   ✓    | ✓  |     ✓      | 命中、失效、关闭再打开后的读取       |
 | `:shared:logging`                          |   ✓    | ✓  |     ✓      | 日志级别、过滤和各端输出             |
-| `:shared:i18n`                             |   ✓    | ✓  |     ✓      | 打包资源、语言选择、实际呈现的文案   |
+| `:shared:i18n`                             |   ✓    | ✓  |     ✓      | 文案、语言切换、明暗配色和尺寸       |
 | `:shared:database`、`:shared:storage`      |   ✓    | ✓  |      —      | Room 建库与重开、MMKV 读写与订阅     |
 | `:shared:utils`                            |   ✓    | ✓  |      —      | 空值、单位换算、边界值               |
 
@@ -163,6 +167,7 @@ Host Test 在开发机 JVM
 | 日志级别和过滤规则                   | 依次运行 `:shared:logging:testAndroidHostTest`、`:shared:logging:iosSimulatorArm64Test`、`:shared:logging:wasmJsBrowserTest` | 各端的实际输出，涉及 Android 文件写入时补充设备测试 |
 | MMKV 读写和订阅                      | Android 验证设置切换、删除和重启，iOS 运行 `:shared:storage:iosSimulatorArm64Test`                                           | 类型、默认值和订阅结果在两端一致                    |
 | [共享文案](../shared/i18n/README.md) | 检查 Android XML、iOS 资源包和 Web JSON，运行 Android 语言测试                                                               | 在各端切换语言，核对文案、无障碍描述和回退结果      |
+| [配色与尺寸](../shared/i18n/README.md) | Android 运行 `:android:core:theme:connectedDebugAndroidTest`，iOS 通过 UIKit 读取打包的颜色，Web 在浏览器中读取两种模式 | 对照 Figma 验证明暗色值、透明度、间距与圆角 |
 
 ### 验证记录
 

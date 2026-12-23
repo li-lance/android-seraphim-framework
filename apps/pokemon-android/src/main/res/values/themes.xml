@@ -2,11 +2,10 @@
 <resources>
 
     <style name="Theme.Pokemon" parent="android:style/Theme.Material.Light.NoActionBar">
-        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:windowBackground">@color/pokemon_background_canvas</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
     </style>
 
-    <color name="window_background">#F7F9FC</color>
     <color name="launcher_background">#E2F4EE</color>
 </resources>

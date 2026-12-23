@@ -18,18 +18,16 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.seraphim.android.core.theme.PokemonTheme
 import com.seraphim.android.pokemon.R
 import com.seraphim.shared.i18n.MR
 import com.seraphim.shared.i18n.pokemon_empty_description
@@ -37,25 +35,9 @@ import com.seraphim.shared.i18n.pokemon_empty_title
 import com.seraphim.shared.i18n.theme_switch_to_dark
 import com.seraphim.shared.i18n.theme_switch_to_light
 
-private val lightColors = lightColorScheme(
-    surface = Color(0xFFF7F9FC),
-    onSurface = Color(0xFF1D283C),
-    onSurfaceVariant = Color(0xFF59677C),
-    secondaryContainer = Color(0xFFE7ECF4),
-    onSecondaryContainer = Color(0xFF25354F),
-)
-
-private val darkColors = darkColorScheme(
-    surface = Color(0xFF111927),
-    onSurface = Color(0xFFF1F5FC),
-    onSurfaceVariant = Color(0xFFB2C0D7),
-    secondaryContainer = Color(0xFF283750),
-    onSecondaryContainer = Color(0xFFFFD675),
-)
-
 @Composable
 internal fun PokemonHomeScreen(darkTheme: Boolean, onToggleTheme: () -> Unit) {
-    MaterialTheme(colorScheme = if (darkTheme) darkColors else lightColors) {
+    PokemonTheme(darkTheme = darkTheme) {
         Surface(Modifier.fillMaxSize()) {
             Column(
                 modifier = Modifier.safeDrawingPadding().padding(horizontal = 24.dp),
