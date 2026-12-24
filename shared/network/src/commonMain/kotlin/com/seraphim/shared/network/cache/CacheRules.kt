@@ -49,7 +49,7 @@ internal fun Response.toEntry(
     val control =
         headers.getAll(HttpHeaders.CacheControl)?.joinToString(",") ?: revalidated?.cacheControl
     val rules = control.directives()
-    if (status != 200 && revalidated == null || "no-store" in rules) return null
+    if ((status != 200 && revalidated == null) || "no-store" in rules) return null
     val vary = headers.getAll(HttpHeaders.Vary).orEmpty().flatMap {
         it.split(',')
     }.map { it.trim().lowercase() }

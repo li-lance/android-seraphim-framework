@@ -55,6 +55,7 @@ fun redactLogText(text: String): String {
 
 private fun JsonElement.masked(): JsonElement = when (this) {
     is JsonArray -> JsonArray(map { it.masked() })
+
     is JsonObject -> JsonObject(
         mapValues { (key, value) ->
             if (isSensitiveField(key)) JsonPrimitive(MASK) else value.masked()

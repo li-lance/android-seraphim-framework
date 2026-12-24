@@ -52,6 +52,7 @@ class KvStoreTest {
             store.observe(key).onEach {
                 when (step++) {
                     0 -> store[key] = 1
+
                     1 -> {
                         store[key] = 1
                         store[KvKey("other", 0)] = 99
@@ -59,6 +60,7 @@ class KvStoreTest {
                     }
 
                     2 -> store[key] = 2
+
                     3 -> store.clear()
                 }
             }.take(5).toList()

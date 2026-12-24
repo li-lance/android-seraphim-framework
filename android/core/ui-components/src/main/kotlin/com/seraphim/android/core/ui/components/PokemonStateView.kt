@@ -70,6 +70,7 @@ fun PokemonStateView(state: PokemonPageState, modifier: Modifier = Modifier) {
             }
             when (state) {
                 is PokemonPageState.Loading -> PageLoadingContent(state.message, body)
+
                 is PokemonPageState.Empty -> IllustratedState(
                     title = state.title,
                     message = state.message,
@@ -77,6 +78,7 @@ fun PokemonStateView(state: PokemonPageState, modifier: Modifier = Modifier) {
                     isError = false,
                     modifier = body,
                 )
+
                 is PokemonPageState.Error -> IllustratedState(
                     title = state.title,
                     message = state.message,

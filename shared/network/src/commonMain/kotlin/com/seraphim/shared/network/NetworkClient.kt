@@ -128,7 +128,7 @@ class NetworkClient(
         response.call.attributes.getOrNull(traceKey)?.let { builder.attributes.put(traceKey, it) }
         val status = response.status.value
         val body = response.bodyAsText()
-        if (status in 200..299 || status == 304 && HttpHeaders.IfNoneMatch in builder.headers) {
+        if (status in 200..299 || (status == 304 && HttpHeaders.IfNoneMatch in builder.headers)) {
             NetworkResult.Success(Response(status, response.headers, body))
         } else {
             NetworkResult.Failure(NetworkError.Http(status, body))
@@ -145,6 +145,7 @@ class NetworkClient(
                 -> NetworkError.Timeout(e)
 
                 is IOException -> NetworkError.Connection(e)
+
                 else -> NetworkError.Unexpected(e)
             },
         )

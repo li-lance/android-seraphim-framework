@@ -15,7 +15,7 @@
 |-------------|------------------------------------------------------------------------------------------------------------------------------------------|
 | 多仓工作树  | 根据 [manifest](../manifests/default.xml) 确认 `build-logic/`、`gradle/`、`shared/utils/`、`android/core/permissions/` 均已就位          |
 | Gradle      | 使用 [Wrapper](../gradle/wrapper/gradle-wrapper.properties)。[Daemon 配置](../gradle/gradle-daemon-jvm.properties) 指定 JetBrains JDK 21 |
-| Android SDK | 安装 API 36 和 Platform Tools。在 Android Studio 配置 SDK 路径，或在本地 `local.properties` 设置 `sdk.dir`                               |
+| Android SDK | 安装 API 37.1 和 Platform Tools。在 Android Studio 配置 SDK 路径，或在本地 `local.properties` 设置 `sdk.dir`                             |
 | 测试设备    | 使用 64 位 Android 真机或模拟器，最低 API 28。建议 API 33 及以上以覆盖系统应用语言设置                                                   |
 | 启动目标    | 选择 `pokemon-android` 的 `debug` 变体。应用 ID 为 `com.seraphim.pokemon`，Kotlin 命名空间为 `com.seraphim.android.pokemon`              |
 
@@ -158,6 +158,11 @@ DSL，添加功能插件前先核对其引入的依赖和注入框架。
 - 涉及多仓工作树时，在各自的 Git 根目录检查差异。若同时改动版本目录、约定插件和使用方，提交说明列出关联变更，便于其他开发者同步。
 
 ## 常见问题
+
+遇到 `Timeout waiting to lock build logic queue` 时，先运行 `./gradlew --status`，
+再用 `lsof .gradle/noVersion/buildLogic.lock` 核对报错中的持锁进程。升级 Gradle 后首次同步可能仍在下载编译器。
+让正在进行的构建结束，或在发起它的终端或 IDE 中取消，再运行 `./gradlew help` 验证配置并重新同步。
+下载长时间没有进展时检查 Gradle 代理和仓库连通性。不要删除正在使用的锁文件。
 
 | 现象                                   | 先检查                                                                                              |
 |----------------------------------------|-----------------------------------------------------------------------------------------------------|

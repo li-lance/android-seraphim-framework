@@ -71,6 +71,7 @@ private fun PokemonComponentsPreview() {
                 onConfirm = { overlay = Overlay.Loading },
                 onDismissRequest = close,
             )
+
             Overlay.Loading -> {
                 PokemonLoadingDialog("正在刷新")
                 LaunchedEffect(Unit) {
@@ -78,6 +79,7 @@ private fun PokemonComponentsPreview() {
                     close()
                 }
             }
+
             Overlay.Sort -> PokemonSortBottomSheet(
                 title = "图鉴排序",
                 closeLabel = "关闭",
@@ -86,6 +88,7 @@ private fun PokemonComponentsPreview() {
                 onSelect = { sort = it },
                 onDismissRequest = close,
             )
+
             Overlay.Filter -> {
                 var draft by remember { mutableStateOf(applied) }
                 PokemonFilterBottomSheet(
@@ -107,6 +110,7 @@ private fun PokemonComponentsPreview() {
                     )
                 }
             }
+
             null -> Unit
         }
     }

@@ -19,24 +19,24 @@
 
 | 类别             | 技术选型                                  | 版本           |
 |------------------|-------------------------------------------|----------------|
-| **语言**         | Kotlin (Multiplatform)                    | 2.4.20         |
-| **Android 构建** | AGP (Android Gradle Plugin)               | 9.1.1          |
-| **UI 框架**      | Jetpack Compose + Material3               | BOM 2025.12.01 |
-| **依赖注入**     | Koin（示例应用使用 DSL）                  | 4.1.1          |
-| **网络请求**     | Ktor (多平台 HTTP 客户端)                 | 3.4.0          |
-| **本地数据库**   | Room (KMP, Bundled SQLite)                | 2.8.4          |
+| **语言**         | Kotlin (Multiplatform)                    | 2.5.0          |
+| **Android 构建** | AGP (Android Gradle Plugin)               | 9.4.1          |
+| **UI 框架**      | Jetpack Compose + Material3               | BOM 2026.12.00 |
+| **依赖注入**     | Koin（示例应用使用 DSL）                  | 4.2.2          |
+| **网络请求**     | Ktor (多平台 HTTP 客户端)                 | 3.6.3          |
+| **本地数据库**   | Room (KMP, Bundled SQLite)                | 2.8.5          |
 | **KV 存储**      | 腾讯 MMKV KMP                             | 2.5.0          |
 | **国际化**       | MOKO Resources                            | 0.27.1         |
-| **序列化**       | Kotlinx Serialization                     | 1.10.0         |
-| **协程**         | Kotlinx Coroutines                        | 1.10.2         |
+| **序列化**       | Kotlinx Serialization                     | 1.13.0         |
+| **协程**         | Kotlinx Coroutines                        | 1.11.0         |
 | **图片加载**     | Coil                                      | 2.7.0          |
-| **导航**         | Jetpack Navigation + Compose Destinations | 2.9.6          |
-| **API 代码生成** | OpenAPI Generator                         | 7.14.0         |
-| **代码格式化**   | Spotless + ktlint                         | 8.3.0 / 1.4.0  |
+| **导航**         | Jetpack Navigation + Compose Destinations | 2.10.2         |
+| **API 代码生成** | OpenAPI Generator                         | 7.28.0         |
+| **代码格式化**   | Spotless + ktlint                         | 8.12.0 / 1.8.0 |
 | **测试**         | JUnit4, Robolectric, Roborazzi (截图测试) | —              |
-| **覆盖率**       | Jacoco                                    | 0.8.12         |
-| **Firebase**     | Analytics, Crashlytics, Performance       | BOM 34.7.0     |
-| **构建工具**     | Gradle (Kotlin DSL)                       | JDK 21         |
+| **覆盖率**       | Jacoco                                    | 0.8.16         |
+| **Firebase**     | Analytics, Crashlytics, Performance       | BOM 35.3.0     |
+| **构建工具**     | Gradle (Kotlin DSL)                       | 9.6.0 / JDK 21 |
 
 ---
 
@@ -146,13 +146,13 @@ SwiftPM 依赖。
 
 ### SDK 版本
 
-| 配置项               | 值 |
-|----------------------|----|
-| compileSdk           | 36 |
-| targetSdk            | 36 |
-| minSdk               | 28 |
-| JVM Target (Android) | 11 |
-| JVM Toolchain (KMP)  | 21 |
+| 配置项               | 值   |
+|----------------------|------|
+| compileSdk           | 37.1 |
+| targetSdk            | 36   |
+| minSdk               | 28   |
+| JVM Target (Android) | 11   |
+| JVM Toolchain (KMP)  | 21   |
 
 ### KMP 目标平台
 
@@ -174,9 +174,9 @@ SwiftPM 依赖。
 | 依赖               | 最低版本                                            |
 |--------------------|-----------------------------------------------------|
 | **JDK**            | 17+（推荐 21，Gradle Daemon 使用 JetBrains JDK 21） |
-| **Android Studio** | 需支持 AGP 9.1.1                                    |
+| **Android Studio** | 需支持 AGP 9.4.1                                    |
 | **Gradle**         | 使用项目自带 Wrapper（`gradlew`）                   |
-| **Android SDK**    | API 36 (compileSdk)                                 |
+| **Android SDK**    | API 37.1 (compileSdk)                               |
 
 ---
 

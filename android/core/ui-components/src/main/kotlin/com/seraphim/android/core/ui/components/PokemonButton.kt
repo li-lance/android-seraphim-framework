@@ -65,7 +65,9 @@ fun PokemonButton(
                 active -> colors.actionPressed
                 else -> colors.actionPrimary
             }
+
             PokemonButtonStyle.Secondary -> if (active) colors.divider else colors.control
+
             PokemonButtonStyle.Text -> if (active) colors.selectedBackground else Color.Transparent
         },
         animationSpec = tween(90, easing = LinearOutSlowInEasing),

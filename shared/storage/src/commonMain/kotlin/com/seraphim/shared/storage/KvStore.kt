@@ -8,6 +8,7 @@ data class KvKey<T : Any>(val name: String, val defaultValue: T) {
         require(name.isNotEmpty()) { "An empty storage key is not supported" }
         when (defaultValue) {
             is Boolean, is Int, is Long, is Float, is Double, is String -> Unit
+
             else -> throw IllegalArgumentException(
                 "Unsupported type: ${defaultValue::class.simpleName}",
             )

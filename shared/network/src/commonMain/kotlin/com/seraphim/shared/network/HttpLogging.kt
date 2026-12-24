@@ -186,6 +186,7 @@ private fun textBody(bytes: ByteArray, type: ContentType?): String {
     if (type == null && ('\u0000' in text || '\uFFFD' in text)) return "[binary]"
     return when {
         type?.match(ContentType.Application.FormUrlEncoded) == true -> redactParams(text)
+
         type?.contentSubtype?.endsWith("json", true) == true ||
             text.trimStart().firstOrNull() in listOf('{', '[') -> redactJson(text)
 
@@ -196,6 +197,7 @@ private fun textBody(bytes: ByteArray, type: ContentType?): String {
 @OptIn(io.ktor.utils.io.InternalAPI::class)
 private fun OutgoingContent.preview(headers: Headers): String? = when (this) {
     is OutgoingContent.NoContent -> null
+
     is MultiPartFormDataContent -> parts.joinToString("\n") { part ->
         val name = part.name.orEmpty()
         val value = when {
@@ -206,6 +208,7 @@ private fun OutgoingContent.preview(headers: Headers): String? = when (this) {
             }
 
             isSensitiveField(name) -> MASK
+
             else -> redactLogText(part.value)
         }
         "$name=$value"
