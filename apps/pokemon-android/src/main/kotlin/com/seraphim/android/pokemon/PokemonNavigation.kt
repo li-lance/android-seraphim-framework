@@ -19,11 +19,20 @@ import org.koin.compose.viewmodel.koinViewModel
 internal data object PokemonHome : NavKey
 
 @Composable
-internal fun PokemonNavigation(darkTheme: Boolean, onToggleTheme: () -> Unit) {
+internal fun PokemonNavigation(
+    darkTheme: Boolean,
+    onToggleTheme: () -> Unit,
+    dailySetting: DailySetting,
+    onToggleDaily: () -> Unit,
+    notificationSpecies: Int?,
+    onNotificationHandled: () -> Unit,
+) {
     val navigator = rememberPokemonNavigator(PokemonHome)
     // The entry outlives a theme change. Read the current values inside its composition.
     val currentTheme by rememberUpdatedState(darkTheme)
     val toggleTheme by rememberUpdatedState(onToggleTheme)
+    val currentDaily by rememberUpdatedState(dailySetting)
+    val selected by rememberUpdatedState(notificationSpecies)
     PokemonNavDisplay(navigator) {
         entry<PokemonHome> {
             val model = koinViewModel<HomeViewModel>()
@@ -34,6 +43,10 @@ internal fun PokemonNavigation(darkTheme: Boolean, onToggleTheme: () -> Unit) {
                 darkTheme = currentTheme,
                 onToggleTheme = toggleTheme,
                 refreshing = state.dialogRequests.isNotEmpty(),
+                dailySetting = currentDaily,
+                onToggleDaily = onToggleDaily,
+                notificationSpecies = selected,
+                onNotificationHandled = onNotificationHandled,
             )
         }
     }

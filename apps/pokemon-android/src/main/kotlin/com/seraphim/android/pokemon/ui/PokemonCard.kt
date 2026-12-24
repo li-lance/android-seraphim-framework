@@ -50,7 +50,9 @@ import com.seraphim.android.core.ui.components.PokemonTypeStyle
 import com.seraphim.android.pokemon.HomeState
 import com.seraphim.android.pokemon.Pokemon
 import com.seraphim.android.pokemon.R
+import com.seraphim.android.pokemon.artwork
 import com.seraphim.android.pokemon.featuredArtwork
+import com.seraphim.android.pokemon.thumbnail
 import com.seraphim.shared.i18n.MR
 import com.seraphim.shared.i18n.home_add
 import com.seraphim.shared.i18n.home_bug
@@ -112,30 +114,17 @@ internal fun PokemonArt(item: Pokemon, modifier: Modifier = Modifier) {
             null
         } else {
             remember(sheet, item.id) {
-                // 12 cells per row, with cell zero reserved for a missing species.
-                sheet?.let {
-                    val width = it.width / 12
-                    val height = width * 3 / 4
-                    val top = item.id / 12 * height
-                    if (height == 0 || top + height > it.height) return@let null
-                    BitmapPainter(
-                        Bitmap.createBitmap(it, item.id % 12 * width, top, width, height)
-                            .asImageBitmap(),
-                    )
-                }
+                sheet?.thumbnail(item.id)?.let { BitmapPainter(it.asImageBitmap()) }
             }
         }
     AsyncImage(
-        model = drawable ?: ARTWORK_URL + item.id.toString().padStart(3, '0') + ".png",
+        model = item.artwork,
         contentDescription = null,
         modifier = modifier,
         placeholder = placeholder,
         error = placeholder,
     )
 }
-
-private const val ARTWORK_URL =
-    "https://www.pokemon.com/static-assets/content-assets/cms2/img/pokedex/full/"
 
 @Composable
 internal fun TypeTags(item: Pokemon) {

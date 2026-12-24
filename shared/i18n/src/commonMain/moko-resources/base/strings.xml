@@ -91,4 +91,32 @@
     <string name="home_bug">Bug</string>
     <string name="home_steel">Steel</string>
     <string name="home_dark_type">Dark</string>
+
+    <string name="daily_label">Daily Pokémon</string>
+    <string name="daily_description">A new pick around 9:30 AM</string>
+    <string name="daily_group">Notifications</string>
+    <string name="daily_off">Off</string>
+    <string name="daily_blocked">Blocked</string>
+    <string name="daily_permission_title">Get daily picks?</string>
+    <string name="daily_permission">Get a new pick around 9:30 AM.\nTap to open its Pokédex entry.</string>
+    <string name="daily_permission_skip">Not now</string>
+    <string name="daily_permission_continue">Continue</string>
+    <string name="daily_blocked_title">Notifications are off</string>
+    <string name="daily_blocked_message">Turn on notifications in Settings\nto get your daily Pokémon pick.</string>
+    <string name="daily_blocked_later">Later</string>
+    <string name="daily_blocked_settings">Settings</string>
+    <string name="daily_next">Another Pokémon</string>
+    <string name="daily_saved">Added to favorites</string>
+    <string name="daily_question_25">What is hidden in its cheeks?</string>
+    <string name="daily_answer_25">Pikachu has an electric sac in each cheek. When in danger, it releases the electricity it has stored.</string>
+    <string name="daily_question_1">What grows on its back?</string>
+    <string name="daily_question_4">What does its tail flame tell us?</string>
+    <string name="daily_question_7">How does it use water?</string>
+    <string name="daily_question">How tall is it, and how much does it weigh?</string>
+    <string name="daily_type">%1$s type</string>
+    <string name="daily_measurements">%1$s is %2$s m tall and weighs %3$s kg.</string>
+    <string name="daily_generation_question">Which generation did it first appear in?</string>
+    <string name="daily_generation_answer">%1$s first appeared in Generation %2$s.</string>
+    <string name="daily_stats_question">Can you guess its base stat total?</string>
+    <string name="daily_stats_answer">The six base stats of %1$s add up to %2$s.</string>
 </resources>

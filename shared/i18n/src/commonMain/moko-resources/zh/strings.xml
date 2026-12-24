@@ -91,4 +91,32 @@
     <string name="home_bug">虫</string>
     <string name="home_steel">钢</string>
     <string name="home_dark_type">恶</string>
+
+    <string name="daily_label">每日宝可梦</string>
+    <string name="daily_description">每天上午 9:30 左右推荐一只</string>
+    <string name="daily_group">通知</string>
+    <string name="daily_off">未开启</string>
+    <string name="daily_blocked">已关闭</string>
+    <string name="daily_permission_title">开启每日推荐？</string>
+    <string name="daily_permission">每天上午 9:30 左右推荐一只宝可梦，\n点开通知就能查看它的图鉴。</string>
+    <string name="daily_permission_skip">暂不开启</string>
+    <string name="daily_permission_continue">继续</string>
+    <string name="daily_blocked_title">通知已关闭</string>
+    <string name="daily_blocked_message">请在系统设置中允许发送通知，\n就能收到每日宝可梦推荐。</string>
+    <string name="daily_blocked_later">稍后再说</string>
+    <string name="daily_blocked_settings">去设置</string>
+    <string name="daily_next">换一只</string>
+    <string name="daily_saved">已收藏</string>
+    <string name="daily_question_25">它的脸颊里藏着什么？</string>
+    <string name="daily_answer_25">皮卡丘的脸颊两侧各有一个电气袋。遇到危险时，它会释放积攒的电力。</string>
+    <string name="daily_question_1">它背上的种子会长大吗？</string>
+    <string name="daily_question_4">尾巴上的火焰代表什么？</string>
+    <string name="daily_question_7">它能从嘴里喷出什么？</string>
+    <string name="daily_question">猜猜它有多高、多重？</string>
+    <string name="daily_type">%1$s属性</string>
+    <string name="daily_measurements">%1$s身高 %2$s 米，体重 %3$s 千克。</string>
+    <string name="daily_generation_question">它最早出现在哪一代？</string>
+    <string name="daily_generation_answer">%1$s首次出现在第 %2$s 世代。</string>
+    <string name="daily_stats_question">猜猜它的种族值总和是多少？</string>
+    <string name="daily_stats_answer">%1$s的六项种族值相加，总和为 %2$s。</string>
 </resources>

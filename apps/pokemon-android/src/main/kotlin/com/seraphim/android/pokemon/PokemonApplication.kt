@@ -19,6 +19,7 @@ private val storageModule = module {
 
 private val homeModule = module {
     single { HomeCatalog(androidApplication().resources, get()) }
+    single { DailyPokemon(androidApplication(), get(), get()) }
     viewModel { HomeViewModel(get(), get()) }
 }
 

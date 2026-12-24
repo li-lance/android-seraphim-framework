@@ -1,6 +1,7 @@
 package com.seraphim.android.pokemon
 
 import android.app.LocaleConfig
+import android.content.Intent
 import android.content.res.Configuration
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -13,6 +14,7 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -130,6 +132,31 @@ class MainActivityTest {
         assertHomeCanvas(dark)
         (!dark).safeKvSave(DARK_THEME_KEY)
         toggle.assertIsDisplayed()
+    }
+
+    @Test
+    fun notificationOpensTheRequestedEntryAndIsConsumedOnce() {
+        awaitHome()
+        compose.onNodeWithTag("tab-Profile").performClick()
+        compose.onNodeWithTag("daily-reminder").assertIsDisplayed()
+        compose.runOnIdle {
+            val activity = compose.activity
+            activity.startActivity(
+                Intent(activity, MainActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                    .putExtra(EXTRA_SPECIES, 517),
+            )
+        }
+        compose.waitUntil(10_000) {
+            compose.onAllNodesWithText("#0517", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithContentDescription(
+            compose.activity.getString(MR.strings.home_close.resourceId),
+        ).performClick()
+        compose.waitForIdle()
+        compose.activityRule.scenario.recreate()
+        compose.waitForIdle()
+        compose.onNodeWithText("#0517", substring = true).assertDoesNotExist()
     }
 
     private fun awaitHome() {

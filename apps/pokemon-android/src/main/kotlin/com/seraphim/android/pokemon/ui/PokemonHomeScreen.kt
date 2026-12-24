@@ -2,7 +2,6 @@ package com.seraphim.android.pokemon.ui
 
 import android.content.res.Configuration
 import android.graphics.Bitmap
-import android.graphics.drawable.BitmapDrawable
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
@@ -72,9 +71,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import coil.imageLoader
-import coil.request.ImageRequest
-import coil.size.Size
 import com.seraphim.android.core.framework.Async
 import com.seraphim.android.core.theme.PokemonDimensions
 import com.seraphim.android.core.theme.PokemonTheme
@@ -86,6 +82,7 @@ import com.seraphim.android.core.ui.components.PokemonPageState
 import com.seraphim.android.core.ui.components.PokemonSortBottomSheet
 import com.seraphim.android.core.ui.components.PokemonStateAction
 import com.seraphim.android.core.ui.components.PokemonStateView
+import com.seraphim.android.pokemon.DailySetting
 import com.seraphim.android.pokemon.DexFilter
 import com.seraphim.android.pokemon.DexOrder
 import com.seraphim.android.pokemon.HomeIntent
@@ -93,6 +90,7 @@ import com.seraphim.android.pokemon.HomeState
 import com.seraphim.android.pokemon.HomeTab
 import com.seraphim.android.pokemon.Pokemon
 import com.seraphim.android.pokemon.R
+import com.seraphim.android.pokemon.thumbnailSheet
 import com.seraphim.shared.i18n.MR
 import com.seraphim.shared.i18n.home_all_entries
 import com.seraphim.shared.i18n.home_another
@@ -132,10 +130,22 @@ internal fun PokemonHomeScreen(
     darkTheme: Boolean,
     onToggleTheme: () -> Unit,
     refreshing: Boolean = false,
+    dailySetting: DailySetting = DailySetting.Off,
+    onToggleDaily: () -> Unit = {},
+    notificationSpecies: Int? = null,
+    onNotificationHandled: () -> Unit = {},
 ) {
     var searching by rememberSaveable { mutableStateOf(false) }
     var panel by rememberSaveable { mutableStateOf<Panel?>(null) }
     var detail by rememberSaveable { mutableStateOf<Int?>(null) }
+    LaunchedEffect(notificationSpecies) {
+        if (notificationSpecies != null) {
+            searching = false
+            panel = null
+            detail = notificationSpecies
+            onNotificationHandled()
+        }
+    }
     val baseTab = state.tab == HomeTab.Dex
     val grid = rememberLazyGridState()
     val scope = rememberCoroutineScope()
@@ -151,15 +161,7 @@ internal fun PokemonHomeScreen(
     val preview = LocalInspectionMode.current
     val thumbnails by
         produceState<Bitmap?>(null, context) {
-            if (!preview) {
-                val request =
-                    ImageRequest.Builder(context)
-                        .data("file:///android_asset/pokedex_thumbnails.png")
-                        .size(Size.ORIGINAL)
-                        .allowHardware(false)
-                        .build()
-                value = (context.imageLoader.execute(request).drawable as? BitmapDrawable)?.bitmap
-            }
+            if (!preview) value = context.thumbnailSheet()
         }
     CompositionLocalProvider(LocalThumbnails provides thumbnails) {
         PokemonTheme(darkTheme) {
@@ -205,6 +207,8 @@ internal fun PokemonHomeScreen(
                                         { onIntent(HomeIntent.Refresh) },
                                         Modifier.weight(1f),
                                         catalog = local,
+                                        dailySetting = dailySetting,
+                                        onToggleDaily = onToggleDaily,
                                     )
 
                                 state.entries.isEmpty() ->
@@ -550,6 +554,8 @@ private fun Profile(
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
     catalog: Async<List<Pokemon>> = Async.Uninitialized,
+    dailySetting: DailySetting = DailySetting.Off,
+    onToggleDaily: () -> Unit = {},
 ) {
     val colors = MaterialTheme.pokemonColors
     Column(
@@ -597,6 +603,7 @@ private fun Profile(
             )
             Switch(checked = darkTheme, onCheckedChange = null)
         }
+        NotificationPreference(dailySetting, onToggleDaily)
         if (catalog is Async.Fail) {
             Text(
                 stringResource(
@@ -657,8 +664,27 @@ private fun NavigationPreview() {
     PokemonTheme { Surface { HomeNavigation(HomeTab.Dex, {}) } }
 }
 
-@Preview(locale = "zh")
+@Preview(locale = "zh", widthDp = 412, heightDp = 884)
+@Preview(locale = "en", widthDp = 360, heightDp = 720, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun ProfilePreview() {
-    PokemonTheme { Surface { Profile(false, {}, {}) } }
+    val dark = isSystemInDarkTheme()
+    PokemonTheme(dark) {
+        Surface {
+            Profile(
+                dark,
+                {},
+                {},
+                dailySetting = if (dark) DailySetting.On else DailySetting.NeedsPermission,
+            )
+        }
+    }
+}
+
+@Preview(locale = "zh", widthDp = 320)
+@Preview(locale = "en", widthDp = 320, uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun BlockedProfilePreview() {
+    val dark = isSystemInDarkTheme()
+    PokemonTheme(dark) { Surface { Profile(dark, {}, {}, dailySetting = DailySetting.Blocked) } }
 }

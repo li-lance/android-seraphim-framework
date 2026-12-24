@@ -1,14 +1,27 @@
 package com.seraphim.android.pokemon
 
+import androidx.lifecycle.viewModelScope
 import com.seraphim.android.core.framework.Async
 import com.seraphim.android.core.framework.FailureMode
 import com.seraphim.android.core.framework.LoadingMode
 import com.seraphim.android.core.framework.PokemonViewModel
 import com.seraphim.shared.storage.KvKey
 import com.seraphim.shared.storage.KvStore
+import kotlinx.coroutines.launch
 
 internal val favoriteKey = KvKey("pokedex.favorites", "")
 internal val historyKey = KvKey("pokedex.recent", "")
+
+private fun String.parseFavorites() = split(',').mapNotNull(String::toIntOrNull).toSet()
+
+internal fun KvStore.favoriteIds(): Set<Int> = this[favoriteKey].parseFavorites()
+
+// Both the UI and notification receiver modify the same set on the main thread.
+internal fun KvStore.updateFavorite(id: Int, add: Boolean) {
+    val old = favoriteIds()
+    val next = if (add) old + id else old - id
+    if (next != old) this[favoriteKey] = next.joinToString(",")
+}
 
 private val heroPool = listOf(25, 1, 4, 7)
 
@@ -52,13 +65,19 @@ internal class HomeViewModel(private val source: HomeCatalog, private val store:
     PokemonViewModel<HomeState, HomeIntent>(
         HomeState(
             deck = heroPool.take(1) + heroPool.drop(1).shuffled(),
-            favorites = store[favoriteKey].split(',').mapNotNull(String::toIntOrNull).toSet(),
+            favorites = store.favoriteIds(),
             recent = store[historyKey].lines().filter(String::isNotBlank),
         ),
     ) {
     private var index = emptyList<Pokemon>()
 
     init {
+        viewModelScope.launch {
+            store.observe(favoriteKey).collect {
+                val ids = it.parseFavorites()
+                setState { copy(favorites = ids) }
+            }
+        }
         dispatch(HomeIntent.Load)
     }
 
@@ -82,10 +101,7 @@ internal class HomeViewModel(private val source: HomeCatalog, private val store:
             is HomeIntent.Filter -> setState { copy(filter = intent.filter) }
 
             is HomeIntent.Favorite -> {
-                val old = withState { it.content.favorites }
-                val next = if (intent.id in old) old - intent.id else old + intent.id
-                store[favoriteKey] = next.joinToString(",")
-                setState { copy(favorites = next) }
+                store.updateFavorite(intent.id, withState { intent.id !in it.content.favorites })
             }
 
             is HomeIntent.Remember -> {
