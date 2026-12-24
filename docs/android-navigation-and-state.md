@@ -3,20 +3,36 @@
 [Android 开发指南](android-development.md) · [项目架构](architecture.md) · [请求 API 设计](superpowers/specs/2026-12-24-pokemon-viewmodel-design.md)
 
 **首页开发从 [PokemonNavigation.kt](../apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/PokemonNavigation.kt) 的
-`entry<PokemonHome>` 开始。** 正式应用目前只有空图鉴和主题开关。列表、详情和可控响应都在
-`androidTest`，没有接入新接口。可以先读 [测试用的页面模型](../apps/pokemon-android/src/androidTest/kotlin/com/seraphim/android/pokemon/fixture/CatalogFixture.kt)
-与 [导航交互测试](../apps/pokemon-android/src/androidTest/kotlin/com/seraphim/android/pokemon/PokemonNavigationTest.kt)。
+`entry<PokemonHome>` 开始。**
 
-## 接入首页的顺序
+## 正式首页
 
-1. 在 `apps/pokemon-android/src/main` 定义首页的 Intent、业务 State 和 ViewModel。用已有的
-   [PokemonCatalog.list](../apps/pokemon-bootstrap/src/commonMain/kotlin/com/seraphim/pokemon/bootstrap/PokemonCatalog.kt)
-   读取列表。首页开始请求的时机由业务确定。
-2. 在 [PokemonApplication](../apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/PokemonApplication.kt)
-   启动的 Koin 中注册页面 ViewModel。`pokemonNetworkModule` 已提供 `PokemonCatalog`，沿用现有实例和缓存。
-3. 在首页条目内取得 ViewModel 并收集状态。保留现有的 `darkTheme` 和 `onToggleTheme` 参数。
-   给 Screen 传入状态、`onIntent` 和打开详情的回调，单独给 Screen 的各个界面状态编写静态预览。
-4. 需要详情页时再定义业务路由、注册条目并处理返回。下文示例中的详情只用名称初始化页面，项目目前没有详情接口。
+1. [PokemonApplication](../apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/PokemonApplication.kt)
+   注册 `HomeCatalog` 与 `HomeViewModel`。首页条目内用 `koinViewModel` 取得实例，按生命周期收集 `uiState`。
+2. [HomeViewModel](../apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/HomeViewModel.kt)
+   首次进入时用 `request` 读取本地索引并调用 `PokemonCatalog.list`。刷新保留已有列表，失败可在「探索」重试。
+   收到空列表时展示空态。收藏编号与最近搜索通过 `KvStore` 持久化，主题仍由 Activity 订阅。
+3. [HomeCatalog](../apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/HomeCatalog.kt)
+   按接口返回的英文标识关联本地索引。图鉴默认展示 16 个精选条目，探索和搜索使用全部条目。
+   选择属性或组合筛选时，图鉴也从全部条目筛选。收藏页只筛选已收藏条目。
+4. [PokemonHomeScreen](../apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/ui/PokemonHomeScreen.kt)
+   接收状态、事件和主题参数。四个底栏入口属于同一根页面，搜索为覆盖视图，排序、筛选和条目摘要使用底部面板。
+   返回会先关闭面板和搜索，再从其他栏目回到图鉴。
+
+### 数据与图片
+
+`res/raw/pokedex.tsv` 取自 [PokeAPI CSV](https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv)，
+按全国编号收录 1–1025。每行依次是编号、接口标识、英中名称、世代、身高（分米）、体重（百克）、六项基础能力总和、
+传说标记和一至两个属性。更新索引时同时核对 `PokemonTypeStyle` 映射和缩略图覆盖范围。
+
+Coil 读取 Figma 精选原画与 [宝可梦官网原画](https://www.pokemon.com/us/pokedex)。
+网络图在加载期间或失败时使用本地 [Pokémon Showdown 图标表](https://play.pokemonshowdown.com/sprites/pokemonicons-sheet.png)。
+每行 12 格，从 0 开始按编号取图。4 段叫声使用已有 PokeAPI 素材。Nunito 字体许可见 `assets/licenses/Nunito-OFL.txt`。
+
+### 测试示例
+
+以下独立路由和可控响应示例对应 [CatalogFixture](../apps/pokemon-android/src/androidTest/kotlin/com/seraphim/android/pokemon/fixture/CatalogFixture.kt)
+与 [PokemonNavigationTest](../apps/pokemon-android/src/androidTest/kotlin/com/seraphim/android/pokemon/PokemonNavigationTest.kt)。
 
 ## 从列表把名称传给详情 ViewModel
 
@@ -152,6 +168,6 @@ Route 使用 `collectAsStateWithLifecycle()`。Screen 根据同一快照渲染
 ```
 
 设备测试覆盖参数隔离、返回、出栈、Activity 重建、替换 ViewModel 存储后的保存状态恢复，以及加载、刷新失败、
-重试和空结果。保存状态测试使用 `StateRestorationTester`，后续接入真实首页还要验收真实数据和进程恢复。
+重试和空结果。保存状态测试使用 `StateRestorationTester`，正式首页另用 `MainActivityTest` 验证搜索、筛选、排序、收藏及主题恢复。
 只改 Android 时按 Android 范围验收。改动共享请求、缓存或文案时，按[跨端验证矩阵](architecture.md#哪些端需要验证)
 逐端验证。

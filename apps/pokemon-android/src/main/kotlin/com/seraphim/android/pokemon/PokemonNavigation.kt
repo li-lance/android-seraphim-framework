@@ -6,11 +6,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import com.seraphim.android.core.navigation.PokemonNavDisplay
 import com.seraphim.android.core.navigation.rememberPokemonNavigator
 import com.seraphim.android.pokemon.ui.PokemonHomeScreen
+import com.seraphim.android.pokemon.ui.previewHome
 import kotlinx.serialization.Serializable
+import org.koin.compose.viewmodel.koinViewModel
 
 @Serializable
 internal data object PokemonHome : NavKey
@@ -23,7 +26,15 @@ internal fun PokemonNavigation(darkTheme: Boolean, onToggleTheme: () -> Unit) {
     val toggleTheme by rememberUpdatedState(onToggleTheme)
     PokemonNavDisplay(navigator) {
         entry<PokemonHome> {
-            PokemonHomeScreen(darkTheme = currentTheme, onToggleTheme = toggleTheme)
+            val model = koinViewModel<HomeViewModel>()
+            val state by model.uiState.collectAsStateWithLifecycle()
+            PokemonHomeScreen(
+                state = state.content,
+                onIntent = model::dispatch,
+                darkTheme = currentTheme,
+                onToggleTheme = toggleTheme,
+                refreshing = state.dialogRequests.isNotEmpty(),
+            )
         }
     }
 }
@@ -32,5 +43,5 @@ internal fun PokemonNavigation(darkTheme: Boolean, onToggleTheme: () -> Unit) {
 @Preview(name = "Navigation · Dark", locale = "zh", uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 private fun PokemonNavigationPreview() {
-    PokemonNavigation(darkTheme = isSystemInDarkTheme(), onToggleTheme = {})
+    PokemonHomeScreen(previewHome, {}, isSystemInDarkTheme(), {})
 }

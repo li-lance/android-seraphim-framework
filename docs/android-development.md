@@ -30,7 +30,7 @@ adb shell am start -W -n com.seraphim.pokemon/com.seraphim.android.pokemon.MainA
 ```
 
 调试包位于 `apps/pokemon-android/build/outputs/apk/debug/pokemon-android-debug.apk`。启动后应看到
-Pokédex 标题、空图鉴和右上角的主题按钮。首页无需联网。列表请求入口已经存在，首页尚未调用它。
+Pokédex 标题、今日宝可梦、属性筛选和双列图鉴。进入「我的」可切换主题与刷新图鉴。离线时使用随包索引和本地图片。
 
 ## 从启动入口找到要改的代码
 
@@ -56,11 +56,11 @@ Pokédex 标题、空图鉴和右上角的主题按钮。首页无需联网。�
 
 ## 开发一个新功能
 
-接入首页前先看 [Android 页面导航与请求状态](android-navigation-and-state.md)。其中包含 Navigation 3
+修改首页前先看 [Android 页面导航与请求状态](android-navigation-and-state.md)。其中包含 Navigation 3
 类型安全传参、Koin 创建页面 ViewModel、MVI 状态更新、加载与失败展示、重试和设备验收步骤。
-可运行的列表与详情示例只在 `androidTest` 中，正式首页仍展示原有空图鉴。
+正式首页入口为 `PokemonHome`，独立的详情路由示例与可控请求在 `androidTest` 中。
 
-下面以把图鉴列表接入首页为例，说明建议的开发顺序。
+下面以新增列表为例，说明建议的开发顺序。
 
 1. **写出 Android 验收场景。** 首次加载展示进度，成功时显示名称，空结果展示空状态，请求失败时允许重试。明确刷新后是否保留已有内容。
 2. **用样例数据跑通 Compose 交互。** 让组件和页面接收状态与事件回调，并分别编写
@@ -94,15 +94,15 @@ Pokédex 标题、空图鉴和右上角的主题按钮。首页无需联网。�
 private fun PokemonHeaderDarkPreview() {
     PokemonTheme(darkTheme = true) {
         Surface {
-            PokemonHeader(darkTheme = true, onToggleTheme = {})
+            PokemonHeader(filtered = false, onRandom = {}, onSearch = {}, onFilter = {})
         }
     }
 }
 
-@Preview(name = "首页 · 空图鉴 · 深色", locale = "zh")
+@Preview(name = "首页 · 精选 · 深色", locale = "zh")
 @Composable
 private fun PokemonHomeDarkPreview() {
-    PokemonHomeScreen(darkTheme = true, onToggleTheme = {})
+    PokemonHomeScreen(previewHome, onIntent = {}, darkTheme = true, onToggleTheme = {})
 }
 ```
 

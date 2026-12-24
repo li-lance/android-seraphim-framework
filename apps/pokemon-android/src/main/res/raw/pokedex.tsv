@@ -1,0 +1,1025 @@
+1	bulbasaur	Bulbasaur	妙蛙种子	1	7	69	318	0	Grass	Poison
+2	ivysaur	Ivysaur	妙蛙草	1	10	130	405	0	Grass	Poison
+3	venusaur	Venusaur	妙蛙花	1	20	1000	525	0	Grass	Poison
+4	charmander	Charmander	小火龙	1	6	85	309	0	Fire
+5	charmeleon	Charmeleon	火恐龙	1	11	190	405	0	Fire
+6	charizard	Charizard	喷火龙	1	17	905	534	0	Fire	Flying
+7	squirtle	Squirtle	杰尼龟	1	5	90	314	0	Water
+8	wartortle	Wartortle	卡咪龟	1	10	225	405	0	Water
+9	blastoise	Blastoise	水箭龟	1	16	855	530	0	Water
+10	caterpie	Caterpie	绿毛虫	1	3	29	195	0	Bug
+11	metapod	Metapod	铁甲蛹	1	7	99	205	0	Bug
+12	butterfree	Butterfree	巴大蝶	1	11	320	395	0	Bug	Flying
+13	weedle	Weedle	独角虫	1	3	32	195	0	Bug	Poison
+14	kakuna	Kakuna	铁壳蛹	1	6	100	205	0	Bug	Poison
+15	beedrill	Beedrill	大针蜂	1	10	295	395	0	Bug	Poison
+16	pidgey	Pidgey	波波	1	3	18	251	0	Normal	Flying
+17	pidgeotto	Pidgeotto	比比鸟	1	11	300	349	0	Normal	Flying
+18	pidgeot	Pidgeot	大比鸟	1	15	395	479	0	Normal	Flying
+19	rattata	Rattata	小拉达	1	3	35	253	0	Normal
+20	raticate	Raticate	拉达	1	7	185	413	0	Normal
+21	spearow	Spearow	烈雀	1	3	20	262	0	Normal	Flying
+22	fearow	Fearow	大嘴雀	1	12	380	442	0	Normal	Flying
+23	ekans	Ekans	阿柏蛇	1	20	69	288	0	Poison
+24	arbok	Arbok	阿柏怪	1	35	650	448	0	Poison
+25	pikachu	Pikachu	皮卡丘	1	4	60	320	0	Electric
+26	raichu	Raichu	雷丘	1	8	300	485	0	Electric
+27	sandshrew	Sandshrew	穿山鼠	1	6	120	300	0	Ground
+28	sandslash	Sandslash	穿山王	1	10	295	450	0	Ground
+29	nidoran-f	Nidoran♀	尼多兰	1	4	70	275	0	Poison
+30	nidorina	Nidorina	尼多娜	1	8	200	365	0	Poison
+31	nidoqueen	Nidoqueen	尼多后	1	13	600	505	0	Poison	Ground
+32	nidoran-m	Nidoran♂	尼多朗	1	5	90	273	0	Poison
+33	nidorino	Nidorino	尼多力诺	1	9	195	365	0	Poison
+34	nidoking	Nidoking	尼多王	1	14	620	505	0	Poison	Ground
+35	clefairy	Clefairy	皮皮	1	6	75	323	0	Fairy
+36	clefable	Clefable	皮可西	1	13	400	483	0	Fairy
+37	vulpix	Vulpix	六尾	1	6	99	299	0	Fire
+38	ninetales	Ninetales	九尾	1	11	199	505	0	Fire
+39	jigglypuff	Jigglypuff	胖丁	1	5	55	270	0	Normal	Fairy
+40	wigglytuff	Wigglytuff	胖可丁	1	10	120	435	0	Normal	Fairy
+41	zubat	Zubat	超音蝠	1	8	75	245	0	Poison	Flying
+42	golbat	Golbat	大嘴蝠	1	16	550	455	0	Poison	Flying
+43	oddish	Oddish	走路草	1	5	54	320	0	Grass	Poison
+44	gloom	Gloom	臭臭花	1	8	86	395	0	Grass	Poison
+45	vileplume	Vileplume	霸王花	1	12	186	490	0	Grass	Poison
+46	paras	Paras	派拉斯	1	3	54	285	0	Bug	Grass
+47	parasect	Parasect	派拉斯特	1	10	295	405	0	Bug	Grass
+48	venonat	Venonat	毛球	1	10	300	305	0	Bug	Poison
+49	venomoth	Venomoth	摩鲁蛾	1	15	125	450	0	Bug	Poison
+50	diglett	Diglett	地鼠	1	2	8	265	0	Ground
+51	dugtrio	Dugtrio	三地鼠	1	7	333	425	0	Ground
+52	meowth	Meowth	喵喵	1	4	42	290	0	Normal
+53	persian	Persian	猫老大	1	10	320	440	0	Normal
+54	psyduck	Psyduck	可达鸭	1	8	196	320	0	Water
+55	golduck	Golduck	哥达鸭	1	17	766	500	0	Water
+56	mankey	Mankey	猴怪	1	5	280	305	0	Fighting
+57	primeape	Primeape	火暴猴	1	10	320	455	0	Fighting
+58	growlithe	Growlithe	卡蒂狗	1	7	190	350	0	Fire
+59	arcanine	Arcanine	风速狗	1	19	1550	555	0	Fire
+60	poliwag	Poliwag	蚊香蝌蚪	1	6	124	300	0	Water
+61	poliwhirl	Poliwhirl	蚊香君	1	10	200	385	0	Water
+62	poliwrath	Poliwrath	蚊香泳士	1	13	540	510	0	Water	Fighting
+63	abra	Abra	凯西	1	9	195	310	0	Psychic
+64	kadabra	Kadabra	勇基拉	1	13	565	400	0	Psychic
+65	alakazam	Alakazam	胡地	1	15	480	500	0	Psychic
+66	machop	Machop	腕力	1	8	195	305	0	Fighting
+67	machoke	Machoke	豪力	1	15	705	405	0	Fighting
+68	machamp	Machamp	怪力	1	16	1300	505	0	Fighting
+69	bellsprout	Bellsprout	喇叭芽	1	7	40	300	0	Grass	Poison
+70	weepinbell	Weepinbell	口呆花	1	10	64	390	0	Grass	Poison
+71	victreebel	Victreebel	大食花	1	17	155	490	0	Grass	Poison
+72	tentacool	Tentacool	玛瑙水母	1	9	455	335	0	Water	Poison
+73	tentacruel	Tentacruel	毒刺水母	1	16	550	515	0	Water	Poison
+74	geodude	Geodude	小拳石	1	4	200	300	0	Rock	Ground
+75	graveler	Graveler	隆隆石	1	10	1050	390	0	Rock	Ground
+76	golem	Golem	隆隆岩	1	14	3000	495	0	Rock	Ground
+77	ponyta	Ponyta	小火马	1	10	300	410	0	Fire
+78	rapidash	Rapidash	烈焰马	1	17	950	500	0	Fire
+79	slowpoke	Slowpoke	呆呆兽	1	12	360	315	0	Water	Psychic
+80	slowbro	Slowbro	呆壳兽	1	16	785	490	0	Water	Psychic
+81	magnemite	Magnemite	小磁怪	1	3	60	325	0	Electric	Steel
+82	magneton	Magneton	三合一磁怪	1	10	600	465	0	Electric	Steel
+83	farfetchd	Farfetch’d	大葱鸭	1	8	150	377	0	Normal	Flying
+84	doduo	Doduo	嘟嘟	1	14	392	310	0	Normal	Flying
+85	dodrio	Dodrio	嘟嘟利	1	18	852	470	0	Normal	Flying
+86	seel	Seel	小海狮	1	11	900	325	0	Water
+87	dewgong	Dewgong	白海狮	1	17	1200	475	0	Water	Ice
+88	grimer	Grimer	臭泥	1	9	300	325	0	Poison
+89	muk	Muk	臭臭泥	1	12	300	500	0	Poison
+90	shellder	Shellder	大舌贝	1	3	40	305	0	Water
+91	cloyster	Cloyster	刺甲贝	1	15	1325	525	0	Water	Ice
+92	gastly	Gastly	鬼斯	1	13	1	310	0	Ghost	Poison
+93	haunter	Haunter	鬼斯通	1	16	1	405	0	Ghost	Poison
+94	gengar	Gengar	耿鬼	1	15	405	500	0	Ghost	Poison
+95	onix	Onix	大岩蛇	1	88	2100	385	0	Rock	Ground
+96	drowzee	Drowzee	催眠貘	1	10	324	328	0	Psychic
+97	hypno	Hypno	引梦貘人	1	16	756	483	0	Psychic
+98	krabby	Krabby	大钳蟹	1	4	65	325	0	Water
+99	kingler	Kingler	巨钳蟹	1	13	600	475	0	Water
+100	voltorb	Voltorb	霹雳电球	1	5	104	330	0	Electric
+101	electrode	Electrode	顽皮雷弹	1	12	666	490	0	Electric
+102	exeggcute	Exeggcute	蛋蛋	1	4	25	325	0	Grass	Psychic
+103	exeggutor	Exeggutor	椰蛋树	1	20	1200	530	0	Grass	Psychic
+104	cubone	Cubone	卡拉卡拉	1	4	65	320	0	Ground
+105	marowak	Marowak	嘎啦嘎啦	1	10	450	425	0	Ground
+106	hitmonlee	Hitmonlee	飞腿郎	1	15	498	455	0	Fighting
+107	hitmonchan	Hitmonchan	快拳郎	1	14	502	455	0	Fighting
+108	lickitung	Lickitung	大舌头	1	12	655	385	0	Normal
+109	koffing	Koffing	瓦斯弹	1	6	10	340	0	Poison
+110	weezing	Weezing	双弹瓦斯	1	12	95	490	0	Poison
+111	rhyhorn	Rhyhorn	独角犀牛	1	10	1150	345	0	Ground	Rock
+112	rhydon	Rhydon	钻角犀兽	1	19	1200	485	0	Ground	Rock
+113	chansey	Chansey	吉利蛋	1	11	346	450	0	Normal
+114	tangela	Tangela	蔓藤怪	1	10	350	435	0	Grass
+115	kangaskhan	Kangaskhan	袋兽	1	22	800	490	0	Normal
+116	horsea	Horsea	墨海马	1	4	80	295	0	Water
+117	seadra	Seadra	海刺龙	1	12	250	440	0	Water
+118	goldeen	Goldeen	角金鱼	1	6	150	320	0	Water
+119	seaking	Seaking	金鱼王	1	13	390	450	0	Water
+120	staryu	Staryu	海星星	1	8	345	340	0	Water
+121	starmie	Starmie	宝石海星	1	11	800	520	0	Water	Psychic
+122	mr-mime	Mr. Mime	魔墙人偶	1	13	545	460	0	Psychic	Fairy
+123	scyther	Scyther	飞天螳螂	1	15	560	500	0	Bug	Flying
+124	jynx	Jynx	迷唇姐	1	14	406	455	0	Ice	Psychic
+125	electabuzz	Electabuzz	电击兽	1	11	300	490	0	Electric
+126	magmar	Magmar	鸭嘴火兽	1	13	445	495	0	Fire
+127	pinsir	Pinsir	凯罗斯	1	15	550	500	0	Bug
+128	tauros	Tauros	肯泰罗	1	14	884	490	0	Normal
+129	magikarp	Magikarp	鲤鱼王	1	9	100	200	0	Water
+130	gyarados	Gyarados	暴鲤龙	1	65	2350	540	0	Water	Flying
+131	lapras	Lapras	拉普拉斯	1	25	2200	535	0	Water	Ice
+132	ditto	Ditto	百变怪	1	3	40	288	0	Normal
+133	eevee	Eevee	伊布	1	3	65	325	0	Normal
+134	vaporeon	Vaporeon	水伊布	1	10	290	525	0	Water
+135	jolteon	Jolteon	雷伊布	1	8	245	525	0	Electric
+136	flareon	Flareon	火伊布	1	9	250	525	0	Fire
+137	porygon	Porygon	多边兽	1	8	365	395	0	Normal
+138	omanyte	Omanyte	菊石兽	1	4	75	355	0	Rock	Water
+139	omastar	Omastar	多刺菊石兽	1	10	350	495	0	Rock	Water
+140	kabuto	Kabuto	化石盔	1	5	115	355	0	Rock	Water
+141	kabutops	Kabutops	镰刀盔	1	13	405	495	0	Rock	Water
+142	aerodactyl	Aerodactyl	化石翼龙	1	18	590	515	0	Rock	Flying
+143	snorlax	Snorlax	卡比兽	1	21	4600	540	0	Normal
+144	articuno	Articuno	急冻鸟	1	17	554	580	1	Ice	Flying
+145	zapdos	Zapdos	闪电鸟	1	16	526	580	1	Electric	Flying
+146	moltres	Moltres	火焰鸟	1	20	600	580	1	Fire	Flying
+147	dratini	Dratini	迷你龙	1	18	33	300	0	Dragon
+148	dragonair	Dragonair	哈克龙	1	40	165	420	0	Dragon
+149	dragonite	Dragonite	快龙	1	22	2100	600	0	Dragon	Flying
+150	mewtwo	Mewtwo	超梦	1	20	1220	680	1	Psychic
+151	mew	Mew	梦幻	1	4	40	600	0	Psychic
+152	chikorita	Chikorita	菊草叶	2	9	64	318	0	Grass
+153	bayleef	Bayleef	月桂叶	2	12	158	405	0	Grass
+154	meganium	Meganium	大竺葵	2	18	1005	525	0	Grass
+155	cyndaquil	Cyndaquil	火球鼠	2	5	79	309	0	Fire
+156	quilava	Quilava	火岩鼠	2	9	190	405	0	Fire
+157	typhlosion	Typhlosion	火暴兽	2	17	795	534	0	Fire
+158	totodile	Totodile	小锯鳄	2	6	95	314	0	Water
+159	croconaw	Croconaw	蓝鳄	2	11	250	405	0	Water
+160	feraligatr	Feraligatr	大力鳄	2	23	888	530	0	Water
+161	sentret	Sentret	尾立	2	8	60	215	0	Normal
+162	furret	Furret	大尾立	2	18	325	415	0	Normal
+163	hoothoot	Hoothoot	咕咕	2	7	212	262	0	Normal	Flying
+164	noctowl	Noctowl	猫头夜鹰	2	16	408	452	0	Normal	Flying
+165	ledyba	Ledyba	芭瓢虫	2	10	108	265	0	Bug	Flying
+166	ledian	Ledian	安瓢虫	2	14	356	390	0	Bug	Flying
+167	spinarak	Spinarak	圆丝蛛	2	5	85	250	0	Bug	Poison
+168	ariados	Ariados	阿利多斯	2	11	335	400	0	Bug	Poison
+169	crobat	Crobat	叉字蝠	2	18	750	535	0	Poison	Flying
+170	chinchou	Chinchou	灯笼鱼	2	5	120	330	0	Water	Electric
+171	lanturn	Lanturn	电灯怪	2	12	225	460	0	Water	Electric
+172	pichu	Pichu	皮丘	2	3	20	205	0	Electric
+173	cleffa	Cleffa	皮宝宝	2	3	30	218	0	Fairy
+174	igglybuff	Igglybuff	宝宝丁	2	3	10	210	0	Normal	Fairy
+175	togepi	Togepi	波克比	2	3	15	245	0	Fairy
+176	togetic	Togetic	波克基古	2	6	32	405	0	Fairy	Flying
+177	natu	Natu	天然雀	2	2	20	320	0	Psychic	Flying
+178	xatu	Xatu	天然鸟	2	15	150	470	0	Psychic	Flying
+179	mareep	Mareep	咩利羊	2	6	78	280	0	Electric
+180	flaaffy	Flaaffy	茸茸羊	2	8	133	365	0	Electric
+181	ampharos	Ampharos	电龙	2	14	615	510	0	Electric
+182	bellossom	Bellossom	美丽花	2	4	58	490	0	Grass
+183	marill	Marill	玛力露	2	4	85	250	0	Water	Fairy
+184	azumarill	Azumarill	玛力露丽	2	8	285	420	0	Water	Fairy
+185	sudowoodo	Sudowoodo	树才怪	2	12	380	410	0	Rock
+186	politoed	Politoed	蚊香蛙皇	2	11	339	500	0	Water
+187	hoppip	Hoppip	毽子草	2	4	5	250	0	Grass	Flying
+188	skiploom	Skiploom	毽子花	2	6	10	340	0	Grass	Flying
+189	jumpluff	Jumpluff	毽子棉	2	8	30	460	0	Grass	Flying
+190	aipom	Aipom	长尾怪手	2	8	115	360	0	Normal
+191	sunkern	Sunkern	向日种子	2	3	18	180	0	Grass
+192	sunflora	Sunflora	向日花怪	2	8	85	425	0	Grass
+193	yanma	Yanma	蜻蜻蜓	2	12	380	390	0	Bug	Flying
+194	wooper	Wooper	乌波	2	4	85	210	0	Water	Ground
+195	quagsire	Quagsire	沼王	2	14	750	430	0	Water	Ground
+196	espeon	Espeon	太阳伊布	2	9	265	525	0	Psychic
+197	umbreon	Umbreon	月亮伊布	2	10	270	525	0	Dark
+198	murkrow	Murkrow	黑暗鸦	2	5	21	405	0	Dark	Flying
+199	slowking	Slowking	呆呆王	2	20	795	490	0	Water	Psychic
+200	misdreavus	Misdreavus	梦妖	2	7	10	435	0	Ghost
+201	unown	Unown	未知图腾	2	5	50	336	0	Psychic
+202	wobbuffet	Wobbuffet	果然翁	2	13	285	405	0	Psychic
+203	girafarig	Girafarig	麒麟奇	2	15	415	455	0	Normal	Psychic
+204	pineco	Pineco	榛果球	2	6	72	290	0	Bug
+205	forretress	Forretress	佛烈托斯	2	12	1258	465	0	Bug	Steel
+206	dunsparce	Dunsparce	土龙弟弟	2	15	140	415	0	Normal
+207	gligar	Gligar	天蝎	2	11	648	430	0	Ground	Flying
+208	steelix	Steelix	大钢蛇	2	92	4000	510	0	Steel	Ground
+209	snubbull	Snubbull	布鲁	2	6	78	300	0	Fairy
+210	granbull	Granbull	布鲁皇	2	14	487	450	0	Fairy
+211	qwilfish	Qwilfish	千针鱼	2	5	39	440	0	Water	Poison
+212	scizor	Scizor	巨钳螳螂	2	18	1180	500	0	Bug	Steel
+213	shuckle	Shuckle	壶壶	2	6	205	505	0	Bug	Rock
+214	heracross	Heracross	赫拉克罗斯	2	15	540	500	0	Bug	Fighting
+215	sneasel	Sneasel	狃拉	2	9	280	430	0	Dark	Ice
+216	teddiursa	Teddiursa	熊宝宝	2	6	88	330	0	Normal
+217	ursaring	Ursaring	圈圈熊	2	18	1258	500	0	Normal
+218	slugma	Slugma	熔岩虫	2	7	350	250	0	Fire
+219	magcargo	Magcargo	熔岩蜗牛	2	8	550	430	0	Fire	Rock
+220	swinub	Swinub	小山猪	2	4	65	250	0	Ice	Ground
+221	piloswine	Piloswine	长毛猪	2	11	558	450	0	Ice	Ground
+222	corsola	Corsola	太阳珊瑚	2	6	50	410	0	Water	Rock
+223	remoraid	Remoraid	铁炮鱼	2	6	120	300	0	Water
+224	octillery	Octillery	章鱼桶	2	9	285	480	0	Water
+225	delibird	Delibird	信使鸟	2	9	160	330	0	Ice	Flying
+226	mantine	Mantine	巨翅飞鱼	2	21	2200	485	0	Water	Flying
+227	skarmory	Skarmory	盔甲鸟	2	17	505	465	0	Steel	Flying
+228	houndour	Houndour	戴鲁比	2	6	108	330	0	Dark	Fire
+229	houndoom	Houndoom	黑鲁加	2	14	350	500	0	Dark	Fire
+230	kingdra	Kingdra	刺龙王	2	18	1520	540	0	Water	Dragon
+231	phanpy	Phanpy	小小象	2	5	335	330	0	Ground
+232	donphan	Donphan	顿甲	2	11	1200	500	0	Ground
+233	porygon2	Porygon2	多边兽２型	2	6	325	515	0	Normal
+234	stantler	Stantler	惊角鹿	2	14	712	465	0	Normal
+235	smeargle	Smeargle	图图犬	2	12	580	250	0	Normal
+236	tyrogue	Tyrogue	无畏小子	2	7	210	210	0	Fighting
+237	hitmontop	Hitmontop	战舞郎	2	14	480	455	0	Fighting
+238	smoochum	Smoochum	迷唇娃	2	4	60	305	0	Ice	Psychic
+239	elekid	Elekid	电击怪	2	6	235	360	0	Electric
+240	magby	Magby	鸭嘴宝宝	2	7	214	365	0	Fire
+241	miltank	Miltank	大奶罐	2	12	755	490	0	Normal
+242	blissey	Blissey	幸福蛋	2	15	468	540	0	Normal
+243	raikou	Raikou	雷公	2	19	1780	580	1	Electric
+244	entei	Entei	炎帝	2	21	1980	580	1	Fire
+245	suicune	Suicune	水君	2	20	1870	580	1	Water
+246	larvitar	Larvitar	幼基拉斯	2	6	720	300	0	Rock	Ground
+247	pupitar	Pupitar	沙基拉斯	2	12	1520	410	0	Rock	Ground
+248	tyranitar	Tyranitar	班基拉斯	2	20	2020	600	0	Rock	Dark
+249	lugia	Lugia	洛奇亚	2	52	2160	680	1	Psychic	Flying
+250	ho-oh	Ho-Oh	凤王	2	38	1990	680	1	Fire	Flying
+251	celebi	Celebi	时拉比	2	6	50	600	0	Psychic	Grass
+252	treecko	Treecko	木守宫	3	5	50	310	0	Grass
+253	grovyle	Grovyle	森林蜥蜴	3	9	216	405	0	Grass
+254	sceptile	Sceptile	蜥蜴王	3	17	522	530	0	Grass
+255	torchic	Torchic	火稚鸡	3	4	25	310	0	Fire
+256	combusken	Combusken	力壮鸡	3	9	195	405	0	Fire	Fighting
+257	blaziken	Blaziken	火焰鸡	3	19	520	530	0	Fire	Fighting
+258	mudkip	Mudkip	水跃鱼	3	4	76	310	0	Water
+259	marshtomp	Marshtomp	沼跃鱼	3	7	280	405	0	Water	Ground
+260	swampert	Swampert	巨沼怪	3	15	819	535	0	Water	Ground
+261	poochyena	Poochyena	土狼犬	3	5	136	220	0	Dark
+262	mightyena	Mightyena	大狼犬	3	10	370	420	0	Dark
+263	zigzagoon	Zigzagoon	蛇纹熊	3	4	175	240	0	Normal
+264	linoone	Linoone	直冲熊	3	5	325	420	0	Normal
+265	wurmple	Wurmple	刺尾虫	3	3	36	195	0	Bug
+266	silcoon	Silcoon	甲壳茧	3	6	100	205	0	Bug
+267	beautifly	Beautifly	狩猎凤蝶	3	10	284	395	0	Bug	Flying
+268	cascoon	Cascoon	盾甲茧	3	7	115	205	0	Bug
+269	dustox	Dustox	毒粉蛾	3	12	316	385	0	Bug	Poison
+270	lotad	Lotad	莲叶童子	3	5	26	220	0	Water	Grass
+271	lombre	Lombre	莲帽小童	3	12	325	340	0	Water	Grass
+272	ludicolo	Ludicolo	乐天河童	3	15	550	480	0	Water	Grass
+273	seedot	Seedot	橡实果	3	5	40	220	0	Grass
+274	nuzleaf	Nuzleaf	长鼻叶	3	10	280	340	0	Grass	Dark
+275	shiftry	Shiftry	狡猾天狗	3	13	596	480	0	Grass	Dark
+276	taillow	Taillow	傲骨燕	3	3	23	270	0	Normal	Flying
+277	swellow	Swellow	大王燕	3	7	198	455	0	Normal	Flying
+278	wingull	Wingull	长翅鸥	3	6	95	270	0	Water	Flying
+279	pelipper	Pelipper	大嘴鸥	3	12	280	440	0	Water	Flying
+280	ralts	Ralts	拉鲁拉丝	3	4	66	198	0	Psychic	Fairy
+281	kirlia	Kirlia	奇鲁莉安	3	8	202	278	0	Psychic	Fairy
+282	gardevoir	Gardevoir	沙奈朵	3	16	484	518	0	Psychic	Fairy
+283	surskit	Surskit	溜溜糖球	3	5	17	269	0	Bug	Water
+284	masquerain	Masquerain	雨翅蛾	3	8	36	454	0	Bug	Flying
+285	shroomish	Shroomish	蘑蘑菇	3	4	45	295	0	Grass
+286	breloom	Breloom	斗笠菇	3	12	392	460	0	Grass	Fighting
+287	slakoth	Slakoth	懒人獭	3	8	240	280	0	Normal
+288	vigoroth	Vigoroth	过动猿	3	14	465	440	0	Normal
+289	slaking	Slaking	请假王	3	20	1305	670	0	Normal
+290	nincada	Nincada	土居忍士	3	5	55	266	0	Bug	Ground
+291	ninjask	Ninjask	铁面忍者	3	8	120	456	0	Bug	Flying
+292	shedinja	Shedinja	脱壳忍者	3	8	12	236	0	Bug	Ghost
+293	whismur	Whismur	咕妞妞	3	6	163	240	0	Normal
+294	loudred	Loudred	吼爆弹	3	10	405	360	0	Normal
+295	exploud	Exploud	爆音怪	3	15	840	490	0	Normal
+296	makuhita	Makuhita	幕下力士	3	10	864	237	0	Fighting
+297	hariyama	Hariyama	铁掌力士	3	23	2538	474	0	Fighting
+298	azurill	Azurill	露力丽	3	2	20	190	0	Normal	Fairy
+299	nosepass	Nosepass	朝北鼻	3	10	970	375	0	Rock
+300	skitty	Skitty	向尾喵	3	6	110	260	0	Normal
+301	delcatty	Delcatty	优雅猫	3	11	326	400	0	Normal
+302	sableye	Sableye	勾魂眼	3	5	110	380	0	Dark	Ghost
+303	mawile	Mawile	大嘴娃	3	6	115	380	0	Steel	Fairy
+304	aron	Aron	可可多拉	3	4	600	330	0	Steel	Rock
+305	lairon	Lairon	可多拉	3	9	1200	430	0	Steel	Rock
+306	aggron	Aggron	波士可多拉	3	21	3600	530	0	Steel	Rock
+307	meditite	Meditite	玛沙那	3	6	112	280	0	Fighting	Psychic
+308	medicham	Medicham	恰雷姆	3	13	315	410	0	Fighting	Psychic
+309	electrike	Electrike	落雷兽	3	6	152	295	0	Electric
+310	manectric	Manectric	雷电兽	3	15	402	475	0	Electric
+311	plusle	Plusle	正电拍拍	3	4	42	405	0	Electric
+312	minun	Minun	负电拍拍	3	4	42	405	0	Electric
+313	volbeat	Volbeat	电萤虫	3	7	177	430	0	Bug
+314	illumise	Illumise	甜甜萤	3	6	177	430	0	Bug
+315	roselia	Roselia	毒蔷薇	3	3	20	400	0	Grass	Poison
+316	gulpin	Gulpin	溶食兽	3	4	103	302	0	Poison
+317	swalot	Swalot	吞食兽	3	17	800	467	0	Poison
+318	carvanha	Carvanha	利牙鱼	3	8	208	305	0	Water	Dark
+319	sharpedo	Sharpedo	巨牙鲨	3	18	888	460	0	Water	Dark
+320	wailmer	Wailmer	吼吼鲸	3	20	1300	400	0	Water
+321	wailord	Wailord	吼鲸王	3	145	3980	500	0	Water
+322	numel	Numel	呆火驼	3	7	240	305	0	Fire	Ground
+323	camerupt	Camerupt	喷火驼	3	19	2200	460	0	Fire	Ground
+324	torkoal	Torkoal	煤炭龟	3	5	804	470	0	Fire
+325	spoink	Spoink	跳跳猪	3	7	306	330	0	Psychic
+326	grumpig	Grumpig	噗噗猪	3	9	715	470	0	Psychic
+327	spinda	Spinda	晃晃斑	3	11	50	360	0	Normal
+328	trapinch	Trapinch	大颚蚁	3	7	150	290	0	Ground
+329	vibrava	Vibrava	超音波幼虫	3	11	153	340	0	Ground	Dragon
+330	flygon	Flygon	沙漠蜻蜓	3	20	820	520	0	Ground	Dragon
+331	cacnea	Cacnea	刺球仙人掌	3	4	513	335	0	Grass
+332	cacturne	Cacturne	梦歌仙人掌	3	13	774	475	0	Grass	Dark
+333	swablu	Swablu	青绵鸟	3	4	12	310	0	Normal	Flying
+334	altaria	Altaria	七夕青鸟	3	11	206	490	0	Dragon	Flying
+335	zangoose	Zangoose	猫鼬斩	3	13	403	458	0	Normal
+336	seviper	Seviper	饭匙蛇	3	27	525	458	0	Poison
+337	lunatone	Lunatone	月石	3	10	1680	460	0	Rock	Psychic
+338	solrock	Solrock	太阳岩	3	12	1540	460	0	Rock	Psychic
+339	barboach	Barboach	泥泥鳅	3	4	19	288	0	Water	Ground
+340	whiscash	Whiscash	鲶鱼王	3	9	236	468	0	Water	Ground
+341	corphish	Corphish	龙虾小兵	3	6	115	308	0	Water
+342	crawdaunt	Crawdaunt	铁螯龙虾	3	11	328	468	0	Water	Dark
+343	baltoy	Baltoy	天秤偶	3	5	215	300	0	Ground	Psychic
+344	claydol	Claydol	念力土偶	3	15	1080	500	0	Ground	Psychic
+345	lileep	Lileep	触手百合	3	10	238	355	0	Rock	Grass
+346	cradily	Cradily	摇篮百合	3	15	604	495	0	Rock	Grass
+347	anorith	Anorith	太古羽虫	3	7	125	355	0	Rock	Bug
+348	armaldo	Armaldo	太古盔甲	3	15	682	495	0	Rock	Bug
+349	feebas	Feebas	丑丑鱼	3	6	74	200	0	Water
+350	milotic	Milotic	美纳斯	3	62	1620	540	0	Water
+351	castform	Castform	飘浮泡泡	3	3	8	420	0	Normal
+352	kecleon	Kecleon	变隐龙	3	10	220	440	0	Normal
+353	shuppet	Shuppet	怨影娃娃	3	6	23	295	0	Ghost
+354	banette	Banette	诅咒娃娃	3	11	125	455	0	Ghost
+355	duskull	Duskull	夜巡灵	3	8	150	295	0	Ghost
+356	dusclops	Dusclops	彷徨夜灵	3	16	306	455	0	Ghost
+357	tropius	Tropius	热带龙	3	20	1000	460	0	Grass	Flying
+358	chimecho	Chimecho	风铃铃	3	6	10	455	0	Psychic
+359	absol	Absol	阿勃梭鲁	3	12	470	465	0	Dark
+360	wynaut	Wynaut	小果然	3	6	140	260	0	Psychic
+361	snorunt	Snorunt	雪童子	3	7	168	300	0	Ice
+362	glalie	Glalie	冰鬼护	3	15	2565	480	0	Ice
+363	spheal	Spheal	海豹球	3	8	395	290	0	Ice	Water
+364	sealeo	Sealeo	海魔狮	3	11	876	410	0	Ice	Water
+365	walrein	Walrein	帝牙海狮	3	14	1506	530	0	Ice	Water
+366	clamperl	Clamperl	珍珠贝	3	4	525	345	0	Water
+367	huntail	Huntail	猎斑鱼	3	17	270	485	0	Water
+368	gorebyss	Gorebyss	樱花鱼	3	18	226	485	0	Water
+369	relicanth	Relicanth	古空棘鱼	3	10	234	485	0	Water	Rock
+370	luvdisc	Luvdisc	爱心鱼	3	6	87	330	0	Water
+371	bagon	Bagon	宝贝龙	3	6	421	300	0	Dragon
+372	shelgon	Shelgon	甲壳龙	3	11	1105	420	0	Dragon
+373	salamence	Salamence	暴飞龙	3	15	1026	600	0	Dragon	Flying
+374	beldum	Beldum	铁哑铃	3	6	952	300	0	Steel	Psychic
+375	metang	Metang	金属怪	3	12	2025	420	0	Steel	Psychic
+376	metagross	Metagross	巨金怪	3	16	5500	600	0	Steel	Psychic
+377	regirock	Regirock	雷吉洛克	3	17	2300	580	1	Rock
+378	regice	Regice	雷吉艾斯	3	18	1750	580	1	Ice
+379	registeel	Registeel	雷吉斯奇鲁	3	19	2050	580	1	Steel
+380	latias	Latias	拉帝亚斯	3	14	400	600	1	Dragon	Psychic
+381	latios	Latios	拉帝欧斯	3	20	600	600	1	Dragon	Psychic
+382	kyogre	Kyogre	盖欧卡	3	45	3520	670	1	Water
+383	groudon	Groudon	固拉多	3	35	9500	670	1	Ground
+384	rayquaza	Rayquaza	烈空坐	3	70	2065	680	1	Dragon	Flying
+385	jirachi	Jirachi	基拉祈	3	3	11	600	0	Steel	Psychic
+386	deoxys-normal	Deoxys	代欧奇希斯	3	17	608	600	0	Psychic
+387	turtwig	Turtwig	草苗龟	4	4	102	318	0	Grass
+388	grotle	Grotle	树林龟	4	11	970	405	0	Grass
+389	torterra	Torterra	土台龟	4	22	3100	525	0	Grass	Ground
+390	chimchar	Chimchar	小火焰猴	4	5	62	309	0	Fire
+391	monferno	Monferno	猛火猴	4	9	220	405	0	Fire	Fighting
+392	infernape	Infernape	烈焰猴	4	12	550	534	0	Fire	Fighting
+393	piplup	Piplup	波加曼	4	4	52	314	0	Water
+394	prinplup	Prinplup	波皇子	4	8	230	405	0	Water
+395	empoleon	Empoleon	帝王拿波	4	17	845	530	0	Water	Steel
+396	starly	Starly	姆克儿	4	3	20	245	0	Normal	Flying
+397	staravia	Staravia	姆克鸟	4	6	155	340	0	Normal	Flying
+398	staraptor	Staraptor	姆克鹰	4	12	249	485	0	Normal	Flying
+399	bidoof	Bidoof	大牙狸	4	5	200	250	0	Normal
+400	bibarel	Bibarel	大尾狸	4	10	315	410	0	Normal	Water
+401	kricketot	Kricketot	圆法师	4	3	22	194	0	Bug
+402	kricketune	Kricketune	音箱蟀	4	10	255	384	0	Bug
+403	shinx	Shinx	小猫怪	4	5	95	263	0	Electric
+404	luxio	Luxio	勒克猫	4	9	305	363	0	Electric
+405	luxray	Luxray	伦琴猫	4	14	420	523	0	Electric
+406	budew	Budew	含羞苞	4	2	12	280	0	Grass	Poison
+407	roserade	Roserade	罗丝雷朵	4	9	145	515	0	Grass	Poison
+408	cranidos	Cranidos	头盖龙	4	9	315	350	0	Rock
+409	rampardos	Rampardos	战槌龙	4	16	1025	495	0	Rock
+410	shieldon	Shieldon	盾甲龙	4	5	570	350	0	Rock	Steel
+411	bastiodon	Bastiodon	护城龙	4	13	1495	495	0	Rock	Steel
+412	burmy	Burmy	结草儿	4	2	34	224	0	Bug
+413	wormadam-plant	Wormadam	结草贵妇	4	5	65	424	0	Bug	Grass
+414	mothim	Mothim	绅士蛾	4	9	233	424	0	Bug	Flying
+415	combee	Combee	三蜜蜂	4	3	55	244	0	Bug	Flying
+416	vespiquen	Vespiquen	蜂女王	4	12	385	474	0	Bug	Flying
+417	pachirisu	Pachirisu	帕奇利兹	4	4	39	405	0	Electric
+418	buizel	Buizel	泳圈鼬	4	7	295	330	0	Water
+419	floatzel	Floatzel	浮潜鼬	4	11	335	495	0	Water
+420	cherubi	Cherubi	樱花宝	4	4	33	275	0	Grass
+421	cherrim	Cherrim	樱花儿	4	5	93	450	0	Grass
+422	shellos	Shellos	无壳海兔	4	3	63	325	0	Water
+423	gastrodon	Gastrodon	海兔兽	4	9	299	475	0	Water	Ground
+424	ambipom	Ambipom	双尾怪手	4	12	203	482	0	Normal
+425	drifloon	Drifloon	飘飘球	4	4	12	348	0	Ghost	Flying
+426	drifblim	Drifblim	随风球	4	12	150	498	0	Ghost	Flying
+427	buneary	Buneary	卷卷耳	4	4	55	350	0	Normal
+428	lopunny	Lopunny	长耳兔	4	12	333	480	0	Normal
+429	mismagius	Mismagius	梦妖魔	4	9	44	495	0	Ghost
+430	honchkrow	Honchkrow	乌鸦头头	4	9	273	505	0	Dark	Flying
+431	glameow	Glameow	魅力喵	4	5	39	310	0	Normal
+432	purugly	Purugly	东施喵	4	10	438	452	0	Normal
+433	chingling	Chingling	铃铛响	4	2	6	285	0	Psychic
+434	stunky	Stunky	臭鼬噗	4	4	192	329	0	Poison	Dark
+435	skuntank	Skuntank	坦克臭鼬	4	10	380	479	0	Poison	Dark
+436	bronzor	Bronzor	铜镜怪	4	5	605	300	0	Steel	Psychic
+437	bronzong	Bronzong	青铜钟	4	13	1870	500	0	Steel	Psychic
+438	bonsly	Bonsly	盆才怪	4	5	150	290	0	Rock
+439	mime-jr	Mime Jr.	魔尼尼	4	6	130	310	0	Psychic	Fairy
+440	happiny	Happiny	小福蛋	4	6	244	220	0	Normal
+441	chatot	Chatot	聒噪鸟	4	5	19	411	0	Normal	Flying
+442	spiritomb	Spiritomb	花岩怪	4	10	1080	485	0	Ghost	Dark
+443	gible	Gible	圆陆鲨	4	7	205	300	0	Dragon	Ground
+444	gabite	Gabite	尖牙陆鲨	4	14	560	410	0	Dragon	Ground
+445	garchomp	Garchomp	烈咬陆鲨	4	19	950	600	0	Dragon	Ground
+446	munchlax	Munchlax	小卡比兽	4	6	1050	390	0	Normal
+447	riolu	Riolu	利欧路	4	7	202	285	0	Fighting
+448	lucario	Lucario	路卡利欧	4	12	540	525	0	Fighting	Steel
+449	hippopotas	Hippopotas	沙河马	4	8	495	330	0	Ground
+450	hippowdon	Hippowdon	河马兽	4	20	3000	525	0	Ground
+451	skorupi	Skorupi	钳尾蝎	4	8	120	330	0	Poison	Bug
+452	drapion	Drapion	龙王蝎	4	13	615	500	0	Poison	Dark
+453	croagunk	Croagunk	不良蛙	4	7	230	300	0	Poison	Fighting
+454	toxicroak	Toxicroak	毒骷蛙	4	13	444	490	0	Poison	Fighting
+455	carnivine	Carnivine	尖牙笼	4	14	270	454	0	Grass
+456	finneon	Finneon	荧光鱼	4	4	70	330	0	Water
+457	lumineon	Lumineon	霓虹鱼	4	12	240	460	0	Water
+458	mantyke	Mantyke	小球飞鱼	4	10	650	345	0	Water	Flying
+459	snover	Snover	雪笠怪	4	10	505	334	0	Grass	Ice
+460	abomasnow	Abomasnow	暴雪王	4	22	1355	494	0	Grass	Ice
+461	weavile	Weavile	玛狃拉	4	11	340	510	0	Dark	Ice
+462	magnezone	Magnezone	自爆磁怪	4	12	1800	535	0	Electric	Steel
+463	lickilicky	Lickilicky	大舌舔	4	17	1400	515	0	Normal
+464	rhyperior	Rhyperior	超甲狂犀	4	24	2828	535	0	Ground	Rock
+465	tangrowth	Tangrowth	巨蔓藤	4	20	1286	535	0	Grass
+466	electivire	Electivire	电击魔兽	4	18	1386	540	0	Electric
+467	magmortar	Magmortar	鸭嘴炎兽	4	16	680	540	0	Fire
+468	togekiss	Togekiss	波克基斯	4	15	380	545	0	Fairy	Flying
+469	yanmega	Yanmega	远古巨蜓	4	19	515	515	0	Bug	Flying
+470	leafeon	Leafeon	叶伊布	4	10	255	525	0	Grass
+471	glaceon	Glaceon	冰伊布	4	8	259	525	0	Ice
+472	gliscor	Gliscor	天蝎王	4	20	425	510	0	Ground	Flying
+473	mamoswine	Mamoswine	象牙猪	4	25	2910	530	0	Ice	Ground
+474	porygon-z	Porygon-Z	多边兽乙型	4	9	340	535	0	Normal
+475	gallade	Gallade	艾路雷朵	4	16	520	518	0	Psychic	Fighting
+476	probopass	Probopass	大朝北鼻	4	14	3400	525	0	Rock	Steel
+477	dusknoir	Dusknoir	黑夜魔灵	4	22	1066	525	0	Ghost
+478	froslass	Froslass	雪妖女	4	13	266	480	0	Ice	Ghost
+479	rotom	Rotom	洛托姆	4	3	3	440	0	Electric	Ghost
+480	uxie	Uxie	由克希	4	3	3	580	1	Psychic
+481	mesprit	Mesprit	艾姆利多	4	3	3	580	1	Psychic
+482	azelf	Azelf	亚克诺姆	4	3	3	580	1	Psychic
+483	dialga	Dialga	帝牙卢卡	4	54	6830	680	1	Steel	Dragon
+484	palkia	Palkia	帕路奇亚	4	42	3360	680	1	Water	Dragon
+485	heatran	Heatran	席多蓝恩	4	17	4300	600	1	Fire	Steel
+486	regigigas	Regigigas	雷吉奇卡斯	4	37	4200	670	1	Normal
+487	giratina-altered	Giratina	骑拉帝纳	4	45	7500	680	1	Ghost	Dragon
+488	cresselia	Cresselia	克雷色利亚	4	15	856	580	1	Psychic
+489	phione	Phione	霏欧纳	4	4	31	480	0	Water
+490	manaphy	Manaphy	玛纳霏	4	3	14	600	0	Water
+491	darkrai	Darkrai	达克莱伊	4	15	505	600	0	Dark
+492	shaymin-land	Shaymin	谢米	4	2	21	600	0	Grass
+493	arceus	Arceus	阿尔宙斯	4	32	3200	720	0	Normal
+494	victini	Victini	比克提尼	5	4	40	600	0	Psychic	Fire
+495	snivy	Snivy	藤藤蛇	5	6	81	308	0	Grass
+496	servine	Servine	青藤蛇	5	8	160	413	0	Grass
+497	serperior	Serperior	君主蛇	5	33	630	528	0	Grass
+498	tepig	Tepig	暖暖猪	5	5	99	308	0	Fire
+499	pignite	Pignite	炒炒猪	5	10	555	418	0	Fire	Fighting
+500	emboar	Emboar	炎武王	5	16	1500	528	0	Fire	Fighting
+501	oshawott	Oshawott	水水獭	5	5	59	308	0	Water
+502	dewott	Dewott	双刃丸	5	8	245	413	0	Water
+503	samurott	Samurott	大剑鬼	5	15	946	528	0	Water
+504	patrat	Patrat	探探鼠	5	5	116	255	0	Normal
+505	watchog	Watchog	步哨鼠	5	11	270	420	0	Normal
+506	lillipup	Lillipup	小约克	5	4	41	275	0	Normal
+507	herdier	Herdier	哈约克	5	9	147	370	0	Normal
+508	stoutland	Stoutland	长毛狗	5	12	610	500	0	Normal
+509	purrloin	Purrloin	扒手猫	5	4	101	281	0	Dark
+510	liepard	Liepard	酷豹	5	11	375	446	0	Dark
+511	pansage	Pansage	花椰猴	5	6	105	316	0	Grass
+512	simisage	Simisage	花椰猿	5	11	305	498	0	Grass
+513	pansear	Pansear	爆香猴	5	6	110	316	0	Fire
+514	simisear	Simisear	爆香猿	5	10	280	498	0	Fire
+515	panpour	Panpour	冷水猴	5	6	135	316	0	Water
+516	simipour	Simipour	冷水猿	5	10	290	498	0	Water
+517	munna	Munna	食梦梦	5	6	233	292	0	Psychic
+518	musharna	Musharna	梦梦蚀	5	11	605	487	0	Psychic
+519	pidove	Pidove	豆豆鸽	5	3	21	264	0	Normal	Flying
+520	tranquill	Tranquill	咕咕鸽	5	6	150	358	0	Normal	Flying
+521	unfezant	Unfezant	高傲雉鸡	5	12	290	488	0	Normal	Flying
+522	blitzle	Blitzle	斑斑马	5	8	298	295	0	Electric
+523	zebstrika	Zebstrika	雷电斑马	5	16	795	497	0	Electric
+524	roggenrola	Roggenrola	石丸子	5	4	180	280	0	Rock
+525	boldore	Boldore	地幔岩	5	9	1020	390	0	Rock
+526	gigalith	Gigalith	庞岩怪	5	17	2600	515	0	Rock
+527	woobat	Woobat	滚滚蝙蝠	5	4	21	323	0	Psychic	Flying
+528	swoobat	Swoobat	心蝙蝠	5	9	105	425	0	Psychic	Flying
+529	drilbur	Drilbur	螺钉地鼠	5	3	85	328	0	Ground
+530	excadrill	Excadrill	龙头地鼠	5	7	404	508	0	Ground	Steel
+531	audino	Audino	差不多娃娃	5	11	310	445	0	Normal
+532	timburr	Timburr	搬运小匠	5	6	125	305	0	Fighting
+533	gurdurr	Gurdurr	铁骨土人	5	12	400	405	0	Fighting
+534	conkeldurr	Conkeldurr	修建老匠	5	14	870	505	0	Fighting
+535	tympole	Tympole	圆蝌蚪	5	5	45	294	0	Water
+536	palpitoad	Palpitoad	蓝蟾蜍	5	8	170	384	0	Water	Ground
+537	seismitoad	Seismitoad	蟾蜍王	5	15	620	509	0	Water	Ground
+538	throh	Throh	投摔鬼	5	13	555	465	0	Fighting
+539	sawk	Sawk	打击鬼	5	14	510	465	0	Fighting
+540	sewaddle	Sewaddle	虫宝包	5	3	25	310	0	Bug	Grass
+541	swadloon	Swadloon	宝包茧	5	5	73	380	0	Bug	Grass
+542	leavanny	Leavanny	保姆虫	5	12	205	500	0	Bug	Grass
+543	venipede	Venipede	百足蜈蚣	5	4	53	260	0	Bug	Poison
+544	whirlipede	Whirlipede	车轮球	5	12	585	360	0	Bug	Poison
+545	scolipede	Scolipede	蜈蚣王	5	25	2005	485	0	Bug	Poison
+546	cottonee	Cottonee	木棉球	5	3	6	280	0	Grass	Fairy
+547	whimsicott	Whimsicott	风妖精	5	7	66	480	0	Grass	Fairy
+548	petilil	Petilil	百合根娃娃	5	5	66	280	0	Grass
+549	lilligant	Lilligant	裙儿小姐	5	11	163	480	0	Grass
+550	basculin-red-striped	Basculin	野蛮鲈鱼	5	10	180	460	0	Water
+551	sandile	Sandile	黑眼鳄	5	7	152	292	0	Ground	Dark
+552	krokorok	Krokorok	混混鳄	5	10	334	351	0	Ground	Dark
+553	krookodile	Krookodile	流氓鳄	5	15	963	519	0	Ground	Dark
+554	darumaka	Darumaka	火红不倒翁	5	6	375	315	0	Fire
+555	darmanitan-standard	Darmanitan	达摩狒狒	5	13	929	480	0	Fire
+556	maractus	Maractus	沙铃仙人掌	5	10	280	461	0	Grass
+557	dwebble	Dwebble	石居蟹	5	3	145	325	0	Bug	Rock
+558	crustle	Crustle	岩殿居蟹	5	14	2000	485	0	Bug	Rock
+559	scraggy	Scraggy	滑滑小子	5	6	118	348	0	Dark	Fighting
+560	scrafty	Scrafty	头巾混混	5	11	300	488	0	Dark	Fighting
+561	sigilyph	Sigilyph	象征鸟	5	14	140	490	0	Psychic	Flying
+562	yamask	Yamask	哭哭面具	5	5	15	303	0	Ghost
+563	cofagrigus	Cofagrigus	迭失棺	5	17	765	483	0	Ghost
+564	tirtouga	Tirtouga	原盖海龟	5	7	165	355	0	Water	Rock
+565	carracosta	Carracosta	肋骨海龟	5	12	810	495	0	Water	Rock
+566	archen	Archen	始祖小鸟	5	5	95	401	0	Rock	Flying
+567	archeops	Archeops	始祖大鸟	5	14	320	567	0	Rock	Flying
+568	trubbish	Trubbish	破破袋	5	6	310	329	0	Poison
+569	garbodor	Garbodor	灰尘山	5	19	1073	474	0	Poison
+570	zorua	Zorua	索罗亚	5	7	125	330	0	Dark
+571	zoroark	Zoroark	索罗亚克	5	16	811	510	0	Dark
+572	minccino	Minccino	泡沫栗鼠	5	4	58	300	0	Normal
+573	cinccino	Cinccino	奇诺栗鼠	5	5	75	470	0	Normal
+574	gothita	Gothita	哥德宝宝	5	4	58	290	0	Psychic
+575	gothorita	Gothorita	哥德小童	5	7	180	390	0	Psychic
+576	gothitelle	Gothitelle	哥德小姐	5	15	440	490	0	Psychic
+577	solosis	Solosis	单卵细胞球	5	3	10	290	0	Psychic
+578	duosion	Duosion	双卵细胞球	5	6	80	370	0	Psychic
+579	reuniclus	Reuniclus	人造细胞卵	5	10	201	490	0	Psychic
+580	ducklett	Ducklett	鸭宝宝	5	5	55	305	0	Water	Flying
+581	swanna	Swanna	舞天鹅	5	13	242	473	0	Water	Flying
+582	vanillite	Vanillite	迷你冰	5	4	57	305	0	Ice
+583	vanillish	Vanillish	多多冰	5	11	410	395	0	Ice
+584	vanilluxe	Vanilluxe	双倍多多冰	5	13	575	535	0	Ice
+585	deerling	Deerling	四季鹿	5	6	195	335	0	Normal	Grass
+586	sawsbuck	Sawsbuck	萌芽鹿	5	19	925	475	0	Normal	Grass
+587	emolga	Emolga	电飞鼠	5	4	50	428	0	Electric	Flying
+588	karrablast	Karrablast	盖盖虫	5	5	59	315	0	Bug
+589	escavalier	Escavalier	骑士蜗牛	5	10	330	495	0	Bug	Steel
+590	foongus	Foongus	哎呀球菇	5	2	10	294	0	Grass	Poison
+591	amoonguss	Amoonguss	败露球菇	5	6	105	464	0	Grass	Poison
+592	frillish-male	Frillish	轻飘飘	5	12	330	335	0	Water	Ghost
+593	jellicent-male	Jellicent	胖嘟嘟	5	22	1350	480	0	Water	Ghost
+594	alomomola	Alomomola	保姆曼波	5	12	316	470	0	Water
+595	joltik	Joltik	电电虫	5	1	6	319	0	Bug	Electric
+596	galvantula	Galvantula	电蜘蛛	5	8	143	472	0	Bug	Electric
+597	ferroseed	Ferroseed	种子铁球	5	6	188	305	0	Grass	Steel
+598	ferrothorn	Ferrothorn	坚果哑铃	5	10	1100	489	0	Grass	Steel
+599	klink	Klink	齿轮儿	5	3	210	300	0	Steel
+600	klang	Klang	齿轮组	5	6	510	440	0	Steel
+601	klinklang	Klinklang	齿轮怪	5	6	810	520	0	Steel
+602	tynamo	Tynamo	麻麻小鱼	5	2	3	275	0	Electric
+603	eelektrik	Eelektrik	麻麻鳗	5	12	220	405	0	Electric
+604	eelektross	Eelektross	麻麻鳗鱼王	5	21	805	515	0	Electric
+605	elgyem	Elgyem	小灰怪	5	5	90	335	0	Psychic
+606	beheeyem	Beheeyem	大宇怪	5	10	345	485	0	Psychic
+607	litwick	Litwick	烛光灵	5	3	31	275	0	Ghost	Fire
+608	lampent	Lampent	灯火幽灵	5	6	130	370	0	Ghost	Fire
+609	chandelure	Chandelure	水晶灯火灵	5	10	343	520	0	Ghost	Fire
+610	axew	Axew	牙牙	5	6	180	320	0	Dragon
+611	fraxure	Fraxure	斧牙龙	5	10	360	410	0	Dragon
+612	haxorus	Haxorus	双斧战龙	5	18	1055	540	0	Dragon
+613	cubchoo	Cubchoo	喷嚏熊	5	5	85	305	0	Ice
+614	beartic	Beartic	冻原熊	5	26	2600	505	0	Ice
+615	cryogonal	Cryogonal	几何雪花	5	11	1480	515	0	Ice
+616	shelmet	Shelmet	小嘴蜗	5	4	77	305	0	Bug
+617	accelgor	Accelgor	敏捷虫	5	8	253	495	0	Bug
+618	stunfisk	Stunfisk	泥巴鱼	5	7	110	471	0	Ground	Electric
+619	mienfoo	Mienfoo	功夫鼬	5	9	200	350	0	Fighting
+620	mienshao	Mienshao	师父鼬	5	14	355	510	0	Fighting
+621	druddigon	Druddigon	赤面龙	5	16	1390	485	0	Dragon
+622	golett	Golett	泥偶小人	5	10	920	303	0	Ground	Ghost
+623	golurk	Golurk	泥偶巨人	5	28	3300	483	0	Ground	Ghost
+624	pawniard	Pawniard	驹刀小兵	5	5	102	340	0	Dark	Steel
+625	bisharp	Bisharp	劈斩司令	5	16	700	490	0	Dark	Steel
+626	bouffalant	Bouffalant	爆炸头水牛	5	16	946	490	0	Normal
+627	rufflet	Rufflet	毛头小鹰	5	5	105	350	0	Normal	Flying
+628	braviary	Braviary	勇士雄鹰	5	15	410	510	0	Normal	Flying
+629	vullaby	Vullaby	秃鹰丫头	5	5	90	370	0	Dark	Flying
+630	mandibuzz	Mandibuzz	秃鹰娜	5	12	395	510	0	Dark	Flying
+631	heatmor	Heatmor	熔蚁兽	5	14	580	484	0	Fire
+632	durant	Durant	铁蚁	5	3	330	484	0	Bug	Steel
+633	deino	Deino	单首龙	5	8	173	300	0	Dark	Dragon
+634	zweilous	Zweilous	双首暴龙	5	14	500	420	0	Dark	Dragon
+635	hydreigon	Hydreigon	三首恶龙	5	18	1600	600	0	Dark	Dragon
+636	larvesta	Larvesta	燃烧虫	5	11	288	360	0	Bug	Fire
+637	volcarona	Volcarona	火神蛾	5	16	460	550	0	Bug	Fire
+638	cobalion	Cobalion	勾帕路翁	5	21	2500	580	1	Steel	Fighting
+639	terrakion	Terrakion	代拉基翁	5	19	2600	580	1	Rock	Fighting
+640	virizion	Virizion	毕力吉翁	5	20	2000	580	1	Grass	Fighting
+641	tornadus-incarnate	Tornadus	龙卷云	5	15	630	580	1	Flying
+642	thundurus-incarnate	Thundurus	雷电云	5	15	610	580	1	Electric	Flying
+643	reshiram	Reshiram	莱希拉姆	5	32	3300	680	1	Dragon	Fire
+644	zekrom	Zekrom	捷克罗姆	5	29	3450	680	1	Dragon	Electric
+645	landorus-incarnate	Landorus	土地云	5	15	680	600	1	Ground	Flying
+646	kyurem	Kyurem	酋雷姆	5	30	3250	660	1	Dragon	Ice
+647	keldeo-ordinary	Keldeo	凯路迪欧	5	14	485	580	0	Water	Fighting
+648	meloetta-aria	Meloetta	美洛耶塔	5	6	65	600	0	Normal	Psychic
+649	genesect	Genesect	盖诺赛克特	5	15	825	600	0	Bug	Steel
+650	chespin	Chespin	哈力栗	6	4	90	313	0	Grass
+651	quilladin	Quilladin	胖胖哈力	6	7	290	405	0	Grass
+652	chesnaught	Chesnaught	布里卡隆	6	16	900	530	0	Grass	Fighting
+653	fennekin	Fennekin	火狐狸	6	4	94	307	0	Fire
+654	braixen	Braixen	长尾火狐	6	10	145	409	0	Fire
+655	delphox	Delphox	妖火红狐	6	15	390	534	0	Fire	Psychic
+656	froakie	Froakie	呱呱泡蛙	6	3	70	314	0	Water
+657	frogadier	Frogadier	呱头蛙	6	6	109	405	0	Water
+658	greninja	Greninja	甲贺忍蛙	6	15	400	530	0	Water	Dark
+659	bunnelby	Bunnelby	掘掘兔	6	4	50	237	0	Normal
+660	diggersby	Diggersby	掘地兔	6	10	424	423	0	Normal	Ground
+661	fletchling	Fletchling	小箭雀	6	3	17	278	0	Normal	Flying
+662	fletchinder	Fletchinder	火箭雀	6	7	160	382	0	Fire	Flying
+663	talonflame	Talonflame	烈箭鹰	6	12	245	499	0	Fire	Flying
+664	scatterbug	Scatterbug	粉蝶虫	6	3	25	200	0	Bug
+665	spewpa	Spewpa	粉蝶蛹	6	3	84	213	0	Bug
+666	vivillon	Vivillon	彩粉蝶	6	12	170	411	0	Bug	Flying
+667	litleo	Litleo	小狮狮	6	6	135	369	0	Fire	Normal
+668	pyroar-male	Pyroar	火炎狮	6	15	815	507	0	Fire	Normal
+669	flabebe	Flabébé	花蓓蓓	6	1	1	303	0	Fairy
+670	floette	Floette	花叶蒂	6	2	9	371	0	Fairy
+671	florges	Florges	花洁夫人	6	11	100	552	0	Fairy
+672	skiddo	Skiddo	坐骑小羊	6	9	310	350	0	Grass
+673	gogoat	Gogoat	坐骑山羊	6	17	910	531	0	Grass
+674	pancham	Pancham	顽皮熊猫	6	6	80	348	0	Fighting
+675	pangoro	Pangoro	霸道熊猫	6	21	1360	495	0	Fighting	Dark
+676	furfrou	Furfrou	多丽米亚	6	12	280	472	0	Normal
+677	espurr	Espurr	妙喵	6	3	35	355	0	Psychic
+678	meowstic-male	Meowstic	超能妙喵	6	6	85	466	0	Psychic
+679	honedge	Honedge	独剑鞘	6	8	20	325	0	Steel	Ghost
+680	doublade	Doublade	双剑鞘	6	8	45	448	0	Steel	Ghost
+681	aegislash-shield	Aegislash	坚盾剑怪	6	17	530	500	0	Steel	Ghost
+682	spritzee	Spritzee	粉香香	6	2	5	341	0	Fairy
+683	aromatisse	Aromatisse	芳香精	6	8	155	462	0	Fairy
+684	swirlix	Swirlix	绵绵泡芙	6	4	35	341	0	Fairy
+685	slurpuff	Slurpuff	胖甜妮	6	8	50	480	0	Fairy
+686	inkay	Inkay	好啦鱿	6	4	35	288	0	Dark	Psychic
+687	malamar	Malamar	乌贼王	6	15	470	482	0	Dark	Psychic
+688	binacle	Binacle	龟脚脚	6	5	310	306	0	Rock	Water
+689	barbaracle	Barbaracle	龟足巨铠	6	13	960	500	0	Rock	Water
+690	skrelp	Skrelp	垃垃藻	6	5	73	320	0	Poison	Water
+691	dragalge	Dragalge	毒藻龙	6	18	815	494	0	Poison	Dragon
+692	clauncher	Clauncher	铁臂枪虾	6	5	83	330	0	Water
+693	clawitzer	Clawitzer	钢炮臂虾	6	13	353	500	0	Water
+694	helioptile	Helioptile	伞电蜥	6	5	60	289	0	Electric	Normal
+695	heliolisk	Heliolisk	光电伞蜥	6	10	210	481	0	Electric	Normal
+696	tyrunt	Tyrunt	宝宝暴龙	6	8	260	362	0	Rock	Dragon
+697	tyrantrum	Tyrantrum	怪颚龙	6	25	2700	521	0	Rock	Dragon
+698	amaura	Amaura	冰雪龙	6	13	252	362	0	Rock	Ice
+699	aurorus	Aurorus	冰雪巨龙	6	27	2250	521	0	Rock	Ice
+700	sylveon	Sylveon	仙子伊布	6	10	235	525	0	Fairy
+701	hawlucha	Hawlucha	摔角鹰人	6	8	215	500	0	Fighting	Flying
+702	dedenne	Dedenne	咚咚鼠	6	2	22	431	0	Electric	Fairy
+703	carbink	Carbink	小碎钻	6	3	57	500	0	Rock	Fairy
+704	goomy	Goomy	黏黏宝	6	3	28	300	0	Dragon
+705	sliggoo	Sliggoo	黏美儿	6	8	175	452	0	Dragon
+706	goodra	Goodra	黏美龙	6	20	1505	600	0	Dragon
+707	klefki	Klefki	钥圈儿	6	2	30	470	0	Steel	Fairy
+708	phantump	Phantump	小木灵	6	4	70	309	0	Ghost	Grass
+709	trevenant	Trevenant	朽木妖	6	15	710	474	0	Ghost	Grass
+710	pumpkaboo-average	Pumpkaboo	南瓜精	6	4	50	335	0	Ghost	Grass
+711	gourgeist-average	Gourgeist	南瓜怪人	6	9	125	494	0	Ghost	Grass
+712	bergmite	Bergmite	冰宝	6	10	995	304	0	Ice
+713	avalugg	Avalugg	冰岩怪	6	20	5050	514	0	Ice
+714	noibat	Noibat	嗡蝠	6	5	80	245	0	Flying	Dragon
+715	noivern	Noivern	音波龙	6	15	850	535	0	Flying	Dragon
+716	xerneas	Xerneas	哲尔尼亚斯	6	30	2150	680	1	Fairy
+717	yveltal	Yveltal	伊裴尔塔尔	6	58	2030	680	1	Dark	Flying
+718	zygarde-50	Zygarde	基格尔德	6	50	3050	600	1	Dragon	Ground
+719	diancie	Diancie	蒂安希	6	7	88	600	0	Rock	Fairy
+720	hoopa	Hoopa	胡帕	6	5	90	600	0	Psychic	Ghost
+721	volcanion	Volcanion	波尔凯尼恩	6	17	1950	600	0	Fire	Water
+722	rowlet	Rowlet	木木枭	7	3	15	320	0	Grass	Flying
+723	dartrix	Dartrix	投羽枭	7	7	160	420	0	Grass	Flying
+724	decidueye	Decidueye	狙射树枭	7	16	366	530	0	Grass	Ghost
+725	litten	Litten	火斑喵	7	4	43	320	0	Fire
+726	torracat	Torracat	炎热喵	7	7	250	420	0	Fire
+727	incineroar	Incineroar	炽焰咆哮虎	7	18	830	530	0	Fire	Dark
+728	popplio	Popplio	球球海狮	7	4	75	320	0	Water
+729	brionne	Brionne	花漾海狮	7	6	175	420	0	Water
+730	primarina	Primarina	西狮海壬	7	18	440	530	0	Water	Fairy
+731	pikipek	Pikipek	小笃儿	7	3	12	265	0	Normal	Flying
+732	trumbeak	Trumbeak	喇叭啄鸟	7	6	148	355	0	Normal	Flying
+733	toucannon	Toucannon	铳嘴大鸟	7	11	260	485	0	Normal	Flying
+734	yungoos	Yungoos	猫鼬少	7	4	60	253	0	Normal
+735	gumshoos	Gumshoos	猫鼬探长	7	7	142	418	0	Normal
+736	grubbin	Grubbin	强颚鸡母虫	7	4	44	300	0	Bug
+737	charjabug	Charjabug	虫电宝	7	5	105	400	0	Bug	Electric
+738	vikavolt	Vikavolt	锹农炮虫	7	15	450	500	0	Bug	Electric
+739	crabrawler	Crabrawler	好胜蟹	7	6	70	338	0	Fighting
+740	crabominable	Crabominable	好胜毛蟹	7	17	1800	478	0	Fighting	Ice
+741	oricorio-baile	Oricorio	花舞鸟	7	6	34	476	0	Fire	Flying
+742	cutiefly	Cutiefly	萌虻	7	1	2	304	0	Bug	Fairy
+743	ribombee	Ribombee	蝶结萌虻	7	2	5	464	0	Bug	Fairy
+744	rockruff	Rockruff	岩狗狗	7	5	92	280	0	Rock
+745	lycanroc-midday	Lycanroc	鬃岩狼人	7	8	250	487	0	Rock
+746	wishiwashi-solo	Wishiwashi	弱丁鱼	7	2	3	175	0	Water
+747	mareanie	Mareanie	好坏星	7	4	80	305	0	Poison	Water
+748	toxapex	Toxapex	超坏星	7	7	145	495	0	Poison	Water
+749	mudbray	Mudbray	泥驴仔	7	10	1100	385	0	Ground
+750	mudsdale	Mudsdale	重泥挽马	7	25	9200	500	0	Ground
+751	dewpider	Dewpider	滴蛛	7	3	40	269	0	Water	Bug
+752	araquanid	Araquanid	滴蛛霸	7	18	820	454	0	Water	Bug
+753	fomantis	Fomantis	伪螳草	7	3	15	250	0	Grass
+754	lurantis	Lurantis	兰螳花	7	9	185	480	0	Grass
+755	morelull	Morelull	睡睡菇	7	2	15	285	0	Grass	Fairy
+756	shiinotic	Shiinotic	灯罩夜菇	7	10	115	405	0	Grass	Fairy
+757	salandit	Salandit	夜盗火蜥	7	6	48	320	0	Poison	Fire
+758	salazzle	Salazzle	焰后蜥	7	12	222	480	0	Poison	Fire
+759	stufful	Stufful	童偶熊	7	5	68	340	0	Normal	Fighting
+760	bewear	Bewear	穿着熊	7	21	1350	500	0	Normal	Fighting
+761	bounsweet	Bounsweet	甜竹竹	7	3	32	210	0	Grass
+762	steenee	Steenee	甜舞妮	7	7	82	290	0	Grass
+763	tsareena	Tsareena	甜冷美后	7	12	214	510	0	Grass
+764	comfey	Comfey	花疗环环	7	1	3	485	0	Fairy
+765	oranguru	Oranguru	智挥猩	7	15	760	490	0	Normal	Psychic
+766	passimian	Passimian	投掷猴	7	20	828	490	0	Fighting
+767	wimpod	Wimpod	胆小虫	7	5	120	230	0	Bug	Water
+768	golisopod	Golisopod	具甲武者	7	20	1080	530	0	Bug	Water
+769	sandygast	Sandygast	沙丘娃	7	5	700	320	0	Ghost	Ground
+770	palossand	Palossand	噬沙堡爷	7	13	2500	480	0	Ghost	Ground
+771	pyukumuku	Pyukumuku	拳海参	7	3	12	410	0	Water
+772	type-null	Type: Null	属性：空	7	19	1205	534	1	Normal
+773	silvally	Silvally	银伴战兽	7	23	1005	570	1	Normal
+774	minior-red-meteor	Minior	小陨星	7	3	400	440	0	Rock	Flying
+775	komala	Komala	树枕尾熊	7	4	199	480	0	Normal
+776	turtonator	Turtonator	爆焰龟兽	7	20	2120	485	0	Fire	Dragon
+777	togedemaru	Togedemaru	托戈德玛尔	7	3	33	435	0	Electric	Steel
+778	mimikyu-disguised	Mimikyu	谜拟丘	7	2	7	476	0	Ghost	Fairy
+779	bruxish	Bruxish	磨牙彩皮鱼	7	9	190	475	0	Water	Psychic
+780	drampa	Drampa	老翁龙	7	30	1850	485	0	Normal	Dragon
+781	dhelmise	Dhelmise	破破舵轮	7	39	2100	517	0	Ghost	Grass
+782	jangmo-o	Jangmo-o	心鳞宝	7	6	297	300	0	Dragon
+783	hakamo-o	Hakamo-o	鳞甲龙	7	12	470	420	0	Dragon	Fighting
+784	kommo-o	Kommo-o	杖尾鳞甲龙	7	16	782	600	0	Dragon	Fighting
+785	tapu-koko	Tapu Koko	卡璞・鸣鸣	7	18	205	570	1	Electric	Fairy
+786	tapu-lele	Tapu Lele	卡璞・蝶蝶	7	12	186	570	1	Psychic	Fairy
+787	tapu-bulu	Tapu Bulu	卡璞・哞哞	7	19	455	570	1	Grass	Fairy
+788	tapu-fini	Tapu Fini	卡璞・鳍鳍	7	13	212	570	1	Water	Fairy
+789	cosmog	Cosmog	科斯莫古	7	2	1	200	1	Psychic
+790	cosmoem	Cosmoem	科斯莫姆	7	1	9999	400	1	Psychic
+791	solgaleo	Solgaleo	索尔迦雷欧	7	34	2300	680	1	Psychic	Steel
+792	lunala	Lunala	露奈雅拉	7	40	1200	680	1	Psychic	Ghost
+793	nihilego	Nihilego	虚吾伊德	7	12	555	570	0	Rock	Poison
+794	buzzwole	Buzzwole	爆肌蚊	7	24	3336	570	0	Bug	Fighting
+795	pheromosa	Pheromosa	费洛美螂	7	18	250	570	0	Bug	Fighting
+796	xurkitree	Xurkitree	电束木	7	38	1000	570	0	Electric
+797	celesteela	Celesteela	铁火辉夜	7	92	9999	570	0	Steel	Flying
+798	kartana	Kartana	纸御剑	7	3	1	570	0	Grass	Steel
+799	guzzlord	Guzzlord	恶食大王	7	55	8880	570	0	Dark	Dragon
+800	necrozma	Necrozma	奈克洛兹玛	7	24	2300	600	1	Psychic
+801	magearna	Magearna	玛机雅娜	7	10	805	600	0	Steel	Fairy
+802	marshadow	Marshadow	玛夏多	7	7	222	600	0	Fighting	Ghost
+803	poipole	Poipole	毒贝比	7	6	18	420	0	Poison
+804	naganadel	Naganadel	四颚针龙	7	36	1500	540	0	Poison	Dragon
+805	stakataka	Stakataka	垒磊石	7	55	8200	570	0	Rock	Steel
+806	blacephalon	Blacephalon	砰头小丑	7	18	130	570	0	Fire	Ghost
+807	zeraora	Zeraora	捷拉奥拉	7	15	445	600	0	Electric
+808	meltan	Meltan	美录坦	7	2	80	300	0	Steel
+809	melmetal	Melmetal	美录梅塔	7	25	8000	600	0	Steel
+810	grookey	Grookey	敲音猴	8	3	50	310	0	Grass
+811	thwackey	Thwackey	啪咚猴	8	7	140	420	0	Grass
+812	rillaboom	Rillaboom	轰擂金刚猩	8	21	900	530	0	Grass
+813	scorbunny	Scorbunny	炎兔儿	8	3	45	310	0	Fire
+814	raboot	Raboot	腾蹴小将	8	6	90	420	0	Fire
+815	cinderace	Cinderace	闪焰王牌	8	14	330	530	0	Fire
+816	sobble	Sobble	泪眼蜥	8	3	40	310	0	Water
+817	drizzile	Drizzile	变涩蜥	8	7	115	420	0	Water
+818	inteleon	Inteleon	千面避役	8	19	452	530	0	Water
+819	skwovet	Skwovet	贪心栗鼠	8	3	25	275	0	Normal
+820	greedent	Greedent	藏饱栗鼠	8	6	60	460	0	Normal
+821	rookidee	Rookidee	稚山雀	8	2	18	245	0	Flying
+822	corvisquire	Corvisquire	蓝鸦	8	8	160	365	0	Flying
+823	corviknight	Corviknight	钢铠鸦	8	22	750	495	0	Flying	Steel
+824	blipbug	Blipbug	索侦虫	8	4	80	180	0	Bug
+825	dottler	Dottler	天罩虫	8	4	195	335	0	Bug	Psychic
+826	orbeetle	Orbeetle	以欧路普	8	4	408	505	0	Bug	Psychic
+827	nickit	Nickit	狡小狐	8	6	89	245	0	Dark
+828	thievul	Thievul	猾大狐	8	12	199	455	0	Dark
+829	gossifleur	Gossifleur	幼棉棉	8	4	22	250	0	Grass
+830	eldegoss	Eldegoss	白蓬蓬	8	5	25	460	0	Grass
+831	wooloo	Wooloo	毛辫羊	8	6	60	270	0	Normal
+832	dubwool	Dubwool	毛毛角羊	8	13	430	490	0	Normal
+833	chewtle	Chewtle	咬咬龟	8	3	85	284	0	Water
+834	drednaw	Drednaw	暴噬龟	8	10	1155	485	0	Water	Rock
+835	yamper	Yamper	来电汪	8	3	135	270	0	Electric
+836	boltund	Boltund	逐电犬	8	10	340	490	0	Electric
+837	rolycoly	Rolycoly	小炭仔	8	3	120	240	0	Rock
+838	carkol	Carkol	大炭车	8	11	780	410	0	Rock	Fire
+839	coalossal	Coalossal	巨炭山	8	28	3105	510	0	Rock	Fire
+840	applin	Applin	啃果虫	8	2	5	260	0	Grass	Dragon
+841	flapple	Flapple	苹裹龙	8	3	10	485	0	Grass	Dragon
+842	appletun	Appletun	丰蜜龙	8	4	130	485	0	Grass	Dragon
+843	silicobra	Silicobra	沙包蛇	8	22	76	315	0	Ground
+844	sandaconda	Sandaconda	沙螺蟒	8	38	655	510	0	Ground
+845	cramorant	Cramorant	古月鸟	8	8	180	475	0	Flying	Water
+846	arrokuda	Arrokuda	刺梭鱼	8	5	10	280	0	Water
+847	barraskewda	Barraskewda	戽斗尖梭	8	13	300	490	0	Water
+848	toxel	Toxel	电音婴	8	4	110	242	0	Electric	Poison
+849	toxtricity-amped	Toxtricity	颤弦蝾螈	8	16	400	502	0	Electric	Poison
+850	sizzlipede	Sizzlipede	烧火蚣	8	7	10	305	0	Fire	Bug
+851	centiskorch	Centiskorch	焚焰蚣	8	30	1200	525	0	Fire	Bug
+852	clobbopus	Clobbopus	拳拳蛸	8	6	40	310	0	Fighting
+853	grapploct	Grapploct	八爪武师	8	16	390	480	0	Fighting
+854	sinistea	Sinistea	来悲茶	8	1	2	308	0	Ghost
+855	polteageist	Polteageist	怖思壶	8	2	4	508	0	Ghost
+856	hatenna	Hatenna	迷布莉姆	8	4	34	265	0	Psychic
+857	hattrem	Hattrem	提布莉姆	8	6	48	370	0	Psychic
+858	hatterene	Hatterene	布莉姆温	8	21	51	510	0	Psychic	Fairy
+859	impidimp	Impidimp	捣蛋小妖	8	4	55	265	0	Dark	Fairy
+860	morgrem	Morgrem	诈唬魔	8	8	125	370	0	Dark	Fairy
+861	grimmsnarl	Grimmsnarl	长毛巨魔	8	15	610	510	0	Dark	Fairy
+862	obstagoon	Obstagoon	堵拦熊	8	16	460	520	0	Dark	Normal
+863	perrserker	Perrserker	喵头目	8	8	280	440	0	Steel
+864	cursola	Cursola	魔灵珊瑚	8	10	4	510	0	Ghost
+865	sirfetchd	Sirfetch’d	葱游兵	8	8	1170	507	0	Fighting
+866	mr-rime	Mr. Rime	踏冰人偶	8	15	582	520	0	Ice	Psychic
+867	runerigus	Runerigus	迭失板	8	16	666	483	0	Ground	Ghost
+868	milcery	Milcery	小仙奶	8	2	3	270	0	Fairy
+869	alcremie	Alcremie	霜奶仙	8	3	5	495	0	Fairy
+870	falinks	Falinks	列阵兵	8	30	620	470	0	Fighting
+871	pincurchin	Pincurchin	啪嚓海胆	8	3	10	435	0	Electric
+872	snom	Snom	雪吞虫	8	3	38	185	0	Ice	Bug
+873	frosmoth	Frosmoth	雪绒蛾	8	13	420	475	0	Ice	Bug
+874	stonjourner	Stonjourner	巨石丁	8	25	5200	470	0	Rock
+875	eiscue-ice	Eiscue	冰砌鹅	8	14	890	470	0	Ice
+876	indeedee-male	Indeedee	爱管侍	8	9	280	475	0	Psychic	Normal
+877	morpeko-full-belly	Morpeko	莫鲁贝可	8	3	30	436	0	Electric	Dark
+878	cufant	Cufant	铜象	8	12	1000	330	0	Steel
+879	copperajah	Copperajah	大王铜象	8	30	6500	500	0	Steel
+880	dracozolt	Dracozolt	雷鸟龙	8	18	1900	505	0	Electric	Dragon
+881	arctozolt	Arctozolt	雷鸟海兽	8	23	1500	505	0	Electric	Ice
+882	dracovish	Dracovish	鳃鱼龙	8	23	2150	505	0	Water	Dragon
+883	arctovish	Arctovish	鳃鱼海兽	8	20	1750	505	0	Water	Ice
+884	duraludon	Duraludon	铝钢龙	8	18	400	535	0	Steel	Dragon
+885	dreepy	Dreepy	多龙梅西亚	8	5	20	270	0	Dragon	Ghost
+886	drakloak	Drakloak	多龙奇	8	14	110	410	0	Dragon	Ghost
+887	dragapult	Dragapult	多龙巴鲁托	8	30	500	600	0	Dragon	Ghost
+888	zacian	Zacian	苍响	8	28	1100	660	1	Fairy
+889	zamazenta	Zamazenta	藏玛然特	8	29	2100	660	1	Fighting
+890	eternatus	Eternatus	无极汰那	8	200	9500	690	1	Poison	Dragon
+891	kubfu	Kubfu	熊徒弟	8	6	120	385	1	Fighting
+892	urshifu-single-strike	Urshifu	武道熊师	8	19	1050	550	1	Fighting	Dark
+893	zarude	Zarude	萨戮德	8	18	700	600	0	Dark	Grass
+894	regieleki	Regieleki	雷吉艾勒奇	8	12	1450	580	1	Electric
+895	regidrago	Regidrago	雷吉铎拉戈	8	21	2000	580	1	Dragon
+896	glastrier	Glastrier	雪暴马	8	22	8000	580	1	Ice
+897	spectrier	Spectrier	灵幽马	8	20	445	580	1	Ghost
+898	calyrex	Calyrex	蕾冠王	8	11	77	500	1	Psychic	Grass
+899	wyrdeer	Wyrdeer	诡角鹿	8	18	951	525	0	Normal	Psychic
+900	kleavor	Kleavor	劈斧螳螂	8	18	890	500	0	Bug	Rock
+901	ursaluna	Ursaluna	月月熊	8	24	2900	550	0	Ground	Normal
+902	basculegion-male	Basculegion	幽尾玄鱼	8	30	1100	530	0	Water	Ghost
+903	sneasler	Sneasler	大狃拉	8	13	430	510	0	Fighting	Poison
+904	overqwil	Overqwil	万针鱼	8	25	605	510	0	Dark	Poison
+905	enamorus-incarnate	Enamorus	眷恋云	8	16	480	580	1	Fairy	Flying
+906	sprigatito	Sprigatito	新叶喵	9	4	41	310	0	Grass
+907	floragato	Floragato	蒂蕾喵	9	9	122	410	0	Grass
+908	meowscarada	Meowscarada	魔幻假面喵	9	15	312	530	0	Grass	Dark
+909	fuecoco	Fuecoco	呆火鳄	9	4	98	310	0	Fire
+910	crocalor	Crocalor	炙烫鳄	9	10	307	411	0	Fire
+911	skeledirge	Skeledirge	骨纹巨声鳄	9	16	3265	530	0	Fire	Ghost
+912	quaxly	Quaxly	润水鸭	9	5	61	310	0	Water
+913	quaxwell	Quaxwell	涌跃鸭	9	12	215	410	0	Water
+914	quaquaval	Quaquaval	狂欢浪舞鸭	9	18	619	530	0	Water	Fighting
+915	lechonk	Lechonk	爱吃豚	9	5	102	254	0	Normal
+916	oinkologne-male	Oinkologne	飘香豚	9	10	1200	489	0	Normal
+917	tarountula	Tarountula	团珠蛛	9	3	40	210	0	Bug
+918	spidops	Spidops	操陷蛛	9	10	165	404	0	Bug
+919	nymble	Nymble	豆蟋蟀	9	2	10	210	0	Bug
+920	lokix	Lokix	烈腿蝗	9	10	175	450	0	Bug	Dark
+921	pawmi	Pawmi	布拨	9	3	25	240	0	Electric
+922	pawmo	Pawmo	布土拨	9	4	65	350	0	Electric	Fighting
+923	pawmot	Pawmot	巴布土拨	9	9	410	490	0	Electric	Fighting
+924	tandemaus	Tandemaus	一对鼠	9	3	18	305	0	Normal
+925	maushold-family-of-four	Maushold	一家鼠	9	3	28	470	0	Normal
+926	fidough	Fidough	狗仔包	9	3	109	312	0	Fairy
+927	dachsbun	Dachsbun	麻花犬	9	5	149	477	0	Fairy
+928	smoliv	Smoliv	迷你芙	9	3	65	260	0	Grass	Normal
+929	dolliv	Dolliv	奥利纽	9	6	119	354	0	Grass	Normal
+930	arboliva	Arboliva	奥利瓦	9	14	482	510	0	Grass	Normal
+931	squawkabilly-green-plumage	Squawkabilly	怒鹦哥	9	6	24	417	0	Normal	Flying
+932	nacli	Nacli	盐石宝	9	4	160	280	0	Rock
+933	naclstack	Naclstack	盐石垒	9	6	1050	355	0	Rock
+934	garganacl	Garganacl	盐石巨灵	9	23	2400	500	0	Rock
+935	charcadet	Charcadet	炭小侍	9	6	105	255	0	Fire
+936	armarouge	Armarouge	红莲铠骑	9	15	850	525	0	Fire	Psychic
+937	ceruledge	Ceruledge	苍炎刃鬼	9	16	620	525	0	Fire	Ghost
+938	tadbulb	Tadbulb	光蚪仔	9	3	4	272	0	Electric
+939	bellibolt	Bellibolt	电肚蛙	9	12	1130	495	0	Electric
+940	wattrel	Wattrel	电海燕	9	4	36	280	0	Electric	Flying
+941	kilowattrel	Kilowattrel	大电海燕	9	14	386	490	0	Electric	Flying
+942	maschiff	Maschiff	偶叫獒	9	5	160	340	0	Dark
+943	mabosstiff	Mabosstiff	獒教父	9	11	610	505	0	Dark
+944	shroodle	Shroodle	滋汁鼹	9	2	7	290	0	Poison	Normal
+945	grafaiai	Grafaiai	涂标客	9	7	272	485	0	Poison	Normal
+946	bramblin	Bramblin	纳噬草	9	6	6	275	0	Grass	Ghost
+947	brambleghast	Brambleghast	怖纳噬草	9	12	60	480	0	Grass	Ghost
+948	toedscool	Toedscool	原野水母	9	9	330	335	0	Ground	Grass
+949	toedscruel	Toedscruel	陆地水母	9	19	580	515	0	Ground	Grass
+950	klawf	Klawf	毛崖蟹	9	13	790	450	0	Rock
+951	capsakid	Capsakid	热辣娃	9	3	30	304	0	Grass
+952	scovillain	Scovillain	狠辣椒	9	9	150	486	0	Grass	Fire
+953	rellor	Rellor	虫滚泥	9	2	10	270	0	Bug
+954	rabsca	Rabsca	虫甲圣	9	3	35	470	0	Bug	Psychic
+955	flittle	Flittle	飘飘雏	9	2	15	255	0	Psychic
+956	espathra	Espathra	超能艳鸵	9	19	900	481	0	Psychic
+957	tinkatink	Tinkatink	小锻匠	9	4	89	297	0	Fairy	Steel
+958	tinkatuff	Tinkatuff	巧锻匠	9	7	591	380	0	Fairy	Steel
+959	tinkaton	Tinkaton	巨锻匠	9	7	1128	506	0	Fairy	Steel
+960	wiglett	Wiglett	海地鼠	9	12	18	245	0	Water
+961	wugtrio	Wugtrio	三海地鼠	9	12	54	425	0	Water
+962	bombirdier	Bombirdier	下石鸟	9	15	429	485	0	Flying	Dark
+963	finizen	Finizen	波普海豚	9	13	602	315	0	Water
+964	palafin-zero	Palafin	海豚侠	9	13	602	457	0	Water
+965	varoom	Varoom	噗隆隆	9	10	350	300	0	Steel	Poison
+966	revavroom	Revavroom	普隆隆姆	9	18	1200	500	0	Steel	Poison
+967	cyclizar	Cyclizar	摩托蜥	9	16	630	501	0	Dragon	Normal
+968	orthworm	Orthworm	拖拖蚓	9	25	3100	480	0	Steel
+969	glimmet	Glimmet	晶光芽	9	7	80	350	0	Rock	Poison
+970	glimmora	Glimmora	晶光花	9	15	450	525	0	Rock	Poison
+971	greavard	Greavard	墓仔狗	9	6	350	290	0	Ghost
+972	houndstone	Houndstone	墓扬犬	9	20	150	488	0	Ghost
+973	flamigo	Flamigo	缠红鹤	9	16	370	500	0	Flying	Fighting
+974	cetoddle	Cetoddle	走鲸	9	12	450	334	0	Ice
+975	cetitan	Cetitan	浩大鲸	9	45	7000	521	0	Ice
+976	veluza	Veluza	轻身鳕	9	25	900	478	0	Water	Psychic
+977	dondozo	Dondozo	吃吼霸	9	120	2200	530	0	Water
+978	tatsugiri-curly	Tatsugiri	米立龙	9	3	80	475	0	Dragon	Water
+979	annihilape	Annihilape	弃世猴	9	12	560	535	0	Fighting	Ghost
+980	clodsire	Clodsire	土王	9	18	2230	430	0	Poison	Ground
+981	farigiraf	Farigiraf	奇麒麟	9	32	1600	520	0	Normal	Psychic
+982	dudunsparce-two-segment	Dudunsparce	土龙节节	9	36	392	520	0	Normal
+983	kingambit	Kingambit	仆刀将军	9	20	1200	550	0	Dark	Steel
+984	great-tusk	Great Tusk	雄伟牙	9	22	3200	570	0	Ground	Fighting
+985	scream-tail	Scream Tail	吼叫尾	9	12	80	570	0	Fairy	Psychic
+986	brute-bonnet	Brute Bonnet	猛恶菇	9	12	210	570	0	Grass	Dark
+987	flutter-mane	Flutter Mane	振翼发	9	14	40	570	0	Ghost	Fairy
+988	slither-wing	Slither Wing	爬地翅	9	32	920	570	0	Bug	Fighting
+989	sandy-shocks	Sandy Shocks	沙铁皮	9	23	600	570	0	Electric	Ground
+990	iron-treads	Iron Treads	铁辙迹	9	9	2400	570	0	Ground	Steel
+991	iron-bundle	Iron Bundle	铁包袱	9	6	110	570	0	Ice	Water
+992	iron-hands	Iron Hands	铁臂膀	9	18	3807	570	0	Fighting	Electric
+993	iron-jugulis	Iron Jugulis	铁脖颈	9	13	1110	570	0	Dark	Flying
+994	iron-moth	Iron Moth	铁毒蛾	9	12	360	570	0	Fire	Poison
+995	iron-thorns	Iron Thorns	铁荆棘	9	16	3030	570	0	Rock	Electric
+996	frigibax	Frigibax	凉脊龙	9	5	170	320	0	Dragon	Ice
+997	arctibax	Arctibax	冻脊龙	9	8	300	423	0	Dragon	Ice
+998	baxcalibur	Baxcalibur	戟脊龙	9	21	2100	600	0	Dragon	Ice
+999	gimmighoul	Gimmighoul	索财灵	9	3	50	300	0	Ghost
+1000	gholdengo	Gholdengo	赛富豪	9	12	300	550	0	Steel	Ghost
+1001	wo-chien	Wo-Chien	古简蜗	9	15	742	570	1	Dark	Grass
+1002	chien-pao	Chien-Pao	古剑豹	9	19	1522	570	1	Dark	Ice
+1003	ting-lu	Ting-Lu	古鼎鹿	9	27	6997	570	1	Dark	Ground
+1004	chi-yu	Chi-Yu	古玉鱼	9	4	49	570	1	Dark	Fire
+1005	roaring-moon	Roaring Moon	轰鸣月	9	20	3800	590	0	Dragon	Dark
+1006	iron-valiant	Iron Valiant	铁武者	9	14	350	590	0	Fairy	Fighting
+1007	koraidon	Koraidon	故勒顿	9	25	3030	670	1	Fighting	Dragon
+1008	miraidon	Miraidon	密勒顿	9	35	2400	670	1	Electric	Dragon
+1009	walking-wake	Walking Wake	波荡水	9	35	2800	590	0	Water	Dragon
+1010	iron-leaves	Iron Leaves	铁斑叶	9	15	1250	590	0	Grass	Psychic
+1011	dipplin	Dipplin	裹蜜虫	9	4	44	485	0	Grass	Dragon
+1012	poltchageist	Poltchageist	斯魔茶	9	1	11	308	0	Grass	Ghost
+1013	sinistcha	Sinistcha	来悲粗茶	9	2	22	508	0	Grass	Ghost
+1014	okidogi	Okidogi	够赞狗	9	18	922	555	1	Poison	Fighting
+1015	munkidori	Munkidori	愿增猿	9	10	122	555	1	Poison	Psychic
+1016	fezandipiti	Fezandipiti	吉雉鸡	9	14	301	555	1	Poison	Fairy
+1017	ogerpon	Ogerpon	厄诡椪	9	12	398	550	1	Grass
+1018	archaludon	Archaludon	铝钢桥龙	9	20	600	600	0	Steel	Dragon
+1019	hydrapple	Hydrapple	蜜集大蛇	9	18	930	540	0	Grass	Dragon
+1020	gouging-fire	Gouging Fire	破空焰	9	35	5900	590	0	Fire	Dragon
+1021	raging-bolt	Raging Bolt	猛雷鼓	9	52	4800	590	0	Electric	Dragon
+1022	iron-boulder	Iron Boulder	铁磐岩	9	15	1625	590	0	Rock	Psychic
+1023	iron-crown	Iron Crown	铁头壳	9	16	1560	590	0	Steel	Psychic
+1024	terapagos	Terapagos	太乐巴戈斯	9	2	65	450	1	Normal
+1025	pecharunt	Pecharunt	桃歹郎	9	3	3	600	0	Poison	Ghost

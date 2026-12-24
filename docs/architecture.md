@@ -77,7 +77,7 @@ flowchart TD
 
 1. Android
    在 [PokemonApplication](../apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/PokemonApplication.kt)
-   注册 `pokemonNetworkModule`。当前首页展示空图鉴，注册依赖本身不会请求列表。
+   注册 `pokemonNetworkModule` 和首页模块。进入 `PokemonHome` 后，`HomeViewModel` 先加载随包图鉴，再调用 `PokemonCatalog.list` 同步名称。
 2.
 调用 [PokemonCatalog.list](../apps/pokemon-bootstrap/src/commonMain/kotlin/com/seraphim/pokemon/bootstrap/PokemonCatalog.kt)
 时，产品层校验分页参数、构造请求、设置 30 分钟缓存和强制刷新选项，最终返回 `PokemonPage`。

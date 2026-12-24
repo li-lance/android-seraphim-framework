@@ -7,12 +7,19 @@ import com.seraphim.shared.logging.SeraphimLog
 import com.seraphim.shared.storage.KvStore
 import com.seraphim.shared.storage.defaultKvStore
 import com.seraphim.shared.storage.initMMKV
+import org.koin.android.ext.koin.androidApplication
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
+import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 private val storageModule = module {
     single<KvStore> { defaultKvStore }
+}
+
+private val homeModule = module {
+    single { HomeCatalog(androidApplication().resources, get()) }
+    viewModel { HomeViewModel(get(), get()) }
 }
 
 class PokemonApplication : Application() {
@@ -23,7 +30,7 @@ class PokemonApplication : Application() {
         initMMKV(this)
         startKoin {
             androidContext(this@PokemonApplication)
-            modules(storageModule, pokemonNetworkModule(this@PokemonApplication))
+            modules(storageModule, homeModule, pokemonNetworkModule(this@PokemonApplication))
         }
     }
 }
