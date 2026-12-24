@@ -39,6 +39,7 @@ Pokédex 标题、空图鉴和右上角的主题按钮。首页无需联网。�
 | [AndroidManifest.xml](../apps/pokemon-android/src/main/AndroidManifest.xml)                                            | 声明 Application、桌面启动 Activity、应用主题和系统语言配置    |
 | [PokemonApplication.kt](../apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/PokemonApplication.kt)    | 在进程启动时初始化日志和 MMKV，再启动 Koin，注册存储与网络依赖 |
 | [MainActivity.kt](../apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/MainActivity.kt)                | 处理系统栏，从 Koin 获取 `KvStore`，订阅主题并传入页面         |
+| [PokemonNavigation.kt](../apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/PokemonNavigation.kt) | 管理产品路由和页面组装，当前只有 `PokemonHome` 根页面 |
 | [PokemonHomeScreen.kt](../apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/ui/PokemonHomeScreen.kt)   | 通过参数接收主题和回调，渲染 Compose 首页、文案和横竖屏布局    |
 | [MainActivityTest.kt](../apps/pokemon-android/src/androidTest/kotlin/com/seraphim/android/pokemon/MainActivityTest.kt) | 验证首页、语言选择、回退和 Activity 重建后的主题状态           |
 
@@ -54,6 +55,10 @@ Pokédex 标题、空图鉴和右上角的主题按钮。首页无需联网。�
 `:shared:storage:iosSimulatorArm64Test`。该库当前支持 Android 和 iOS。
 
 ## 开发一个新功能
+
+接入首页前先看 [Android 页面导航与请求状态](android-navigation-and-state.md)。其中包含 Navigation 3
+类型安全传参、Koin 创建页面 ViewModel、MVI 状态更新、加载与失败展示、重试和设备验收步骤。
+可运行的列表与详情示例只在 `androidTest` 中，正式首页仍展示原有空图鉴。
 
 下面以把图鉴列表接入首页为例，说明建议的开发顺序。
 
@@ -141,7 +146,10 @@ DSL，添加功能插件前先核对其引入的依赖和注入框架。
 ./gradlew spotlessCheck :apps:pokemon-android:lintDebug \
   :apps:pokemon-android:assembleDebug
 
-# 连接设备后运行首页测试
+# 检查请求并发、取消和返回栈边界
+./gradlew :android:core:framework:testDebugUnitTest :android:core:navigation:testDebugUnitTest
+
+# 连接设备后运行首页、导航传参、页面生命周期和加载交互测试
 ./gradlew :apps:pokemon-android:connectedDebugAndroidTest
 
 # 变更 Android 日志实现时，分别在 JVM 与设备验证

@@ -52,7 +52,9 @@ dependencyResolutionManagement {
 
 rootProject.name = "android-seraphim-framework"
 include(
+    ":android:core:framework",
     ":android:core:logging",
+    ":android:core:navigation",
     ":android:core:permissions",
     ":android:core:storage-compose",
     ":android:core:theme",

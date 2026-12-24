@@ -2,6 +2,8 @@
 
 2026-12-24 · API 评审稿 · 范围仅含设计与示例
 
+> 后续已实现 Android 框架和导航模块。接入首页请使用[开发指南与可运行示例](../../android-navigation-and-state.md)。
+
 **页面通过 `dispatch(intent)` 上报操作，订阅一份只读 `uiState`。业务 ViewModel 通过一个
 `request` 入口提交挂起操作，逐次指定加载形式和失败行为。每次调用独立登记，并发决策归业务开发者。**
 

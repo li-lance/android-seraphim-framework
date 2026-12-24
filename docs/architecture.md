@@ -38,11 +38,18 @@ Multiplatform（KMP）的共享行为，都要在它支持的每一端验证。*
 箭头从使用方指向直接依赖。图中只展开 Pokédex Android 入口可达的项目模块。`:android:core:permissions` 和
 `:shared:utils` 可独立接入，当前应用没有直接使用它们。
 首页通过 `:android:core:ui-components` 使用[Android 主题模块](../android/core/theme/README.md)。
+Android 导航和请求状态分别由两个独立模块提供。[`navigation`](../android/core/navigation/)
+管理 Navigation 3 返回栈、状态保存和每个条目的 ViewModel 生命周期。
+[`framework`](../android/core/framework/) 提供 `PokemonViewModel`、只读页面状态及请求登记。
+路由类型、Koin 参数绑定、业务结果转换和并发取舍留在应用层。两者都不依赖产品层或共享网络模型。
+接入示例见 [Android 页面导航与请求状态](android-navigation-and-state.md)。
 
 ```mermaid
 flowchart TD
     app[":apps:pokemon-android"] --> boot[":apps:pokemon-bootstrap"]
+    app --> framework[":android:core:framework"]
     app --> logAndroid[":android:core:logging"]
+    app --> nav[":android:core:navigation"]
     app --> kvAndroid[":android:core:storage-compose"]
     app --> ui[":android:core:ui-components"]
     app --> strings[":shared:i18n"]

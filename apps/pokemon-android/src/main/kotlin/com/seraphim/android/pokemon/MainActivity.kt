@@ -10,7 +10,6 @@ import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
 import com.seraphim.android.core.storage.compose.collectAsStateWithLifecycle
-import com.seraphim.android.pokemon.ui.PokemonHomeScreen
 import com.seraphim.shared.storage.KvKey
 import com.seraphim.shared.storage.KvStore
 import org.koin.android.ext.android.inject
@@ -40,7 +39,7 @@ class MainActivity : ComponentActivity() {
                 bars.isAppearanceLightStatusBars = !isDark
                 bars.isAppearanceLightNavigationBars = !isDark
             }
-            PokemonHomeScreen(darkTheme = isDark, onToggleTheme = { store[darkTheme] = !isDark })
+            PokemonNavigation(darkTheme = isDark, onToggleTheme = { store[darkTheme] = !isDark })
         }
     }
 }
