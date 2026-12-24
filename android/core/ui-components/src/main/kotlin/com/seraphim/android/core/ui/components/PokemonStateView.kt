@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -20,7 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
@@ -31,6 +32,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.seraphim.android.core.theme.pokemonColors
+
+// Apply opacity once to the merged artwork so overlapping strokes stay the same shade.
+@Composable
+internal fun stateArtworkTint(): ColorFilter =
+    ColorFilter.tint(MaterialTheme.pokemonColors.textSecondary.copy(alpha = 0.60f))
+
+internal val BoxWithConstraintsScope.isCompactState: Boolean
+    get() = !constraints.hasBoundedHeight || maxHeight < 320.dp || maxWidth < 300.dp
 
 /** The host owns the request and decides when to replace the state with its content. */
 sealed interface PokemonPageState {
@@ -99,49 +108,46 @@ private fun BoxWithConstraintsScope.IllustratedState(
     isError: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val colors = MaterialTheme.pokemonColors
-    // PokemonTheme may override the system night mode.
-    val dark = colors.canvas.luminance() < colors.textPrimary.luminance()
-    val artwork = when {
-        isError && dark -> R.drawable.android_core_ui_components_error_dark
-        isError -> R.drawable.android_core_ui_components_error_light
-        dark -> R.drawable.android_core_ui_components_empty_dark
-        else -> R.drawable.android_core_ui_components_empty_light
-    }
-    val compact = maxWidth < 300.dp || maxHeight < 360.dp
-    val horizontal = maxWidth >= 280.dp && maxHeight < 280.dp
+    val compact = isCompactState
+    val horizontal = maxWidth >= 264.dp && (!constraints.hasBoundedHeight || maxHeight < 240.dp)
     val artworkWidth = when {
-        horizontal -> minOf(144.dp, maxWidth * 0.35f, maxHeight)
-        compact -> minOf(156.dp, maxHeight * 0.5f)
-        else -> 248.dp
+        horizontal -> minOf(88.dp, maxWidth * 0.28f, maxHeight)
+        compact -> minOf(96.dp, maxHeight * 0.36f)
+        else -> 136.dp
     }
+    // Keep the existing _light resource IDs. Both themes tint the same transparent outlines.
     val image: @Composable () -> Unit = {
         Image(
-            painter = painterResource(artwork),
+            painter = painterResource(
+                if (isError) {
+                    R.drawable.android_core_ui_components_error_light
+                } else {
+                    R.drawable.android_core_ui_components_empty_light
+                },
+            ),
             contentDescription = null,
-            modifier = Modifier.width(artworkWidth).aspectRatio(248f / 194f),
+            colorFilter = stateArtworkTint(),
+            modifier = Modifier.width(artworkWidth).aspectRatio(184f / 174f),
         )
-    }
-    val details: @Composable () -> Unit = {
-        StateDetails(title, message, action, isError, compact)
     }
     if (horizontal) {
         Row(
-            modifier = modifier.widthIn(max = 520.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = modifier.widthIn(min = minOf(minWidth, 280.dp), max = 420.dp),
+            horizontalArrangement = Arrangement.spacedBy(if (action == null) 16.dp else 4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             image()
-            details()
+            StateDetails(title, message, action, isError, compact, horizontal = true)
         }
     } else {
         Column(
-            modifier = modifier.widthIn(max = 440.dp),
+            modifier = modifier.widthIn(max = 360.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(if (compact) 8.dp else 16.dp),
         ) {
-            image()
-            details()
+            // Prefer the explanation and action when a narrow slot is too short for artwork.
+            if (artworkWidth >= 48.dp) image()
+            StateDetails(title, message, action, isError, compact, horizontal = false)
         }
     }
 }
@@ -153,35 +159,42 @@ private fun StateDetails(
     action: PokemonStateAction?,
     retry: Boolean,
     compact: Boolean,
+    horizontal: Boolean,
 ) {
     val colors = MaterialTheme.pokemonColors
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    val alignment = if (horizontal) TextAlign.Start else TextAlign.Center
+    // Align the copy with the first visible element inside the compact text button.
+    val inset = if (horizontal && action != null) Modifier.padding(start = 12.dp) else Modifier
+    Column(
+        horizontalAlignment = if (horizontal) Alignment.Start else Alignment.CenterHorizontally,
+    ) {
         Text(
             text = title,
-            modifier = Modifier.semantics { heading() },
+            modifier = inset.semantics { heading() },
             color = colors.textPrimary,
-            fontWeight = FontWeight.Black,
-            fontSize = if (compact) 18.sp else 22.sp,
-            lineHeight = if (compact) 26.sp else 32.sp,
-            textAlign = TextAlign.Center,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = if (compact) 16.sp else 18.sp,
+            lineHeight = if (compact) 22.sp else 26.sp,
+            textAlign = alignment,
         )
         if (!message.isNullOrBlank()) {
-            Spacer(Modifier.height(if (compact) 4.dp else 6.dp))
+            Spacer(Modifier.height(4.dp))
             Text(
                 text = message,
+                modifier = inset,
                 color = colors.textSecondary,
-                fontSize = if (compact) 14.sp else 15.sp,
-                lineHeight = if (compact) 20.sp else 24.sp,
-                textAlign = TextAlign.Center,
+                fontSize = if (compact) 13.sp else 14.sp,
+                lineHeight = if (compact) 20.sp else 22.sp,
+                textAlign = alignment,
             )
         }
         if (action != null) {
-            Spacer(Modifier.height(if (compact) 8.dp else 24.dp))
+            Spacer(Modifier.height(if (compact) 4.dp else 8.dp))
             PokemonButton(
                 text = action.label,
                 onClick = action.onClick,
-                modifier = Modifier.widthIn(min = if (compact) 112.dp else 150.dp),
-                size = if (compact) PokemonButtonSize.Compact else PokemonButtonSize.Large,
+                style = PokemonButtonStyle.Text,
+                size = if (compact) PokemonButtonSize.Compact else PokemonButtonSize.Regular,
                 leadingIcon = if (retry) {
                     {
                         Icon(

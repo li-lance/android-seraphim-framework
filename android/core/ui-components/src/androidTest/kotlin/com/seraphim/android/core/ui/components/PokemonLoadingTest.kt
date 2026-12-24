@@ -70,7 +70,7 @@ class PokemonLoadingTest {
         val page = compose.onNodeWithText("正在加载图鉴")
         page.assertIsDisplayed()
             .assert(hasProgressBarRangeInfo(ProgressBarRangeInfo.Indeterminate))
-        waitForArtwork(page)
+        waitForArtwork(page, isPage = true)
         compose.onNodeWithText("收藏").performClick()
         compose.runOnIdle { assertTrue(navigated) }
     }
@@ -98,7 +98,7 @@ class PokemonLoadingTest {
         )
         val button = compose.onNodeWithText("刷新")
         val center = button.fetchSemanticsNode().boundsInWindow.center
-        waitForArtwork(dialog)
+        waitForArtwork(dialog, isPage = false)
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         instrumentation.sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
         tapScreen(center.x, center.y)
@@ -117,16 +117,20 @@ class PokemonLoadingTest {
     }
 
     // Lottie parses resources off the main thread. Advance Compose until the artwork is drawn.
-    private fun waitForArtwork(node: SemanticsNodeInteraction) {
+    private fun waitForArtwork(node: SemanticsNodeInteraction, isPage: Boolean) {
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.mainClock.advanceTimeBy(96)
             val pixels = node.captureToImage().toPixelMap()
-            val centerY = pixels.height / 2
+            val centerY = if (isPage) pixels.height / 3 else pixels.height / 2
             val radius = minOf(pixels.width, pixels.height) / 4
             (centerY - radius until centerY + radius step 6).any { y ->
                 (0 until pixels.width step 6).any { x ->
                     val color = pixels[x, y]
-                    color.red > 0.8f && color.blue < 0.4f
+                    if (isPage) {
+                        color.red in 0.55f..0.8f && color.blue in 0.6f..0.85f
+                    } else {
+                        color.red > 0.8f && color.blue < 0.4f
+                    }
                 }
             }
         }

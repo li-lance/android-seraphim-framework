@@ -189,6 +189,8 @@ class PokemonComponentsTest {
                 }
             }
         }
+        // A long sheet must open fully, with its footer visible before the first scroll.
+        compose.onNodeWithText("查看结果").assertIsDisplayed()
         compose.onNodeWithText("Fire").performScrollTo().performClick().assertIsSelected()
         compose.onNodeWithText("第一世代").performScrollTo().performClick().assertIsSelected()
         val favorites = compose.onNodeWithText("仅看收藏")

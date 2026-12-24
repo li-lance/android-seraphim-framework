@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -45,14 +46,17 @@ internal fun BoxWithConstraintsScope.PageLoadingContent(
     message: String?,
     modifier: Modifier = Modifier,
 ) {
-    val gap = if (maxHeight < 134.dp || maxWidth < 300.dp) 6.dp else 14.dp
+    val compact = isCompactState
+    val gap = if (compact) 6.dp else 10.dp
+    val labelLineHeight = if (compact) 20.sp else 22.sp
+    val tint = stateArtworkTint()
     val labelHeight = if (message.isNullOrBlank()) {
         0.dp
     } else {
-        with(LocalDensity.current) { 24.sp.toDp() } + gap
+        with(LocalDensity.current) { labelLineHeight.toDp() } + gap
     }
     val available = (maxHeight - labelHeight).coerceAtLeast(24.dp)
-    val animationWidth = minOf(360.dp, maxWidth, available * (360f / 96f))
+    val animationWidth = minOf(if (compact) 216.dp else 264.dp, maxWidth, available * (360f / 96f))
     Column(
         modifier = modifier.loadingSemantics(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -60,15 +64,15 @@ internal fun BoxWithConstraintsScope.PageLoadingContent(
     ) {
         LoadingAnimation(
             resource = R.raw.android_core_ui_components_pokedex_loading,
-            modifier = Modifier.width(animationWidth).aspectRatio(360f / 96f),
+            modifier = Modifier.width(animationWidth).aspectRatio(360f / 96f)
+                .graphicsLayer { colorFilter = tint },
         )
         if (!message.isNullOrBlank()) {
             Text(
                 text = message,
                 color = MaterialTheme.pokemonColors.textSecondary,
-                fontWeight = FontWeight.Medium,
-                fontSize = 15.sp,
-                lineHeight = 24.sp,
+                fontSize = if (compact) 13.sp else 14.sp,
+                lineHeight = labelLineHeight,
                 textAlign = TextAlign.Center,
             )
         }

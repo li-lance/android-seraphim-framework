@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:drawable="@drawable/splash_ball">
+    <target android:name="shadow">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="800" android:interpolator="@android:anim/linear_interpolator">
+                <propertyValuesHolder android:propertyName="translateX" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.0" />
+                    <keyframe android:fraction="0.125" android:value="-4.95" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.1875" android:value="-1.98" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.3125" android:value="1.683" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.4375" android:value="1.98" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.5" android:value="1.287" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.625" android:value="0.0" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="0.6875" android:value="-0.495" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.8125" android:value="0.0" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.9375" android:value="0.0" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="1.0" android:value="0.0" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.91" />
+                    <keyframe android:fraction="0.125" android:value="0.9058" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.1875" android:value="0.966" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.3125" android:value="0.728" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.4375" android:value="0.644" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.5" android:value="0.658" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.625" android:value="0.91" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="0.6875" android:value="0.98" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.8125" android:value="0.854" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.9375" android:value="0.9205" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="1.0" android:value="0.91" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.96" />
+                    <keyframe android:fraction="0.125" android:value="0.9564" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.1875" android:value="1.008" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.3125" android:value="0.804" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.4375" android:value="0.732" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.5" android:value="0.744" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.625" android:value="0.96" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="0.6875" android:value="1.02" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.8125" android:value="0.912" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.9375" android:value="0.969" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="1.0" android:value="0.96" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="shadow_0">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="800" android:interpolator="@android:anim/linear_interpolator">
+                <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.145" />
+                    <keyframe android:fraction="0.125" android:value="0.14374" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.1875" android:value="0.1618" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.3125" android:value="0.0904" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.4375" android:value="0.0652" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.5" android:value="0.0694" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.625" android:value="0.145" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="0.6875" android:value="0.166" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.8125" android:value="0.1282" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.9375" android:value="0.14815" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="1.0" android:value="0.145" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <!-- 0–150 ms wind-up, 150–400 ms lift and light, 400–800 ms rebound. -->
+    <target android:name="ball">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="800" android:interpolator="@android:anim/linear_interpolator">
+                <propertyValuesHolder android:propertyName="translateX" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.0" />
+                    <keyframe android:fraction="0.125" android:value="-7.5" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.1875" android:value="-3.0" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.3125" android:value="2.55" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.4375" android:value="3.0" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.5" android:value="1.95" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.625" android:value="0.0" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="0.6875" android:value="-0.75" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.8125" android:value="0.0" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.9375" android:value="0.0" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="1.0" android:value="0.0" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="translateY" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="-1.5" />
+                    <keyframe android:fraction="0.125" android:value="-1.95" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.1875" android:value="4.5" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.3125" android:value="-21.0" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.4375" android:value="-30.0" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.5" android:value="-28.5" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.625" android:value="-1.5" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="0.6875" android:value="6.0" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.8125" android:value="-7.5" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.9375" android:value="-0.375" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="1.0" android:value="-1.5" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="rotation" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.0" />
+                    <keyframe android:fraction="0.125" android:value="-14.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.1875" android:value="-9.0" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.3125" android:value="4.0" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.4375" android:value="10.0" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.5" android:value="9.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.625" android:value="-2.0" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="0.6875" android:value="-4.0" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.8125" android:value="2.0" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.9375" android:value="0.0" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="1.0" android:value="0.0" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="1.0" />
+                    <keyframe android:fraction="0.125" android:value="1.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.1875" android:value="1.063" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.3125" android:value="0.98" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.4375" android:value="1.0" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.5" android:value="1.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.625" android:value="0.992" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="0.6875" android:value="1.08" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.8125" android:value="0.99" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.9375" android:value="1.01" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="1.0" android:value="1.0" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="1.0" />
+                    <keyframe android:fraction="0.125" android:value="1.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.1875" android:value="0.925" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.3125" android:value="1.027" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.4375" android:value="1.0" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.5" android:value="1.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.625" android:value="1.006" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="0.6875" android:value="0.914" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.8125" android:value="1.015" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.9375" android:value="0.99" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="1.0" android:value="1.0" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="button">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="800" android:interpolator="@android:anim/linear_interpolator">
+                <propertyValuesHolder android:propertyName="translateX" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.0" />
+                    <keyframe android:fraction="0.125" android:value="-7.5" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.1875" android:value="-3.0" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.3125" android:value="2.55" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.4375" android:value="3.0" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.5" android:value="1.95" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.625" android:value="0.0" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="0.6875" android:value="-0.75" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.8125" android:value="0.0" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.9375" android:value="0.0" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="1.0" android:value="0.0" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="translateY" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="-1.5" />
+                    <keyframe android:fraction="0.125" android:value="-1.95" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.1875" android:value="4.5" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.3125" android:value="-21.0" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.4375" android:value="-30.0" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.5" android:value="-28.5" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.625" android:value="-1.5" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="0.6875" android:value="6.0" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.8125" android:value="-7.5" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.9375" android:value="-0.375" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="1.0" android:value="-1.5" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="rotation" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.0" />
+                    <keyframe android:fraction="0.125" android:value="-14.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.1875" android:value="-9.0" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.3125" android:value="4.0" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.4375" android:value="10.0" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.5" android:value="9.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.625" android:value="-2.0" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="0.6875" android:value="-4.0" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.8125" android:value="2.0" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.9375" android:value="0.0" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="1.0" android:value="0.0" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="1.0" />
+                    <keyframe android:fraction="0.125" android:value="1.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.1875" android:value="1.063" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.3125" android:value="0.98" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.4375" android:value="1.0" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.5" android:value="1.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.625" android:value="0.992" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="0.6875" android:value="1.08" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.8125" android:value="0.99" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.9375" android:value="1.01" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="1.0" android:value="1.0" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="1.0" />
+                    <keyframe android:fraction="0.125" android:value="1.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.1875" android:value="0.925" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.3125" android:value="1.027" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.4375" android:value="1.0" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.5" android:value="1.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.625" android:value="1.006" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="0.6875" android:value="0.914" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.8125" android:value="1.015" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.9375" android:value="0.99" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="1.0" android:value="1.0" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="button_0">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="800" android:interpolator="@android:anim/linear_interpolator">
+                <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.0" />
+                    <keyframe android:fraction="0.125" android:value="0.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.1875" android:value="0.01" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.3125" android:value="0.45" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.4375" android:value="1.0" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.5" android:value="0.97" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.625" android:value="0.76" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="0.6875" android:value="0.85" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.8125" android:value="0.15" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.9375" android:value="0.0" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="1.0" android:value="0.0" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="button_1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="800" android:interpolator="@android:anim/linear_interpolator">
+                <propertyValuesHolder android:propertyName="fillAlpha" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.0" />
+                    <keyframe android:fraction="0.125" android:value="0.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.1875" android:value="0.01" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.3125" android:value="0.45" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.4375" android:value="1.0" android:interpolator="@interpolator/splash_up" />
+                    <keyframe android:fraction="0.5" android:value="0.97" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.625" android:value="0.76" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="0.6875" android:value="0.85" android:interpolator="@interpolator/splash_push" />
+                    <keyframe android:fraction="0.8125" android:value="0.15" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.9375" android:value="0.0" android:interpolator="@interpolator/splash_down" />
+                    <keyframe android:fraction="1.0" android:value="0.0" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="star_left">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="800" android:interpolator="@android:anim/linear_interpolator">
+                <propertyValuesHolder android:propertyName="translateX" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="-111.75" />
+                    <keyframe android:fraction="0.1875" android:value="-108.75" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.375" android:value="-112.5" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.5" android:value="-113.25" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.6875" android:value="-114.15" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1.0" android:value="-111.75" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="translateY" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="16.5" />
+                    <keyframe android:fraction="0.1875" android:value="21.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.375" android:value="15.0" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.5" android:value="13.5" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.6875" android:value="12.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1.0" android:value="16.5" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="rotation" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.0" />
+                    <keyframe android:fraction="0.1875" android:value="-22.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.375" android:value="6.0" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.5" android:value="0.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.6875" android:value="18.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1.0" android:value="0.0" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.76" />
+                    <keyframe android:fraction="0.1875" android:value="0.038" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.375" android:value="1.0" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.5" android:value="0.94" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.6875" android:value="0.12" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1.0" android:value="0.76" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.76" />
+                    <keyframe android:fraction="0.1875" android:value="0.038" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.375" android:value="1.0" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.5" android:value="0.94" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.6875" android:value="0.12" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1.0" android:value="0.76" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="star_right">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="800" android:interpolator="@android:anim/linear_interpolator">
+                <propertyValuesHolder android:propertyName="translateX" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="112.5" />
+                    <keyframe android:fraction="0.25" android:value="109.5" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.4375" android:value="113.25" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.5625" android:value="114.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.75" android:value="114.9" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1.0" android:value="112.5" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="translateY" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="-53.25" />
+                    <keyframe android:fraction="0.25" android:value="-48.75" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.4375" android:value="-54.75" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.5625" android:value="-56.25" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.75" android:value="-57.75" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1.0" android:value="-53.25" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="rotation" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.0" />
+                    <keyframe android:fraction="0.25" android:value="-22.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.4375" android:value="6.0" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.5625" android:value="0.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.75" android:value="18.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1.0" android:value="0.0" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.78" />
+                    <keyframe android:fraction="0.25" android:value="0.038" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.4375" android:value="1.0" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.5625" android:value="0.94" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.75" android:value="0.12" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1.0" android:value="0.78" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.78" />
+                    <keyframe android:fraction="0.25" android:value="0.038" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.4375" android:value="1.0" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.5625" android:value="0.94" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.75" android:value="0.12" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1.0" android:value="0.78" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+    <target android:name="glimmer">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:duration="800" android:interpolator="@android:anim/linear_interpolator">
+                <propertyValuesHolder android:propertyName="translateX" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="82.5" />
+                    <keyframe android:fraction="0.3125" android:value="79.5" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.5" android:value="83.25" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.625" android:value="84.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.8125" android:value="84.9" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1.0" android:value="82.5" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="translateY" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="-96.0" />
+                    <keyframe android:fraction="0.3125" android:value="-91.5" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.5" android:value="-97.5" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.625" android:value="-99.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.8125" android:value="-100.5" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1.0" android:value="-96.0" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="rotation" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.0" />
+                    <keyframe android:fraction="0.3125" android:value="-22.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.5" android:value="6.0" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.625" android:value="0.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.8125" android:value="18.0" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1.0" android:value="0.0" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleX" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.71" />
+                    <keyframe android:fraction="0.3125" android:value="0.038" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.5" android:value="1.0" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.625" android:value="0.94" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.8125" android:value="0.12" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1.0" android:value="0.71" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+                <propertyValuesHolder android:propertyName="scaleY" android:valueType="floatType">
+                    <keyframe android:fraction="0.0" android:value="0.71" />
+                    <keyframe android:fraction="0.3125" android:value="0.038" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.5" android:value="1.0" android:interpolator="@interpolator/splash_snap" />
+                    <keyframe android:fraction="0.625" android:value="0.94" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="0.8125" android:value="0.12" android:interpolator="@interpolator/splash_soft" />
+                    <keyframe android:fraction="1.0" android:value="0.71" android:interpolator="@interpolator/splash_soft" />
+                </propertyValuesHolder>
+            </objectAnimator>
+        </aapt:attr>
+    </target>
+</animated-vector>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="splash_rim">#DEE8FA</color>
+    <color name="splash_shadow">#02040D</color>
+    <bool name="splash_light_bars">false</bool>
+</resources>

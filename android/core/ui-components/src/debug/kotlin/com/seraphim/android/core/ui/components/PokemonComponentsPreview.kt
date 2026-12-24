@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -22,6 +23,21 @@ import com.seraphim.android.core.theme.PokemonTheme
 import kotlinx.coroutines.delay
 
 private enum class Overlay { Confirm, Loading, Sort, Filter }
+
+@Preview(name = "底部面板 · 可滚动内容", locale = "zh", widthDp = 412, heightDp = 640)
+@Composable
+private fun PokemonBottomSheetPreview() {
+    PokemonTheme {
+        PokemonBottomSheet(
+            title = "属性列表",
+            closeLabel = "关闭",
+            onDismissRequest = {},
+            footer = { PokemonButton("完成", {}, Modifier.fillMaxWidth()) },
+        ) {
+            previewTypes.values.forEach { Text(it, Modifier.padding(vertical = 8.dp)) }
+        }
+    }
+}
 
 @Preview(name = "浅色", locale = "zh", widthDp = 412, heightDp = 760)
 @Preview(

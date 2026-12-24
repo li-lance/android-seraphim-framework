@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 9–11 use the closed ball. API 31+ resolves the animated drawable instead. -->
+    <dimen name="splash_source_size">288dp</dimen>
+    <item name="splash_icon" type="drawable">@drawable/splash_ball</item>
+    <color name="splash_rim">#00000000</color>
+    <color name="splash_shadow">#25384E</color>
+    <bool name="splash_light_bars">true</bool>
+
+    <style name="Theme.Pokemon.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/pokemon_background_canvas</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+        <item name="windowSplashScreenAnimationDuration">800</item>
+        <item name="android:windowLightStatusBar">@bool/splash_light_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/splash_light_bars</item>
+        <item name="postSplashScreenTheme">@style/Theme.Pokemon</item>
+    </style>
+</resources>

@@ -21,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.PixelMap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.LocalDensity
@@ -45,6 +46,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.seraphim.android.core.theme.PokemonTheme
 import com.seraphim.android.core.theme.pokemonColors
 import java.io.File
+import kotlin.math.abs
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -121,6 +123,29 @@ class PokemonStateViewTest {
             .assertIsDisplayed()
         compose.onNodeWithText("后一项").assertIsDisplayed()
         compose.onNode(hasClickAction()).assertDoesNotExist()
+    }
+
+    @Test
+    fun fullWidthListItemWrapsItsContentAndKeepsTheNextItemVisible() {
+        compose.setContent {
+            PokemonTheme {
+                LazyColumn(Modifier.safeDrawingPadding().size(320.dp, 148.dp)) {
+                    item {
+                        PokemonStateView(
+                            PokemonPageState.Error(
+                                "加载失败",
+                                "请稍后再试",
+                                PokemonStateAction("重试") {},
+                            ),
+                            Modifier.fillMaxWidth(),
+                        )
+                    }
+                    item { Text("下一项") }
+                }
+            }
+        }
+        compose.onNodeWithText("重试").assertIsDisplayed()
+        compose.onNodeWithText("下一项").assertIsDisplayed()
     }
 
     @Test
@@ -201,7 +226,7 @@ class PokemonStateViewTest {
                         ) {
                             PokemonStateView(
                                 state = state,
-                                modifier = Modifier.fillMaxWidth().height(172.dp)
+                                modifier = Modifier.fillMaxWidth().height(144.dp)
                                     .testTag("state$index").padding(12.dp),
                             )
                         }
@@ -213,7 +238,7 @@ class PokemonStateViewTest {
             compose.runOnIdle { dark.value = night }
             compose.mainClock.advanceTimeBy(300)
             repeat(3) {
-                compose.onNodeWithTag("state$it").assertIsDisplayed().assertHeightIsEqualTo(172.dp)
+                compose.onNodeWithTag("state$it").assertIsDisplayed().assertHeightIsEqualTo(144.dp)
             }
             compose.onNodeWithText("没有找到宝可梦").assertIsDisplayed()
             compose.onNodeWithText("重新加载").assertIsDisplayed()
@@ -222,12 +247,14 @@ class PokemonStateViewTest {
             compose.waitUntil(timeoutMillis = 5000) {
                 compose.mainClock.advanceTimeBy(80)
                 val pixels = compose.onNodeWithTag("state2").captureToImage().toPixelMap()
-                (0 until pixels.height step 6).any { y ->
-                    (0 until pixels.width / 3 step 6).any { x ->
-                        val pixel = pixels[x, y]
-                        pixel.red > 0.8f && pixel.green > 0.65f && pixel.blue < 0.3f
-                    }
-                }
+                pixels.hasMutedInk(pixels.width, night)
+            }
+            repeat(2) {
+                val pixels = compose.onNodeWithTag("state$it").captureToImage().toPixelMap()
+                assertTrue(
+                    "Missing line art in state $it",
+                    pixels.hasMutedInk(pixels.width / 3, night),
+                )
             }
             val snapshot = cards.captureToImage()
             assertEquals(night, snapshot.toPixelMap()[0, 0].red < 0.5f)
@@ -239,5 +266,23 @@ class PokemonStateViewTest {
                 }
             }
         }
+    }
+
+    // Sample the artwork, avoiding the labels below the animation and the edges of the cards.
+    private fun PixelMap.hasMutedInk(end: Int, dark: Boolean): Boolean {
+        val background = this[width / 2, 2].red
+        var count = 0
+        for (y in height / 4 until height / 2 step 2) {
+            for (x in 0 until end step 2) {
+                val pixel = this[x, y]
+                val difference = if (dark) pixel.red - background else background - pixel.red
+                if (difference > 0.1f) {
+                    assertTrue("Artwork contrast too high", difference < 0.45f)
+                    assertTrue("Expected neutral art", abs(pixel.red - pixel.blue) < 0.1f)
+                    count++
+                }
+            }
+        }
+        return count > 8
     }
 }

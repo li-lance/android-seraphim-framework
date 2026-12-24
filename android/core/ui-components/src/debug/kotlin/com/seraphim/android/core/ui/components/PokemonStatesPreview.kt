@@ -96,7 +96,7 @@ private fun EmbeddedStatesPreview() {
                     ) {
                         PokemonStateView(
                             state = state,
-                            modifier = Modifier.fillMaxWidth().height(172.dp).padding(12.dp),
+                            modifier = Modifier.fillMaxWidth().height(144.dp).padding(12.dp),
                         )
                     }
                 }
