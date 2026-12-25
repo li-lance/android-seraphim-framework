@@ -1,87 +1,100 @@
 # Seraphim Framework
 
-> 基于 Kotlin Multiplatform 的基础库。网络与可选 GET 缓存支持 Android、iOS 和 Web。
+Seraphim 提供可按需接入的 Kotlin Multiplatform 基础库，涵盖网络、缓存、存储、国际化和日志。随附的 [Pokédex Android 应用](apps/pokemon-android/) 使用 Jetpack Compose 构建，支持离线浏览图鉴、搜索和收藏。
 
-## 项目简介
+[快速开始](#快速开始) · [模块索引](#模块索引) · [开发与验证](#开发与验证) · [Android 指南](docs/android-development.md)
 
-当前仓库提供网络、数据库、国际化、键值存储、日志、权限和工具库，以及可直接启动的
-[Pokédex Android 应用](apps/pokemon-android/)。各产品可以复用这些模块和
-[构建约定](build-logic/README.md)。
+## Pokédex 效果图
 
-## 开发原则
+应用内置 **1,025 条图鉴记录**。首页默认展示 16 只精选宝可梦，在「探索」中可以浏览全部条目，也可以用中文名、英文名或编号搜索。点击截图可查看原图。
 
-**先在 Android 上开发和验收功能。KMP 共享功能需要在其支持的每一端验证。**
+| 今日宝可梦 | 能力雷达图 | 进化对比 |
+| :---: | :---: | :---: |
+| [![浅色首页，展示皮卡丘推荐卡、属性筛选和双列图鉴](docs/screenshots/home-light.webp)](docs/screenshots/home-light.webp) | [![妙蛙种子的六项种族值及进化家族总和对比](docs/screenshots/stats-light.webp)](docs/screenshots/stats-light.webp) | [![在妙蛙种子的进化路线中选择妙蛙花，查看能力变化](docs/screenshots/evolution-light.webp)](docs/screenshots/evolution-light.webp) |
 
-- [项目架构与跨端验证](docs/architecture.md) 说明模块边界、依赖方向、各端测试命令和验证记录。
-- [Android 开发指南](docs/android-development.md) 从首次运行 Pokédex 开始，介绍 Compose 页面、依赖接入和设备验收。
+| 快捷预览 | 精灵资料 | 属性克制 |
+| :---: | :---: | :---: |
+| [![深色首页，长按妙蛙种子后展开底部预览面板](docs/screenshots/preview-dark.webp)](docs/screenshots/preview-dark.webp) | [![深色模式下皮卡丘的图鉴介绍、身高、体重和能力条](docs/screenshots/pikachu-dark.webp)](docs/screenshots/pikachu-dark.webp) | [![妙蛙种子面对 18 种属性攻击时的伤害倍率](docs/screenshots/matchups-dark.webp)](docs/screenshots/matchups-dark.webp) |
 
-## 技术栈
+[详情转场录屏（MP4，16 秒）](docs/screenshots/detail-transition.mp4) · [共享元素实现](apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/ui/DetailMotion.kt)
 
-| 类别             | 技术选型                                  | 版本           |
-|------------------|-------------------------------------------|----------------|
-| **语言**         | Kotlin (Multiplatform)                    | 2.5.0          |
-| **Android 构建** | AGP (Android Gradle Plugin)               | 9.4.1          |
-| **UI 框架**      | Jetpack Compose + Material3               | BOM 2026.12.00 |
-| **依赖注入**     | Koin（示例应用使用 DSL）                  | 4.2.2          |
-| **网络请求**     | Ktor (多平台 HTTP 客户端)                 | 3.6.3          |
-| **本地数据库**   | Room (KMP, Bundled SQLite)                | 2.8.5          |
-| **KV 存储**      | 腾讯 MMKV KMP                             | 2.5.0          |
-| **国际化**       | MOKO Resources                            | 0.27.1         |
-| **序列化**       | Kotlinx Serialization                     | 1.13.0         |
-| **协程**         | Kotlinx Coroutines                        | 1.11.0         |
-| **图片加载**     | Coil                                      | 2.7.0          |
-| **导航**         | Jetpack Navigation + Compose Destinations | 2.10.2         |
-| **API 代码生成** | OpenAPI Generator                         | 7.28.0         |
-| **代码格式化**   | Spotless + ktlint                         | 8.12.0 / 1.8.0 |
-| **测试**         | JUnit4, Robolectric, Roborazzi (截图测试) | —              |
-| **覆盖率**       | Jacoco                                    | 0.8.16         |
-| **Firebase**     | Analytics, Crashlytics, Performance       | BOM 35.3.0     |
-| **构建工具**     | Gradle (Kotlin DSL)                       | 9.6.0 / JDK 21 |
+- **抽卡与预览**　左滑今日卡片或点击「随机一只」翻出下一张。轻触卡片进入详情，长按可先查看摘要、加入收藏。
+- **完整详情示例**　打开妙蛙种子 `#0001`，可切换资料、能力、克制、进化和招式。在进化页点名称对比能力，点头像进入对应详情。其他条目提供基础资料和六项种族值。
+- **主题与通知**　在「我的」切换深浅色或开启「每日宝可梦」。应用默认跟随系统主题，支持中文和英文。点击每日通知可直接打开对应详情。
 
----
+## 快速开始
 
-## 模块总览
+### 1. 准备工作区
 
-`shared/` 下的库按需开启平台目标。`android/core/` 存放仅依赖 Android 平台的模块。
+首次检出需要 Git、Google 的 `repo` 工具和 GitHub SSH 访问权限。先克隆主仓库，再按[多仓清单](manifests/default.xml)同步独立工作树。已有完整工作区可跳过此步。
 
-| Gradle 路径                                   | Kotlin 包名                                 | 用途                                       |
-|-----------------------------------------------|---------------------------------------------|--------------------------------------------|
-| `:apps:pokemon-android`                       | `com.seraphim.android.pokemon`              | Pokédex Android 入口与 Compose 首页        |
-| `:apps:pokemon-bootstrap`                     | `com.seraphim.pokemon.bootstrap`            | Koin 组装、图鉴列表请求、Swift 和 Web 入口 |
-| `:shared:network`                             | `com.seraphim.shared.network`               | Ktor 客户端、响应解析、按接口声明 GET 缓存 |
-| `:shared:network-cache`                       | `com.seraphim.shared.network.cache`         | 可选的 Room、IndexedDB 和内存缓存实现      |
-| `:shared:database`                            | `com.seraphim.shared.database`              | Room 数据库工厂和 SQLite 驱动配置          |
-| [`:shared:i18n`](shared/i18n/README.md)       | `com.seraphim.shared.i18n`                  | Android、iOS 和 Web 的共享文案与语言配置   |
-| [`:shared:logging`](shared/logging/README.md) | `com.seraphim.shared.logging`               | 跨端日志、输出控制和敏感信息过滤           |
-| `:shared:storage`                             | `com.seraphim.shared.storage`               | MMKV 初始化、类型化键值读写和 Flow 订阅    |
-| `:shared:utils`                               | `com.seraphim.shared.utils`                 | 空值处理、类型转换和单位换算               |
-| `:android:core:logging`                       | `com.seraphim.android.core.logging`         | Android 日志初始化和文件写入               |
-| `:android:core:permissions`                   | `com.seraphim.android.core.permissions`     | Android 运行时权限管理                     |
-| `:android:core:storage-compose`               | `com.seraphim.android.core.storage.compose` | 在 Compose 中按生命周期订阅键值            |
-| `:android:core:theme`                         | `com.seraphim.android.core.theme`           | Pokédex 明暗主题与属性配色                 |
-| `:android:core:ui-components`                 | `com.seraphim.android.core.ui.components`   | Android Compose 组件库，导出主题模块       |
+```sh
+git clone git@github.com:li-lance/android-seraphim-framework.git
+cd android-seraphim-framework
+repo init -u git@github.com:li-lance/android-seraphim-framework.git -b master -m manifests/default.xml
+repo sync -j4
+```
 
-### 接入与迁移
+同步后检查根目录下的 `build-logic/`、`gradle/`、`shared/utils/` 和 `android/core/permissions/`。
 
-使用方需要同时更新 Gradle 的 `project(...)` 依赖路径和 Kotlin 导入。数据库与键值存储可以分别依赖。
-使用方式如下。
+### 2. 配置 Android 环境
 
-- **网络**使用 `NetworkClient.get<DTO>()`，默认跳过应用缓存。需要缓存的 GET 显式添加 `cache { }`。 旧的
-  `receiveBffResult<DTO>()` 仍可使用。详见[网络与缓存接入](shared/network/README.md)。
-- **数据库**在 Android 端使用 `AndroidDatabaseFactory(context)`，在 iOS 端使用
-  `NativeDatabaseFactory.forDatabase<AppDatabase>()`。将对应工厂传给
-  `DatabaseBuilder.build(factory, AppDatabase::class, "app.db")`。具体数据库和 Room 生成代码由使用方提供。
-- **键值存储**在 Android 的 `Application.onCreate()` 调用 `initMMKV(this)`，iOS 在启动时从主线程调用
-  `initMMKV()`。
-- **工具库**提供 `defaultIfNull()`、`defaultIfEmpty()` 和 `unitconversion` 子包。
-- **权限**通过 `SeraphimPermissionRequestContract` 发起请求。权限 Activity 已在库的清单中声明。
+| 项目 | 配置 |
+| --- | --- |
+| 构建工具 | 使用仓库的 Gradle Wrapper。启动 Gradle 至少需要 JDK 17，Daemon 使用 JetBrains JDK 21。 |
+| Android Studio | 使用支持 AGP 9.4.1 的版本，打开包含 `settings.gradle.kts` 的根目录。 |
+| Android SDK | 安装 API 37.1 和 Platform Tools，配置 SDK 路径。当前 `targetSdk` 为 36。 |
+| 运行设备 | 64 位 Android 真机或模拟器，最低 API 28。建议 API 33 及以上，便于验证通知权限和应用语言。 |
 
-### MMKV 与 Compose
+### 3. 构建并启动
 
-共享代码依赖 `:shared:storage`，通过 `KvStore` 读写。Android Compose 应用可直接依赖
-`:android:core:storage-compose`
-，它已导出共享存储模块。[示例应用](apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/PokemonApplication.kt)
-在 Koin 中使用 `single<KvStore> { defaultKvStore }`，也可以将实例直接传给使用方。
+Android Studio 同步后，选择 `pokemon-android` 的 `debug` 变体运行。也可以在根目录执行下列命令。命令行示例假设 `adb` 已加入 PATH，且只连接了一台设备。
+
+```sh
+./gradlew :apps:pokemon-android:assembleDebug
+adb devices
+./gradlew :apps:pokemon-android:installDebug
+adb shell am start -W -n com.seraphim.pokemon/com.seraphim.android.pokemon.MainActivity
+```
+
+调试包位于 `apps/pokemon-android/build/outputs/apk/debug/pokemon-android-debug.apk`。遇到同步或设备连接问题，可查阅[常见问题](docs/android-development.md#常见问题)。
+
+## 模块索引
+
+完整图鉴界面运行在 Android 上。iOS 和 Web 提供共享逻辑的调用入口与测试。下表按 Gradle 路径前缀分组，各端支持范围见[架构与跨端验证](docs/architecture.md)。
+
+| 应用与产品层 `:apps` | 功能与入口 |
+| --- | --- |
+| [`pokemon-android`](apps/pokemon-android/) | Compose [首页](apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/ui/PokemonHomeScreen.kt)与[详情](apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/ui/PokemonDetailScreen.kt)、Coil 图片加载、WorkManager [每日提醒](apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/DailyPokemon.kt) |
+| [`pokemon-bootstrap`](apps/pokemon-bootstrap/) | Koin 组装、[图鉴分页与刷新](apps/pokemon-bootstrap/src/commonMain/kotlin/com/seraphim/pokemon/bootstrap/PokemonCatalog.kt)、Swift 和 Web 调用入口 |
+
+| Android 基础库 `:android:core` | 功能与入口 |
+| --- | --- |
+| [`framework`](android/core/framework/) · [`navigation`](android/core/navigation/) | [页面状态与请求生命周期](docs/android-navigation-and-state.md)、[Navigation 3 路由与返回栈](apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/PokemonNavigation.kt) |
+| [`theme`](android/core/theme/README.md) · [`ui-components`](android/core/ui-components/README.md) | 明暗主题、属性配色、按钮、弹窗、底部面板、状态页和 Lottie 加载动画 |
+| [`permissions`](https://github.com/li-lance/permissions) · [`logging`](android/core/logging/) · [`storage-compose`](android/core/storage-compose/) | [通知权限请求](apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/MainActivity.kt)、日志落盘、按生命周期订阅键值变化 |
+
+| 跨端基础库 `:shared` | 功能与入口 |
+| --- | --- |
+| [`network`](shared/network/README.md) · [`network-cache`](shared/network-cache/) | Ktor 请求与可选 GET 缓存。移动端使用 Room，浏览器使用 IndexedDB |
+| [`database`](shared/database/) · [`storage`](shared/storage/) | Room 数据库工厂、SQLite 驱动、MMKV 键值读写与 Flow 订阅 |
+| [`i18n`](shared/i18n/README.md) · [`logging`](shared/logging/README.md) · [`utils`](https://github.com/li-lance/utils) | MOKO 资源、日志与敏感信息过滤、空值处理及单位换算 |
+
+模块注册见 [settings.gradle.kts](settings.gradle.kts)。构建配置由[约定插件](https://github.com/li-lance/build-logic)和[版本目录](https://github.com/li-lance/gradle/blob/master/libs.versions.toml)统一管理。
+
+<details>
+<summary>接入说明 · 网络缓存、数据库与运行时权限</summary>
+
+- **网络缓存**　`NetworkClient.get<T>()` 默认跳过应用缓存。需要缓存时，在请求里声明 `cache { }`。图鉴列表的缓存时长和强制刷新选项由产品层设置，具体用法见[缓存策略](shared/network/README.md#缓存与失效)。
+- **数据库**　Android 使用 `AndroidDatabaseFactory(context)`，iOS 使用 `NativeDatabaseFactory.forDatabase<AppDatabase>()`。把平台工厂传给 [`DatabaseBuilder.build(factory, AppDatabase::class, "app.db")`](shared/database/src/commonMain/kotlin/com/seraphim/shared/database/DatabaseBuilder.kt)。应用负责定义具体的 Room 数据库。
+- **运行时权限**　通过 `SeraphimPermissionRequestContract` 请求权限。Pokédex 在用户确认开启每日提醒后再请求通知权限，相关场景见[通知设置测试](apps/pokemon-android/src/androidTest/kotlin/com/seraphim/android/pokemon/NotificationPreferenceTest.kt)。
+
+</details>
+
+<details>
+<summary>接入示例 · 在 Compose 中保存主题偏好</summary>
+
+Android 应用依赖 `:android:core:storage-compose` 即可使用共享的 `KvStore`。在 `Application.onCreate()` 中调用 `initMMKV(this)`，再将 `defaultKvStore` 注入页面。示例见 [PokemonApplication.kt](apps/pokemon-android/src/main/kotlin/com/seraphim/android/pokemon/PokemonApplication.kt)。
 
 ```kotlin
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -100,155 +113,35 @@ fun ThemeSwitch(store: KvStore) {
 }
 ```
 
-`store[key]` 同步读取，`store.observe(key)` 返回 `Flow`。键不存在时使用默认值，例如 `store.remove(key)`
-后主题恢复为跟随系统。同一个键名应固定使用一种类型，支持 `Boolean`、`Int`、`Long`、`Float`、`Double` 和
-`String`。 旧的 `safeKvSave()`、`safeKvGet()`、`kvRemove()`、`kvContains()`、`kvClearAll()` 共用默认实例。
-订阅只跟踪经该实例发起的变更，直接调用原生 SDK 或跨进程写入不会主动通知。写入失败会抛出
-`IllegalStateException`。
+`store[key]` 同步读取，`store.observe(key)` 返回 Flow。调用 `store.remove(key)` 后，开关恢复为系统主题。每个键名对应一种固定类型，订阅只跟踪同一实例发起的变更。旧的 `safeKvSave()`、`safeKvGet()` 等函数与新接口共用默认实例。
 
-从携程封装迁移时保留默认目录和默认实例。发布前请用存量安装包验证升级读取。
-[腾讯官方 KMP 2.5.0](https://github.com/Tencent/MMKV/wiki/kotlin_multiplatform) 仍为实验性版本， 要求
-64 位 Android 和 iOS 15+。iOS 的 KLIB 已包含 MMKV Core，请移除同一二进制中单独链接的 MMKV Pod 或
-SwiftPM 依赖。
+iOS 在主线程调用 `initMMKV()`。项目使用的 MMKV KMP 已包含 MMKV Core，迁移时请检查重复链接，并用存量安装包验证升级后的数据读取。
 
----
+</details>
 
-## 构建系统
+## 开发与验证
 
-### Convention Plugins（约定插件）
+先在 Android 上验收实际交互。修改 KMP 共享行为时，按[平台验证矩阵](docs/architecture.md#哪些端需要验证)在所有受影响的平台验证相同输入下的结果和副作用。
 
-[build-logic/convention](build-logic/README.md) 提供以下插件。框架和使用它的产品按模块选择所需配置。
+```sh
+# 全仓格式检查与 Android Lint
+./gradlew spotlessCheck :apps:pokemon-android:lintDebug
 
-| 插件 ID                                 | 用途                                                                     |
-|-----------------------------------------|--------------------------------------------------------------------------|
-| `seraphim.root`                         | 根构建脚本格式化和模块依赖图                                             |
-| `seraphim.android.application`          | Android Application 基础配置（compileSdk、minSdk、Lint、APK 元数据校验） |
-| `seraphim.android.application.compose`  | 为 Application 模块启用 Jetpack Compose                                  |
-| `seraphim.android.application.firebase` | 集成 Firebase Analytics / Crashlytics / Performance                      |
-| `seraphim.android.application.flavors`  | 配置 demo / prod 产品变体                                                |
-| `seraphim.android.application.jacoco`   | Application 模块代码覆盖率                                               |
-| `seraphim.android.library`              | Android Library 基础配置                                                 |
-| `seraphim.android.library.compose`      | 为 Library 模块启用 Jetpack Compose                                      |
-| `seraphim.android.library.jacoco`       | Library 模块代码覆盖率                                                   |
-| `seraphim.android.feature.api`          | 功能导航契约与序列化                                                     |
-| `seraphim.android.feature.impl`         | 功能实现、Hilt、Lifecycle 与 Navigation 3                                |
-| `seraphim.android.feature`              | Feature 模块（自动引入 Hilt + 序列化 + 导航）                            |
-| `seraphim.android.room`                 | Room 数据库配置（KSP + 自动迁移）                                        |
-| `seraphim.android.lint`                 | Lint 检查配置（XML + SARIF 报告）                                        |
-| `seraphim.android.test`                 | 测试模块配置                                                             |
-| `seraphim.hilt`                         | Hilt 依赖注入（支持 JVM 与 Android）                                     |
-| `seraphim.koin`                         | Koin 依赖注入（支持 KSP 注解处理）                                       |
-| `seraphim.jvm.library`                  | 纯 JVM/Kotlin 库                                                         |
-| `seraphim.kotlin.multiplatform.library` | KMP 库配置（Android、iOS 真机和 Apple Silicon 模拟器）                   |
-| `seraphim.openapi.generator`            | OpenAPI 代码生成（Kotlin 多平台客户端）                                  |
-| `seraphim.spring.boot`                  | Spring Boot 服务端配置                                                   |
-| `seraphim.vmaven`                       | Maven 发布与 GitHub Packages 配置                                        |
+# 页面状态与返回栈单元测试
+./gradlew :android:core:framework:testDebugUnitTest :android:core:navigation:testDebugUnitTest
 
-### SDK 版本
-
-| 配置项               | 值   |
-|----------------------|------|
-| compileSdk           | 37.1 |
-| targetSdk            | 36   |
-| minSdk               | 28   |
-| JVM Target (Android) | 11   |
-| JVM Toolchain (KMP)  | 21   |
-
-### KMP 目标平台
-
-| 平台    | Target                                                        |
-|---------|---------------------------------------------------------------|
-| Android | `android { ... }`                                             |
-| iOS     | `iosArm64()`, `iosSimulatorArm64()`                           |
-| Web     | 网络、缓存、国际化、日志和产品入口使用 `wasmJs { browser() }` |
-
-### 多仓管理
-
-项目支持通过 Google `repo` 工具进行多仓管理（`manifests/default.xml`），可将 `build-logic`、`gradle`、
-`shared/utils`、`android/core/permissions` 等模块拆分为独立 Git 仓库。
-
----
-
-## 环境要求
-
-| 依赖               | 最低版本                                            |
-|--------------------|-----------------------------------------------------|
-| **JDK**            | 17+（推荐 21，Gradle Daemon 使用 JetBrains JDK 21） |
-| **Android Studio** | 需支持 AGP 9.4.1                                    |
-| **Gradle**         | 使用项目自带 Wrapper（`gradlew`）                   |
-| **Android SDK**    | API 37.1 (compileSdk)                               |
-
----
-
-## 快速开始
-
-先按 [多仓清单](manifests/default.xml) 准备 `build-logic`、`gradle`、`shared/utils` 和
-`android/core/permissions` 工作树。 在 Android Studio 同步后，选择 `pokemon-android` 运行。也可以在根目录执行以下命令。
-
-### Pokédex Android
-
-应用 ID 沿用 `com.seraphim.pokemon`。当前首页离线展示空图鉴，支持中文和英文。
-首页与主题按钮使用 [MOKO 共享文案](shared/i18n/README.md)。Android 13 及以上可在系统设置中单独选择应用语言。
-主题默认跟随系统，可在右上角切换。MMKV 保存用户的选择，旋转屏幕或重启应用后仍然生效。
-
-```bash
-# 构建调试 APK
-./gradlew :apps:pokemon-android:assembleDebug
-
-# 使用已连接的设备或模拟器安装、启动
-./gradlew :apps:pokemon-android:installDebug
-adb shell am start -n com.seraphim.pokemon/com.seraphim.android.pokemon.MainActivity
-
-# 验证首页和主题状态恢复
+# 在测试设备或模拟器上运行图鉴交互测试
 ./gradlew :apps:pokemon-android:connectedDebugAndroidTest
 ```
 
-### 框架构建与检查
+[详情导航测试](apps/pokemon-android/src/androidTest/kotlin/com/seraphim/android/pokemon/DetailNavigationTest.kt)覆盖原画的移动和缩放、返回原卡、进化对比状态恢复及收藏同步。设备测试报告位于 `apps/pokemon-android/build/reports/androidTests/connected/debug/index.html`。
 
-```bash
-# 检查约定插件并运行测试
-./gradlew -p build-logic :convention:check
+- 共享模块的 Android、iOS 和 Web 测试命令见[跨端验证步骤](docs/architecture.md#如何验证共享功能)。
+- 格式规则见 [.editorconfig](.editorconfig)。按模块修复可运行 `./gradlew :shared:network:spotlessApply`，之后重新执行全仓检查。
+- 修改构建插件时运行 `./gradlew -p build-logic :convention:check`。生成模块依赖图可运行 `./gradlew graphDump`。
 
-# 构建 Android 库和 KMP 模块的 Android 目标
-./gradlew :android:core:permissions:assembleDebug :android:core:storage-compose:assembleDebug compileAndroidMain
+## 许可证与素材
 
-# 在安装 Xcode 的 macOS 上编译 KMP 库的 iOS 目标
-./gradlew compileKotlinIosArm64 compileKotlinIosSimulatorArm64
-
-# 在 Apple Silicon 模拟器上验证 MMKV 读写和 Flow 订阅
-./gradlew :shared:storage:iosSimulatorArm64Test
-
-# 检查构建脚本、约定插件和所有模块的格式
-./gradlew spotlessCheck
-
-# 为各模块生成 Mermaid 依赖图
-./gradlew graphDump
-```
-
-## 代码规范
-
-- Android Studio 和 Spotless 调用的 ktlint 共用根目录的 [.editorconfig](.editorconfig)。在这里调整 Kotlin
-  格式和规则例外。[Spotless 约定插件](build-logic/convention/src/main/kotlin/com/seraphim/plugin/Spotless.kt)
-  负责选择检查范围和版本目录中的 ktlint 版本。
-- `./gradlew spotlessCheck` 检查所有模块，`./gradlew :shared:network:spotlessApply` 可按模块修复格式。
-- `seraphim.android.lint` 统一配置 Lint，输出 XML 和 SARIF 报告。
-
----
-
-## 许可证
-
-```
 Copyright 2024 The Seraphim Framework Authors
 
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-```
+框架代码采用 [Apache License 2.0](LICENSE)。图鉴数据、原画、图标和叫声的来源见[数据与图片](docs/android-navigation-and-state.md#数据与图片)。Pokémon 相关名称和素材归各自权利人所有。Nunito 字体许可见 [OFL](apps/pokemon-android/src/main/assets/licenses/Nunito-OFL.txt)。
