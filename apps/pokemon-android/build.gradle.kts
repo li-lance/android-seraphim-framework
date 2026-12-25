@@ -25,6 +25,7 @@ dependencies {
     implementation(project(":apps:pokemon-bootstrap"))
     implementation(project(":shared:i18n"))
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.navigation3.ui)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)

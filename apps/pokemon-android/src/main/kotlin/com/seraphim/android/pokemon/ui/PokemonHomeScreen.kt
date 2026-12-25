@@ -1,7 +1,6 @@
 package com.seraphim.android.pokemon.ui
 
 import android.content.res.Configuration
-import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
@@ -46,12 +45,10 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -60,9 +57,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -90,7 +86,6 @@ import com.seraphim.android.pokemon.HomeState
 import com.seraphim.android.pokemon.HomeTab
 import com.seraphim.android.pokemon.Pokemon
 import com.seraphim.android.pokemon.R
-import com.seraphim.android.pokemon.thumbnailSheet
 import com.seraphim.shared.i18n.MR
 import com.seraphim.shared.i18n.home_all_entries
 import com.seraphim.shared.i18n.home_another
@@ -132,20 +127,11 @@ internal fun PokemonHomeScreen(
     refreshing: Boolean = false,
     dailySetting: DailySetting = DailySetting.Off,
     onToggleDaily: () -> Unit = {},
-    notificationSpecies: Int? = null,
-    onNotificationHandled: () -> Unit = {},
+    onDetail: (Int, DetailOrigin, Rect?) -> Unit = { _, _, _ -> },
 ) {
     var searching by rememberSaveable { mutableStateOf(false) }
     var panel by rememberSaveable { mutableStateOf<Panel?>(null) }
-    var detail by rememberSaveable { mutableStateOf<Int?>(null) }
-    LaunchedEffect(notificationSpecies) {
-        if (notificationSpecies != null) {
-            searching = false
-            panel = null
-            detail = notificationSpecies
-            onNotificationHandled()
-        }
-    }
+    var previewId by rememberSaveable { mutableStateOf<Int?>(null) }
     val baseTab = state.tab == HomeTab.Dex
     val grid = rememberLazyGridState()
     val scope = rememberCoroutineScope()
@@ -157,120 +143,122 @@ internal fun PokemonHomeScreen(
         top()
     }
     BackHandler(!baseTab && !searching) { switch(HomeTab.Dex) }
-    val context = LocalContext.current
-    val preview = LocalInspectionMode.current
-    val thumbnails by
-        produceState<Bitmap?>(null, context) {
-            if (!preview) value = context.thumbnailSheet()
-        }
-    CompositionLocalProvider(LocalThumbnails provides thumbnails) {
-        PokemonTheme(darkTheme) {
-            Surface(Modifier.fillMaxSize()) {
-                val colors = MaterialTheme.pokemonColors
-                val tint by
-                    animateColorAsState(
-                        if (baseTab && !searching && state.entries.isNotEmpty()) {
-                            colors.species.forHero(state.deck.first()).background
-                        } else {
-                            colors.canvas
-                        },
-                        tween(480),
-                        label = "Home background",
-                    )
-                BoxWithConstraints(
-                    Modifier.drawWithCache {
-                        val backdrop =
-                            Brush.verticalGradient(
-                                colors = listOf(tint, colors.canvas),
-                                endY = 416.dp.toPx(),
-                            )
-                        onDrawBehind { drawRect(backdrop) }
-                    }
-                        .safeDrawingPadding()
-                        .fillMaxSize(),
-                    contentAlignment = Alignment.TopCenter,
-                ) {
-                    val short = maxHeight < 490.dp
-                    val content = Modifier.widthIn(max = 760.dp).fillMaxSize()
-                    if (searching) {
-                        Box(content) {
-                            HomeSearch(state, onIntent, { detail = it }, { searching = false })
-                        }
+    PokemonTheme(darkTheme) {
+        Surface(Modifier.fillMaxSize()) {
+            val colors = MaterialTheme.pokemonColors
+            val tint by
+                animateColorAsState(
+                    if (baseTab && !searching && state.entries.isNotEmpty()) {
+                        colors.species.forHero(state.deck.first()).background
                     } else {
-                        Column(content) {
-                            val local = state.catalog
-                            when {
-                                state.tab == HomeTab.Profile ->
-                                    Profile(
-                                        darkTheme,
-                                        onToggleTheme,
-                                        { onIntent(HomeIntent.Refresh) },
-                                        Modifier.weight(1f),
-                                        catalog = local,
-                                        dailySetting = dailySetting,
-                                        onToggleDaily = onToggleDaily,
-                                    )
+                        colors.canvas
+                    },
+                    tween(480),
+                    label = "Home background",
+                )
+            BoxWithConstraints(
+                Modifier.drawWithCache {
+                    val backdrop =
+                        Brush.verticalGradient(
+                            colors = listOf(tint, colors.canvas),
+                            endY = 416.dp.toPx(),
+                        )
+                    onDrawBehind { drawRect(backdrop) }
+                }
+                    .safeDrawingPadding()
+                    .fillMaxSize(),
+                contentAlignment = Alignment.TopCenter,
+            ) {
+                val short = maxHeight < 490.dp
+                val content = Modifier.widthIn(max = 760.dp).fillMaxSize()
+                if (searching) {
+                    Box(content) {
+                        HomeSearch(state, onIntent, {
+                            onDetail(it, DetailOrigin.Search, null)
+                        }, {
+                            searching =
+                                false
+                        })
+                    }
+                } else {
+                    Column(content) {
+                        val local = state.catalog
+                        when {
+                            state.tab == HomeTab.Profile ->
+                                Profile(
+                                    darkTheme,
+                                    onToggleTheme,
+                                    { onIntent(HomeIntent.Refresh) },
+                                    Modifier.weight(1f),
+                                    catalog = local,
+                                    dailySetting = dailySetting,
+                                    onToggleDaily = onToggleDaily,
+                                )
 
-                                state.entries.isEmpty() ->
-                                    HomeStatus(local, onIntent, Modifier.fillMaxWidth().weight(1f))
+                            state.entries.isEmpty() ->
+                                HomeStatus(local, onIntent, Modifier.fillMaxWidth().weight(1f))
 
-                                else ->
-                                    CatalogGrid(
-                                        state,
-                                        grid,
-                                        short,
-                                        onIntent,
-                                        ::top,
-                                        { searching = true },
-                                        { panel = it },
-                                        { detail = it },
-                                        Modifier.weight(1f),
-                                    )
-                            }
-                            HomeNavigation(state.tab, ::switch)
+                            else ->
+                                CatalogGrid(
+                                    state,
+                                    grid,
+                                    short,
+                                    onIntent,
+                                    ::top,
+                                    { searching = true },
+                                    { panel = it },
+                                    { id, from -> onDetail(id, from, null) },
+                                    { previewId = it },
+                                    Modifier.weight(1f),
+                                )
                         }
+                        HomeNavigation(state.tab, ::switch)
                     }
                 }
-                val close = { panel = null }
-                when (panel) {
-                    Panel.Filter ->
-                        HomeFilterSheet(
-                            state.filter,
-                            {
-                                onIntent(HomeIntent.Filter(it))
-                                top()
-                            },
-                            close,
-                        )
+            }
+            val close = { panel = null }
+            when (panel) {
+                Panel.Filter ->
+                    HomeFilterSheet(
+                        state.filter,
+                        {
+                            onIntent(HomeIntent.Filter(it))
+                            top()
+                        },
+                        close,
+                    )
 
-                    Panel.Sort ->
-                        PokemonSortBottomSheet(
-                            stringResource(MR.strings.home_sort.resourceId),
-                            stringResource(MR.strings.home_close.resourceId),
-                            DexOrder.entries.map { stringResource(it.label()) },
-                            state.order.ordinal,
-                            {
-                                onIntent(HomeIntent.Sort(DexOrder.entries[it]))
-                                top()
-                            },
-                            close,
-                        )
+                Panel.Sort ->
+                    PokemonSortBottomSheet(
+                        stringResource(MR.strings.home_sort.resourceId),
+                        stringResource(MR.strings.home_close.resourceId),
+                        DexOrder.entries.map { stringResource(it.label()) },
+                        state.order.ordinal,
+                        {
+                            onIntent(HomeIntent.Sort(DexOrder.entries[it]))
+                            top()
+                        },
+                        close,
+                    )
 
-                    null -> Unit
+                null -> Unit
+            }
+            state.entries
+                .firstOrNull { it.id == previewId }
+                ?.let { item ->
+                    PokemonSummary(
+                        item,
+                        item.id in state.favorites,
+                        { onIntent(HomeIntent.Favorite(item.id)) },
+                        { previewId = null },
+                        { bounds ->
+                            previewId = null
+                            onDetail(item.id, DetailOrigin.Sheet, bounds)
+                        },
+                    )
                 }
-                state.entries
-                    .firstOrNull { it.id == detail }
-                    ?.let { item ->
-                        PokemonSummary(
-                            item,
-                            item.id in state.favorites,
-                            { onIntent(HomeIntent.Favorite(item.id)) },
-                            { detail = null },
-                        )
-                    }
-                if (refreshing) {
-                    PokemonLoadingDialog(stringResource(MR.strings.home_load.resourceId))
-                }
+            if (refreshing) {
+                PokemonLoadingDialog(stringResource(MR.strings.home_load.resourceId))
             }
         }
     }
@@ -322,7 +310,8 @@ private fun CatalogGrid(
     top: () -> Unit,
     onSearch: () -> Unit,
     onPanel: (Panel) -> Unit,
-    onDetail: (Int) -> Unit,
+    onDetail: (Int, DetailOrigin) -> Unit,
+    onPreview: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val local = state.catalog
@@ -378,7 +367,9 @@ private fun CatalogGrid(
                 Column {
                     if (short) header()
                     if (baseTab) {
-                        HeroDeck(state, previous, progress.asState(), draw, onDetail)
+                        HeroDeck(state, previous, progress.asState(), draw, {
+                            onDetail(it, DetailOrigin.Hero)
+                        }, onPreview)
                     }
                     if (state.tab == HomeTab.Explore) {
                         if (local is Async.Fail) {
@@ -452,11 +443,20 @@ private fun CatalogGrid(
                 }
             }
             items(list, key = { it.id }) { item ->
+                val origin = if (state.tab ==
+                    HomeTab.Favorites
+                ) {
+                    DetailOrigin.Favorite
+                } else {
+                    DetailOrigin.Grid
+                }
                 PokemonCard(
                     item,
                     item.id in state.favorites,
                     { onIntent(HomeIntent.Favorite(item.id)) },
-                    { onDetail(item.id) },
+                    { onDetail(item.id, origin) },
+                    origin,
+                    { onPreview(item.id) },
                 )
             }
         }
@@ -467,7 +467,10 @@ private fun CatalogGrid(
 @Composable
 private fun GridPreview() {
     PokemonTheme {
-        Surface { CatalogGrid(previewHome, rememberLazyGridState(), false, {}, {}, {}, {}, {}) }
+        Surface {
+            CatalogGrid(previewHome, rememberLazyGridState(), false, {
+            }, {}, {}, {}, { _, _ -> }, {})
+        }
     }
 }
 

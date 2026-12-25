@@ -26,6 +26,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -37,6 +39,7 @@ import com.seraphim.android.core.theme.PokemonTheme
 import com.seraphim.android.core.theme.pokemonColors
 import com.seraphim.android.core.ui.components.PokemonBottomSheet
 import com.seraphim.android.core.ui.components.PokemonButton
+import com.seraphim.android.core.ui.components.PokemonButtonStyle
 import com.seraphim.android.core.ui.components.PokemonFilterBottomSheet
 import com.seraphim.android.core.ui.components.PokemonFilterRow
 import com.seraphim.android.core.ui.components.PokemonFilterToggle
@@ -253,24 +256,34 @@ internal fun PokemonSummary(
     favorite: Boolean,
     onFavorite: () -> Unit,
     onClose: () -> Unit,
+    onDetail: (Rect?) -> Unit = {},
 ) {
+    var artRect by remember(item.id) { mutableStateOf<Rect?>(null) }
     val colors = MaterialTheme.pokemonColors
     PokemonBottomSheet(
         title = item.localizedName() + "  " + item.number,
         closeLabel = stringResource(MR.strings.home_close.resourceId),
         onDismissRequest = onClose,
         footer = {
-            PokemonButton(
-                stringResource(
-                    if (favorite) {
-                        MR.strings.home_remove.resourceId
-                    } else {
-                        MR.strings.home_add.resourceId
-                    },
-                ),
-                onFavorite,
-                Modifier.fillMaxWidth(),
-            )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                PokemonButton(
+                    stringResource(
+                        if (favorite) {
+                            MR.strings.home_remove.resourceId
+                        } else {
+                            MR.strings.home_add.resourceId
+                        },
+                    ),
+                    onFavorite,
+                    Modifier.weight(1f),
+                    style = PokemonButtonStyle.Secondary,
+                )
+                PokemonButton(
+                    stringResource(R.string.dex_view_details),
+                    { onDetail(artRect) },
+                    Modifier.weight(1.35f).testTag("preview-detail"),
+                )
+            }
         },
     ) {
         Column(
@@ -278,7 +291,12 @@ internal fun PokemonSummary(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            PokemonArt(item, Modifier.size(168.dp))
+            PokemonArt(
+                item,
+                Modifier.size(172.dp).onGloballyPositioned {
+                    artRect = it.screenRect()
+                },
+            )
             TypeTags(item)
             Row(
                 Modifier.fillMaxWidth().padding(bottom = 20.dp),

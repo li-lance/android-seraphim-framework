@@ -154,6 +154,7 @@ internal fun HeroDeck(
     progress: State<Float>,
     onDraw: () -> Unit,
     onDetail: (Int) -> Unit,
+    onPreview: (Int) -> Unit = {},
 ) {
     val deck = state.deck
     val hero = state.entries.firstOrNull { it.id == deck.first() } ?: return
@@ -243,7 +244,9 @@ internal fun HeroDeck(
                 Box(layer) {
                     val hidden = Modifier.clearAndSetSemantics {}.graphicsLayer { alpha = 0f }
                     Box(if (showBack) hidden else Modifier) {
-                        HeroCard(item, enabled = !drawing && !waiting) { onDetail(item.id) }
+                        HeroCard(item, enabled = !drawing && !waiting, onPreview = {
+                            onPreview(item.id)
+                        }) { onDetail(item.id) }
                     }
                     if (showBack) {
                         CardBack(

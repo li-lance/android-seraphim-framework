@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dex_preview">Quick preview</string>
+    <string name="dex_view_details">View details</string>
+    <string name="dex_intro">Pokédex entry</string>
+    <string name="dex_generation">Gen %1$d</string>
+    <string name="dex_kanto">Gen I  ·  Kanto</string>
+    <string name="dex_johto">Gen II  ·  Johto</string>
+    <string name="dex_hoenn">Gen III  ·  Hoenn</string>
+    <string name="dex_category">Category</string>
+    <string name="dex_seed">Seed Pokémon</string>
+    <string name="dex_abilities">Abilities</string>
+    <string name="dex_overgrow">Overgrow</string>
+    <string name="dex_overgrow_text" formatted="false">Boosts Grass moves by 50% at ⅓ HP or less.</string>
+    <string name="dex_chlorophyll">Chlorophyll</string>
+    <string name="dex_chlorophyll_text">Doubles Speed in sunshine.</string>
+    <string name="dex_hidden">Hidden ability</string>
+    <string name="dex_breeding">Breeding</string>
+    <string name="dex_eggs">Egg groups  ·  Monster, Grass</string>
+    <string name="dex_gender_m">Male  87.5%</string>
+    <string name="dex_gender_f">Female  12.5%</string>
+    <string name="dex_total">Total</string>
+    <string name="dex_base">Base stats</string>
+    <string name="dex_scale">Scale up to 255</string>
+    <string name="dex_best">Highest  %1$s  %2$d   ·   Mean  %3$.1f</string>
+    <string name="dex_general">%1$s first appeared in Generation %2$d. Its highest base stat is %3$d.</string>
+    <string name="dex_family">Evolution family</string>
+    <string name="dex_base_total">Base stat total</string>
+    <string name="dex_received">Damage taken</string>
+    <string name="dex_dealt">Damage dealt</string>
+    <string name="dex_weak">Weak</string>
+    <string name="dex_normal">Normal</string>
+    <string name="dex_resist">Resists</string>
+    <string name="dex_effective">Strong</string>
+    <string name="dex_poor">Weak</string>
+    <string name="dex_immune">Immune</string>
+    <string name="dex_ground_title">Why is Ground neutral?</string>
+    <string name="dex_ground_text">Grass resists Ground, cancelling the weakness of Poison. Ground attacks deal normal damage.</string>
+    <string name="dex_grass_title">Grass attacks</string>
+    <string name="dex_grass_text">Grass moves are super effective against Water, Ground and Rock.</string>
+    <string name="dex_poison_title">Poison attacks</string>
+    <string name="dex_poison_text">Poison is strong against Grass and Fairy. Steel is immune.</string>
+    <string name="dex_route">Evolution</string>
+    <string name="dex_route_hint">Tap art for info, name to compare</string>
+    <string name="dex_delta">Compared with Bulbasaur  +%1$d</string>
+    <string name="dex_first">Base form</string>
+    <string name="dex_move_title">Level-up moves</string>
+    <string name="dex_version">Scarlet / Violet</string>
+    <string-array name="dex_tabs">
+        <item>About</item>
+        <item>Stats</item>
+        <item>Types</item>
+        <item>Evolution</item>
+        <item>Moves</item>
+    </string-array>
+    <string-array name="dex_stat_names">
+        <item>HP</item>
+        <item>Attack</item>
+        <item>Defense</item>
+        <item>Sp. Atk</item>
+        <item>Sp. Def</item>
+        <item>Speed</item>
+    </string-array>
+    <string-array name="dex_match_modes">
+        <item>Defense</item>
+        <item>Grass moves</item>
+        <item>Poison moves</item>
+    </string-array>
+    <string-array name="dex_evolution_notes">
+        <item>Bulbasaur evolves into Ivysaur at level 16.</item>
+        <item>Ivysaur evolves into Venusaur at level 32.</item>
+        <item>Venusaur is the final stage of this line.</item>
+    </string-array>
+    <string-array name="dex_move_names">
+        <item>Growl</item>
+        <item>Tackle</item>
+        <item>Vine Whip</item>
+        <item>Growth</item>
+        <item>Leech Seed</item>
+        <item>Razor Leaf</item>
+        <item>Poison Powder</item>
+        <item>Sleep Powder</item>
+        <item>Seed Bomb</item>
+        <item>Take Down</item>
+        <item>Sweet Scent</item>
+        <item>Synthesis</item>
+        <item>Worry Seed</item>
+        <item>Power Whip</item>
+        <item>Solar Beam</item>
+    </string-array>
+    <string-array name="dex_move_labels">
+        <item>Lv.</item>
+        <item>Move</item>
+        <item>Type</item>
+        <item>Class</item>
+        <item>Power</item>
+        <item>Acc.</item>
+    </string-array>
+    <string-array name="dex_classes">
+        <item>Physical</item>
+        <item>Special</item>
+        <item>Status</item>
+    </string-array>
+    <string name="dex_profile_1">A seed has grown on its back since birth. When Bulbasaur naps in the sun, the seed grows along with it.</string>
+    <string name="dex_profile_2">Its seed is now a bud. A sweet scent from the bud signals that Ivysaur is close to evolving.</string>
+    <string name="dex_profile_3">The flower on its back gathers sunlight. Venusaur rests in sunny spots to store energy.</string>
+    <string name="dex_profile_4">The flame on its tail has burned since birth. Speed and special attacks are its strengths.</string>
+    <string name="dex_profile_7">Squirtle retreats into its shell for safety. Both of its defensive stats stand out.</string>
+    <string name="dex_profile_25">Pikachu stores electricity in its cheeks. High Speed helps it strike before its opponents.</string>
+    <string name="dex_profile_39">Its singing sends listeners to sleep. It has plenty of HP, but low Defense and Speed.</string>
+    <string name="dex_profile_54">Psyduck holds its head when it aches. Intense headaches can unlock mysterious powers.</string>
+    <string name="dex_profile_94">Gengar hides in shadows. High Special Attack and Speed help it strike quickly.</string>
+    <string name="dex_profile_133">Eevee can adapt to many environments and has several possible evolutions.</string>
+    <string name="dex_profile_150">Mewtwo has immense psychic power. Its Special Attack reaches 154, supported by high Speed.</string>
+    <string name="dex_profile_152">The leaf on its head senses temperature and humidity. Its two defenses are equally strong.</string>
+    <string name="dex_profile_155">When startled, Cyndaquil curls up and sparks flames along its back. Speed is its best stat.</string>
+    <string name="dex_profile_158">Small but powerful jaws give Totodile a strong attack. Its Defense is just one point lower.</string>
+    <string name="dex_profile_252">Treecko grips vertical surfaces with its toes. Its best stat is Speed, followed by Special Attack.</string>
+    <string name="dex_profile_255">Torchic stores flames inside its body. Its Special Attack is higher than its Attack.</string>
+    <string name="dex_profile_258">Mudkip senses currents with its fin. Attack stands out, with all five other stats at 50.</string>
+    <string name="dex_profile_384">Rayquaza lives high above the clouds. Its Attack and Special Attack both reach 150.</string>
+</resources>

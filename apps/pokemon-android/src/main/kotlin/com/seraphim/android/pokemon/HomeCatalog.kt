@@ -19,6 +19,7 @@ internal data class Pokemon(
     val baseTotal: Int,
     val legendary: Boolean,
     val types: List<PokemonTypeStyle>,
+    val stats: List<Int> = emptyList(),
 ) {
     val number = "#" + id.toString().padStart(4, '0')
 
@@ -90,7 +91,15 @@ internal val featuredArtwork = mapOf(
 
 internal class HomeCatalog(private val resources: Resources, private val catalog: PokemonCatalog) {
     // PokeAPI snapshot keyed by national number. Never infer an ID from a page offset.
-    suspend fun index(): List<Pokemon> = withContext(Dispatchers.IO) {
+    // Both the home entry and a cold notification may request the same immutable bundled data.
+    private val localIndex = lazy {
+        // PokeAPI stat order: HP, attack, defense, special attack, special defense, speed.
+        val stats = resources.openRawResource(R.raw.base_stats).bufferedReader().useLines { rows ->
+            rows.associate { row ->
+                val values = row.split(',').map(String::toInt)
+                values.first() to values.drop(1)
+            }
+        }
         resources.openRawResource(R.raw.pokedex).bufferedReader().useLines { rows ->
             rows.map { row ->
                 val columns = row.split('\t')
@@ -105,10 +114,16 @@ internal class HomeCatalog(private val resources: Resources, private val catalog
                     baseTotal = columns[7].toInt(),
                     legendary = columns[8] == "1",
                     types = columns.drop(9).map(PokemonTypeStyle::valueOf),
+                    stats = stats.getValue(columns[0].toInt()),
                 )
             }.toList()
         }
     }
+
+    val cachedIndex: List<Pokemon>?
+        get() = if (localIndex.isInitialized()) localIndex.value else null
+
+    suspend fun index(): List<Pokemon> = withContext(Dispatchers.IO) { localIndex.value }
 
     suspend fun list(index: List<Pokemon>, refresh: Boolean): RequestResult<List<Pokemon>> {
         val page = catalog.list(offset = 0, limit = index.size, refresh = refresh)

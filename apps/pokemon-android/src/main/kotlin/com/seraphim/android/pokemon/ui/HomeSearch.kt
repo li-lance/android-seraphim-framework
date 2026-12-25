@@ -37,7 +37,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -231,7 +233,9 @@ internal fun HomeSearch(
                                     type.cardBackground ?: type.background,
                                     RoundedCornerShape(16.dp),
                                 )
-                                .padding(3.dp),
+                                .padding(
+                                    3.dp,
+                                ).dexElement(item.id, DetailOrigin.Search, SharedPart.Art),
                         )
                         Column(Modifier.weight(1f)) {
                             Text(
@@ -264,7 +268,13 @@ internal fun HomeSearch(
             }
         }
     }
-    LaunchedEffect(Unit) { focus.requestFocus() }
+    var focusOnOpen by rememberSaveable { mutableStateOf(true) }
+    LaunchedEffect(Unit) {
+        if (focusOnOpen) {
+            focus.requestFocus()
+            focusOnOpen = false
+        }
+    }
 }
 
 @Composable

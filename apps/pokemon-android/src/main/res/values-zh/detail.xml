@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dex_preview">快捷预览</string>
+    <string name="dex_view_details">查看详情</string>
+    <string name="dex_intro">图鉴介绍</string>
+    <string name="dex_generation">第 %1$d 世代</string>
+    <string name="dex_kanto">第一世代  ·  关都地区</string>
+    <string name="dex_johto">第二世代  ·  城都地区</string>
+    <string name="dex_hoenn">第三世代  ·  丰缘地区</string>
+    <string name="dex_category">分类</string>
+    <string name="dex_seed">种子宝可梦</string>
+    <string name="dex_abilities">特性</string>
+    <string name="dex_overgrow">茂盛</string>
+    <string name="dex_overgrow_text" formatted="false">HP ≤ ⅓ 时，草属性招式的威力提高 50%。</string>
+    <string name="dex_chlorophyll">叶绿素</string>
+    <string name="dex_chlorophyll_text">晴天时，速度变为原来的 2 倍。</string>
+    <string name="dex_hidden">隐藏特性</string>
+    <string name="dex_breeding">培育资料</string>
+    <string name="dex_eggs">蛋群  ·  怪兽、植物</string>
+    <string name="dex_gender_m">雄性  87.5%</string>
+    <string name="dex_gender_f">雌性  12.5%</string>
+    <string name="dex_total">总和</string>
+    <string name="dex_base">种族值</string>
+    <string name="dex_scale">各项上限按 255 展示</string>
+    <string name="dex_best">%1$s最高  %2$d   ·   六项平均  %3$.1f</string>
+    <string name="dex_general">%1$s首次出现在第 %2$d 世代，最高的单项种族值为 %3$d。</string>
+    <string name="dex_family">进化家族对比</string>
+    <string name="dex_base_total">种族值总和</string>
+    <string name="dex_received">受到的伤害</string>
+    <string name="dex_dealt">造成的伤害</string>
+    <string name="dex_weak">弱点</string>
+    <string name="dex_normal">正常</string>
+    <string name="dex_resist">抗性</string>
+    <string name="dex_effective">效果绝佳</string>
+    <string name="dex_poor">效果不好</string>
+    <string name="dex_immune">无效</string>
+    <string name="dex_ground_title">为什么不怕地面？</string>
+    <string name="dex_ground_text">草属性的抗性抵消了毒属性的弱点，地面招式造成 1 倍伤害。</string>
+    <string name="dex_grass_title">草属性招式</string>
+    <string name="dex_grass_text">草属性招式对水、地面、岩石属性的目标造成 2 倍伤害。</string>
+    <string name="dex_poison_title">毒属性招式</string>
+    <string name="dex_poison_text">毒属性招式克制草和妖精属性，对钢属性无效。</string>
+    <string name="dex_route">进化路线</string>
+    <string name="dex_route_hint">点头像看详情，点名称对比</string>
+    <string name="dex_delta">比妙蛙种子高 %1$d</string>
+    <string name="dex_first">初始形态</string>
+    <string name="dex_move_title">升级招式</string>
+    <string name="dex_version">朱 / 紫</string>
+    <string-array name="dex_tabs">
+        <item>资料</item>
+        <item>能力</item>
+        <item>克制</item>
+        <item>进化</item>
+        <item>招式</item>
+    </string-array>
+    <string-array name="dex_stat_names">
+        <item>HP</item>
+        <item>攻击</item>
+        <item>防御</item>
+        <item>特攻</item>
+        <item>特防</item>
+        <item>速度</item>
+    </string-array>
+    <string-array name="dex_match_modes">
+        <item>防守</item>
+        <item>草属性招式</item>
+        <item>毒属性招式</item>
+    </string-array>
+    <string-array name="dex_evolution_notes">
+        <item>妙蛙种子达到 16 级时，可进化为妙蛙草。</item>
+        <item>妙蛙草达到 32 级时，可进化为妙蛙花。</item>
+        <item>妙蛙花是这条进化路线的最终形态。</item>
+    </string-array>
+    <string-array name="dex_move_names">
+        <item>叫声</item>
+        <item>撞击</item>
+        <item>藤鞭</item>
+        <item>生长</item>
+        <item>寄生种子</item>
+        <item>飞叶快刀</item>
+        <item>毒粉</item>
+        <item>催眠粉</item>
+        <item>种子炸弹</item>
+        <item>猛撞</item>
+        <item>甜甜香气</item>
+        <item>光合作用</item>
+        <item>烦恼种子</item>
+        <item>强力鞭打</item>
+        <item>日光束</item>
+    </string-array>
+    <string-array name="dex_move_labels">
+        <item>等级</item>
+        <item>招式</item>
+        <item>属性</item>
+        <item>分类</item>
+        <item>威力</item>
+        <item>命中率</item>
+    </string-array>
+    <string-array name="dex_classes">
+        <item>物理</item>
+        <item>特殊</item>
+        <item>变化</item>
+    </string-array>
+    <string name="dex_profile_1">妙蛙种子一出生，背上就有一颗种子。幼年时，它靠种子里储存的养分长大。它喜欢在阳光下打盹，背上的种子也会随着身体一起长大。</string>
+    <string name="dex_profile_2">背上的种子长成了花苞，妙蛙草的身体也更结实了。花苞散发甜香时，就快进化成妙蛙花了。</string>
+    <string name="dex_profile_3">背上盛开的花朵能吸收阳光。温暖的日子里，妙蛙花会在阳光下停留，让花朵积蓄能量。</string>
+    <string name="dex_profile_4">尾巴上的火焰从出生起就一直燃烧。小火龙的速度和特攻较高，适合抢先使用火属性的特殊招式。</string>
+    <string name="dex_profile_7">遇到危险时，杰尼龟会缩进坚硬的龟壳。防御和特防是它最突出的两项能力。</string>
+    <string name="dex_profile_25">两颊的电囊可以储存电力。皮卡丘最擅长利用速度抢先出招，面对强力攻击时要留意偏低的防御。</string>
+    <string name="dex_profile_39">胖丁唱起歌来，会让听众渐渐进入梦乡。它拥有充沛的体力，但防御和速度都比较低。</string>
+    <string name="dex_profile_54">可达鸭经常抱着头。头痛剧烈时，它会无意中使出不可思议的力量。它最突出的能力是特攻。</string>
+    <string name="dex_profile_94">耿鬼喜欢藏在影子里，悄悄靠近对手。高特攻与高速度让它擅长抢先发动特殊攻击。</string>
+    <string name="dex_profile_133">伊布能适应多种环境，有许多不同的进化方向。基础形态的能力比较均衡，特防略为突出。</string>
+    <string name="dex_profile_150">超梦拥有强大的精神力量。它的特攻高达 154，速度也很突出，擅长快速发动特殊攻击。</string>
+    <string name="dex_profile_152">菊草叶会用头上的叶片感受周围的温度和湿度。它的防御和特防相同，两项都是自身最高值。</string>
+    <string name="dex_profile_155">受到惊吓时，火球鼠会蜷起身体，背上冒出火焰。速度是它的强项，其次是特攻。</string>
+    <string name="dex_profile_158">小锯鳄个头虽小，下颚却很有力。它的攻击与防御都很突出，两项种族值只差 1 点。</string>
+    <string name="dex_profile_252">木守宫能靠脚趾攀上垂直的树干。它行动敏捷，速度在六项能力中最高，特攻紧随其后。</string>
+    <string name="dex_profile_255">火稚鸡的体内储存着火焰，抱起来很温暖。它的特攻高于攻击，适合使用特殊招式。</string>
+    <string name="dex_profile_258">水跃鱼会用头上的鳍感知水流。它的攻击最突出，其余五项种族值均为 50。</string>
+    <string name="dex_profile_384">烈空坐长期栖息在高空。它的攻击与特攻都达到 150，物理和特殊招式都能发挥威力。</string>
+</resources>

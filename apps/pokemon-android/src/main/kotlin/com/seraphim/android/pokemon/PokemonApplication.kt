@@ -21,6 +21,7 @@ private val homeModule = module {
     single { HomeCatalog(androidApplication().resources, get()) }
     single { DailyPokemon(androidApplication(), get(), get()) }
     viewModel { HomeViewModel(get(), get()) }
+    viewModel { (id: Int) -> DetailViewModel(id, get(), get()) }
 }
 
 class PokemonApplication : Application() {

@@ -11,8 +11,16 @@ import kotlinx.coroutines.withTimeoutOrNull
 private const val ARTWORK_URL =
     "https://www.pokemon.com/static-assets/content-assets/cms2/img/pokedex/full/"
 
+// The additional family illustrations are available offline, but don't change the home selection.
+internal val Pokemon.localArtwork: Int?
+    get() = when (id) {
+        2 -> R.drawable.pokemon_2
+        3 -> R.drawable.pokemon_3
+        else -> featuredArtwork[id]
+    }
+
 internal val Pokemon.artwork: Any
-    get() = featuredArtwork[id] ?: ARTWORK_URL + id.toString().padStart(3, '0') + ".png"
+    get() = localArtwork ?: ARTWORK_URL + id.toString().padStart(3, '0') + ".png"
 
 private suspend fun Context.bitmap(data: Any, size: Size): Bitmap? {
     val request = ImageRequest.Builder(this).data(data).size(size).allowHardware(false).build()

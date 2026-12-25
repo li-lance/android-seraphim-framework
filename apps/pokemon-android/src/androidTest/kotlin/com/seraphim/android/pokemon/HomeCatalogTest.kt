@@ -20,6 +20,8 @@ class HomeCatalogTest {
         assertEquals((1..1025).toList(), index.map { it.id })
         assertEquals(index.size, index.distinctBy { it.identifier }.size)
         assertTrue(index.all { it.types.size in 1..2 && it.baseTotal > 0 })
+        assertTrue(index.all { it.stats.size == 6 && it.stats.sum() == it.baseTotal })
+        assertEquals(listOf(45, 49, 49, 65, 65, 45), index.first().stats)
         val offline = HomeState(catalog = Async.Fail(RequestProblem("connection"), index))
         assertEquals(featuredArtwork.keys.toList(), offline.visibleEntries().map { it.id })
         assertEquals(index, offline.copy(tab = HomeTab.Explore).visibleEntries())

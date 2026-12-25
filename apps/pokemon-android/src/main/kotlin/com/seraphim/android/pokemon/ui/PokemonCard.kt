@@ -2,7 +2,7 @@ package com.seraphim.android.pokemon.ui
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -30,6 +31,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -42,6 +44,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import com.seraphim.android.core.framework.Async
 import com.seraphim.android.core.theme.PokemonDimensions
 import com.seraphim.android.core.theme.PokemonTheme
@@ -51,7 +54,7 @@ import com.seraphim.android.pokemon.HomeState
 import com.seraphim.android.pokemon.Pokemon
 import com.seraphim.android.pokemon.R
 import com.seraphim.android.pokemon.artwork
-import com.seraphim.android.pokemon.featuredArtwork
+import com.seraphim.android.pokemon.localArtwork
 import com.seraphim.android.pokemon.thumbnail
 import com.seraphim.shared.i18n.MR
 import com.seraphim.shared.i18n.home_add
@@ -104,21 +107,30 @@ internal val LocalThumbnails = staticCompositionLocalOf<Bitmap?> { null }
 
 @Composable
 internal fun PokemonArt(item: Pokemon, modifier: Modifier = Modifier) {
-    val drawable = featuredArtwork[item.id]
+    val drawable = item.localArtwork
     val sheet = LocalThumbnails.current
-    // Only preview rendering is synchronous. Runtime requests share Coil's application loader.
-    val placeholder =
-        if (LocalInspectionMode.current && drawable != null) {
-            painterResource(drawable)
-        } else if (drawable != null) {
+    if (LocalInspectionMode.current && drawable != null) {
+        androidx.compose.foundation.Image(painterResource(drawable), null, modifier)
+        return
+    }
+    val context = LocalContext.current
+    // Reuse the decoded source image on the first transition frame, including offline.
+    val request = remember(context, item.id) {
+        val key = "pokedex-art-" + item.id
+        ImageRequest.Builder(context).data(item.artwork)
+            .memoryCacheKey(key).placeholderMemoryCacheKey(key).build()
+    }
+    val placeholder = remember(sheet, item.id) {
+        if (drawable ==
             null
+        ) {
+            sheet?.thumbnail(item.id)?.let { BitmapPainter(it.asImageBitmap()) }
         } else {
-            remember(sheet, item.id) {
-                sheet?.thumbnail(item.id)?.let { BitmapPainter(it.asImageBitmap()) }
-            }
+            null
         }
+    }
     AsyncImage(
-        model = item.artwork,
+        model = request,
         contentDescription = null,
         modifier = modifier,
         placeholder = placeholder,
@@ -152,76 +164,99 @@ internal fun PokemonCard(
     favorite: Boolean,
     onFavorite: () -> Unit,
     onOpen: () -> Unit,
+    origin: DetailOrigin = DetailOrigin.Grid,
+    onPreview: () -> Unit = {},
 ) {
     val colors = MaterialTheme.pokemonColors
     val type = item.types.first().colors(colors.types)
     val shape = RoundedCornerShape(PokemonDimensions.cardRadius)
     val name = item.localizedName()
-    Column(
+    Box(
         Modifier.fillMaxWidth()
             .clip(shape)
-            .background(type.cardBackground ?: type.background.copy(alpha = .6f))
             .testTag("entry-${item.id}")
-            .clickable(onClick = onOpen),
+            .combinedClickable(
+                onClick = onOpen,
+                onLongClick = onPreview,
+                onLongClickLabel = stringResource(R.string.dex_preview),
+            ),
     ) {
-        Box(Modifier.fillMaxWidth().height(139.dp)) {
-            Icon(
-                painterResource(R.drawable.pdx_pattern),
-                null,
-                Modifier.align(Alignment.Center).offset(y = 8.dp).requiredSize(161.dp).rotate(-25f),
-                tint = colors.ballPattern,
-            )
-            PokemonArt(
-                item,
-                Modifier.align(Alignment.BottomCenter).padding(bottom = 2.dp).size(113.dp),
-            )
-            Text(
-                item.number,
-                Modifier.padding(start = 14.dp, top = 14.dp),
-                color = colors.textSecondary,
-                fontFamily = FontFamily.Monospace,
-                fontSize = 12.sp,
-                lineHeight = 18.sp,
-                fontWeight = FontWeight.SemiBold,
-            )
-            Box(
-                Modifier.align(Alignment.TopEnd)
-                    .size(46.dp, 44.dp)
-                    .testTag("heart-${item.id}")
-                    .toggleable(favorite, role = Role.Checkbox) { onFavorite() },
-                contentAlignment = Alignment.Center,
-            ) {
+        Box(
+            Modifier.matchParentSize()
+                .dexElement(item.id, origin, SharedPart.Surface)
+                .background(type.cardBackground ?: type.background.copy(alpha = .6f)),
+        )
+        Column {
+            Box(Modifier.fillMaxWidth().height(139.dp)) {
                 Icon(
-                    painterResource(
-                        if (favorite) R.drawable.pdx_favorite_on else R.drawable.pdx_heart,
-                    ),
-                    stringResource(
-                        if (favorite) {
-                            MR.strings.home_remove.resourceId
-                        } else {
-                            MR.strings.home_add.resourceId
-                        },
-                    ) + " " + name,
-                    Modifier.size(if (favorite) 23.dp else 21.dp),
-                    tint = if (favorite) colors.favorite else colors.textSecondary,
+                    painterResource(R.drawable.pdx_pattern),
+                    null,
+                    Modifier.align(Alignment.Center)
+                        .offset(y = 8.dp)
+                        .requiredSize(161.dp).rotate(-25f),
+                    tint = colors.ballPattern,
                 )
-            }
-        }
-        val separate = name.length > 5 || LocalConfiguration.current.fontScale > 1.15f
-        Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 15.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+                PokemonArt(
+                    item,
+                    Modifier.align(
+                        Alignment.BottomCenter,
+                    )
+                        .padding(bottom = 2.dp)
+                        .dexElement(item.id, origin, SharedPart.Art)
+                        .size(113.dp),
+                )
                 Text(
-                    name,
-                    Modifier.weight(1f),
-                    fontWeight = FontWeight.Black,
-                    fontSize = 16.sp,
-                    lineHeight = 26.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    item.number,
+                    Modifier.padding(start = 14.dp, top = 14.dp),
+                    color = colors.textSecondary,
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 12.sp,
+                    lineHeight = 18.sp,
+                    fontWeight = FontWeight.SemiBold,
                 )
-                if (!separate) TypeTags(item)
+                Box(
+                    Modifier.align(Alignment.TopEnd)
+                        .size(46.dp, 44.dp)
+                        .testTag("heart-${item.id}")
+                        .toggleable(favorite, role = Role.Checkbox) { onFavorite() },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        painterResource(
+                            if (favorite) R.drawable.pdx_favorite_on else R.drawable.pdx_heart,
+                        ),
+                        stringResource(
+                            if (favorite) {
+                                MR.strings.home_remove.resourceId
+                            } else {
+                                MR.strings.home_add.resourceId
+                            },
+                        ) + " " + name,
+                        Modifier.size(if (favorite) 23.dp else 21.dp),
+                        tint = if (favorite) colors.favorite else colors.textSecondary,
+                    )
+                }
             }
-            if (separate) TypeTags(item)
+            val separate = name.length > 5 || LocalConfiguration.current.fontScale > 1.15f
+            Column(Modifier.padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 15.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        name,
+                        Modifier.weight(
+                            1f,
+                        ).wrapContentWidth(
+                            Alignment.Start,
+                        ).dexElement(item.id, origin, SharedPart.Title),
+                        fontWeight = FontWeight.Black,
+                        fontSize = 16.sp,
+                        lineHeight = 26.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (!separate) TypeTags(item)
+                }
+                if (separate) TypeTags(item)
+            }
         }
     }
 }

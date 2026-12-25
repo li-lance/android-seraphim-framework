@@ -4,6 +4,7 @@ import android.media.MediaPlayer
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -188,7 +189,12 @@ internal fun PokemonHeader(
 }
 
 @Composable
-internal fun HeroCard(item: Pokemon, enabled: Boolean = true, onOpen: () -> Unit) {
+internal fun HeroCard(
+    item: Pokemon,
+    enabled: Boolean = true,
+    onPreview: () -> Unit = {},
+    onOpen: () -> Unit,
+) {
     val colors = MaterialTheme.pokemonColors
     val (fact, cry) =
         when (item.id) {
@@ -209,10 +215,19 @@ internal fun HeroCard(item: Pokemon, enabled: Boolean = true, onOpen: () -> Unit
         BoxWithConstraints(
             Modifier.fillMaxWidth()
                 .clip(RoundedCornerShape(22.dp))
-                .background(colors.species.forHero(item.id).primary)
                 .testTag("hero-${item.id}")
-                .clickable(enabled = enabled, onClick = onOpen),
+                .combinedClickable(
+                    enabled = enabled,
+                    onClick = onOpen,
+                    onLongClick = onPreview,
+                    onLongClickLabel = stringResource(R.string.dex_preview),
+                ),
         ) {
+            Box(
+                Modifier.matchParentSize()
+                    .dexElement(item.id, DetailOrigin.Hero, SharedPart.Surface)
+                    .background(colors.species.forHero(item.id).primary),
+            )
             val side = minOf(maxWidth * (if (maxWidth < 280.dp) .44f else .47f), 192.dp)
             Box(Modifier.matchParentSize()) {
                 Icon(
@@ -228,6 +243,7 @@ internal fun HeroCard(item: Pokemon, enabled: Boolean = true, onOpen: () -> Unit
                     item,
                     Modifier.align(Alignment.CenterEnd)
                         .offset(x = (-6).dp)
+                        .dexElement(item.id, DetailOrigin.Hero, SharedPart.Art)
                         .requiredSize(side)
                         .drawWithCache {
                             val floor = Offset(size.width * .5f, size.height * .94f)
@@ -290,6 +306,7 @@ internal fun HeroCard(item: Pokemon, enabled: Boolean = true, onOpen: () -> Unit
                 }
                 Text(
                     item.localizedName(),
+                    modifier = Modifier.dexElement(item.id, DetailOrigin.Hero, SharedPart.Title),
                     fontWeight = FontWeight.Black,
                     maxLines = 1,
                     autoSize = TextAutoSize.StepBased(
